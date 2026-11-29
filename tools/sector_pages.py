@@ -179,8 +179,11 @@ def shell(path, title, desc, body, ld):
 # sector -> (title lead, H1, the question as the searcher typed it). Added 11 Nov 2026 (ep43).
 QUERY_TITLES = {
     "maritime and ports": ("How Ports and Terminals Use Physical AI", "How ports and terminals use physical AI",
-                           "How are ports and terminals using physical AI?"),
+                           "How are ports and terminals using physical AI?",
+                           "Ports and terminals use physical AI to follow every box and truck across gates, cranes and yards, on hardware they own. {n} published designs show how."),
 }
+# The 4th element is the meta description, written as the answer to the query (29 Nov 2026, ep61: the page sat at
+# position 3.7 for the question with 33 impressions and 0 clicks while its description stayed generic).
 
 def main():
     by = load()
@@ -196,6 +199,8 @@ def main():
         title = (f"{qt[0]}: {name} Questions Answered | CodeNinja Atoms" if qt else f"Physical AI for {name}: Questions Answered | CodeNinja Atoms")
         desc = (f"How to design sovereign physical AI for {sector}: models, compute, three-year cost, ontology and human control, "
                 f"answered from {len(ds)} published reference architectures ({', '.join(countries)}).")[:300]
+        if qt and len(qt) > 3:
+            desc = qt[3].format(n=len(ds))
         toc = "".join(f'<li><a href="#q{i+1}">{E(q)}</a></li>' for i, (q, *_rest) in enumerate(qs))
         secs = "".join(f'<section id="q{i+1}"><h2>{E(q)}</h2><p class="ans">{E(lead)}</p>{body}</section>' for i, (q, lead, body, _t) in enumerate(qs))
         h1 = qt[1] if qt else f"Physical AI for {sector}"
