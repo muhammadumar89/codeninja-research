@@ -98,6 +98,11 @@ def physical_ai(ds, today):
     return n
 
 
+DIFFS = [("Data", "Public text and images", "The operation's own systems of record and sensors, read only"),
+         ("Model", "One shared model in a vendor's cloud", "Open-weight models on the operator's hardware, air gapped where needed"),
+         ("Decision", "An answer on a screen", "A recommendation a named person approves before anything moves"),
+         ("Memory", "Learns for its vendor", "Every approved decision stays with the operator and survives a model swap")]
+
 def industrial_ai(ds, today):
     n, countries = len(ds), Counter(d["country"] for d in ds)
     secs = by_sector(ds)
@@ -113,6 +118,10 @@ def industrial_ai(ds, today):
             + '<h2 id="uses">Industrial AI use cases by sector</h2>'
             + '<p class="ans">One row per sector. Each design is one industrial AI use case at a real operation, written up as a complete reference architecture.</p>'
             + table(["Sector", "Countries", "Industrial AI use cases"], [[f"<strong>{E(s)}</strong>", E(w), ", ".join(link(d) for d in g)] for s, g, w in secs])
+            + '<h2 id="differs">How industrial AI differs from general purpose AI</h2>'
+            + f'<p class="ans">General purpose AI answers questions from what it read on the internet. Industrial AI answers from the operation itself, '
+              f'and its answer moves a valve, a train or a work order, so every one of the {n} designs here is built around four differences.</p>'
+            + table(["", "General purpose AI", "Industrial AI"], [[f"<strong>{a}</strong>", b, c] for a, b, c in DIFFS])
             + '<h2 id="architecture">The architecture of industrial AI</h2>'
             + f'<p class="ans">{E(lead_l)}</p>' + table(["Layer", "What it holds"], rows_l)
             + steps([(IND, "Industrial AI reference architecture", "every design by sector, with patterns, layers, compute, cost and DOI"),
@@ -128,6 +137,7 @@ def industrial_ai(ds, today):
     md = md_head("Industrial AI", IAI, answer)
     md += ["## Industrial AI use cases by sector", ""] + md_table(["Sector", "Countries", "Industrial AI use cases"],
           [[s, w, ", ".join(f"[{d['short']}]({d['url']})" for d in g)] for s, g, w in secs]) + [""]
+    md += ["## How industrial AI differs from general purpose AI", ""] + md_table(["", "General purpose AI", "Industrial AI"], [list(r) for r in DIFFS]) + [""]
     md += ["## The architecture of industrial AI", "", lead_l, ""] + md_table(["Layer", "What it holds"], [[f"{i + 1}. {a}", b] for i, (a, b) in enumerate(T.LAYERS)]) + [""]
     md += steps_md([(IND, "Industrial AI reference architecture", "every design by sector"), (DAT, "Industrial data ontology", "the data model")])
     write(IAI, title, desc, body, ld, md)

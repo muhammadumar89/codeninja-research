@@ -23,6 +23,15 @@ Industrial AI is AI put to work inside industrial operations: plants, grids, min
 | Semiconductors | Saudi Arabia, United States | [Physical AI System Design for Wafer Defect Inspection in the United States](https://codeatoms.ai/wafer-defect-inspection-us/), [Silicon Ledger](https://codeatoms.ai/chip-design-ontology-saudi-arabia/) |
 | Warehousing and intralogistics | Saudi Arabia, United States | [Physical AI System Design for a Mobile Robot Fulfilment Centre in Saudi Arabia](https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/), [Warehouse Twin Command](https://codeatoms.ai/warehouse-digital-twin-us/) |
 
+## How industrial AI differs from general purpose AI
+
+|  | General purpose AI | Industrial AI |
+|---|---|---|
+| Data | Public text and images | The operation's own systems of record and sensors, read only |
+| Model | One shared model in a vendor's cloud | Open-weight models on the operator's hardware, air gapped where needed |
+| Decision | An answer on a screen | A recommendation a named person approves before anything moves |
+| Memory | Learns for its vendor | Every approved decision stays with the operator and survives a model swap |
+
 ## The architecture of industrial AI
 
 Every published design follows the same seven layers, bottom up. Across the 44 designs the object model layer holds 643 objects and 560 typed links, the inference layer names 127 open-weight model choices, and 44 of 44 designs name the person who approves each action. The sovereign boundary is what makes it sovereign: every layer runs on hardware the operator owns or controls, in its own country, with no third-party AI service in the serving path.
