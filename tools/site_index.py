@@ -277,7 +277,7 @@ def main():
 {brand.SCRIPT}{FILTER}
 </body></html>"""
     (ROOT / "index.html").write_text(page, encoding="utf-8")
-    urls = [f"{BASE}/", f"{BASE}/praxis/", f"{BASE}/hyper-ontology/", f"{BASE}/hyper-ontology/developers/", f"{BASE}/hyper-pragma/", f"{BASE}/hyper-engram/", f"{BASE}/about/", f"{BASE}/contact/", f"{BASE}/infinity-founders/", f"{BASE}/infinity-founders/talk-to-us/", f"{BASE}/padi/", f"{BASE}/memos/", f"{BASE}/agentic-memory-architecture/", f"{BASE}/sectors/", f"{BASE}/blog/", f"{BASE}/developer/", f"{BASE}/developer/updates/", f"{BASE}/sovereign-ai-reference-architectures/", f"{BASE}/industrial-ontology-examples/", f"{BASE}/industrial-ai-reference-architecture/", f"{BASE}/physical-ai-system-design/", f"{BASE}/self-improving-ai-system/", f"{BASE}/industrial-data-ontology/", f"{BASE}/sovereign-ai-architecture/", f"{BASE}/physical-ai/", f"{BASE}/industrial-ai/", f"{BASE}/ontologies/", f"{BASE}/self-improving-systems/"] + [f"{BASE}/co-build/"] + [f"{BASE}/co-build/{q.parent.name}/" for q in sorted((ROOT / "co-build").glob("*/index.html"))] + [f"{BASE}/developer/reference/{q.parent.name}/" for q in sorted((ROOT / "developer" / "reference").glob("*/index.html"))] + [f"{BASE}/sectors/{q.parent.name}/" for q in sorted((ROOT / "sectors").glob("*/index.html"))] + [f"{BASE}/blog/{q.parent.name}/" for q in sorted((ROOT / "blog").glob("*/index.html"))] + [f"{BASE}/memos/{q.parent.name}/" for q in sorted((ROOT / "memos").glob("*/index.html"))] + [f"{BASE}/{p['slug']}/" for p in ps] + [p["pdf"] for p in ps if p["pdf"]]
+    urls = [f"{BASE}/", f"{BASE}/praxis/", f"{BASE}/hyper-ontology/", f"{BASE}/hyper-ontology/developers/", f"{BASE}/hyper-pragma/", f"{BASE}/hyper-engram/", f"{BASE}/about/", f"{BASE}/contact/", f"{BASE}/infinity-founders/", f"{BASE}/infinity-founders/talk-to-us/", f"{BASE}/padi/", f"{BASE}/memos/", f"{BASE}/agentic-memory-architecture/", f"{BASE}/sectors/", f"{BASE}/blog/", f"{BASE}/developer/", f"{BASE}/developer/updates/", f"{BASE}/sovereign-ai-reference-architectures/", f"{BASE}/industrial-ontology-examples/", f"{BASE}/industrial-ai-reference-architecture/", f"{BASE}/physical-ai-system-design/", f"{BASE}/self-improving-ai-system/", f"{BASE}/industrial-data-ontology/", f"{BASE}/sovereign-ai-architecture/", f"{BASE}/physical-ai/", f"{BASE}/industrial-ai/", f"{BASE}/ontologies/", f"{BASE}/self-improving-systems/"] + [f"{BASE}/{q}/" for q in __import__("intent_pages").SLUGS] + [f"{BASE}/co-build/"] + [f"{BASE}/co-build/{q.parent.name}/" for q in sorted((ROOT / "co-build").glob("*/index.html"))] + [f"{BASE}/developer/reference/{q.parent.name}/" for q in sorted((ROOT / "developer" / "reference").glob("*/index.html"))] + [f"{BASE}/sectors/{q.parent.name}/" for q in sorted((ROOT / "sectors").glob("*/index.html"))] + [f"{BASE}/blog/{q.parent.name}/" for q in sorted((ROOT / "blog").glob("*/index.html"))] + [f"{BASE}/memos/{q.parent.name}/" for q in sorted((ROOT / "memos").glob("*/index.html"))] + [f"{BASE}/{p['slug']}/" for p in ps] + [p["pdf"] for p in ps if p["pdf"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     entries = "".join(f"""  <entry><title>{html.escape(p['title'])}</title><link href="{BASE}/{p['slug']}/"/><id>{BASE}/{p['slug']}/</id><updated>{p['date']}T00:00:00Z</updated><summary>{html.escape(p['description'])}</summary></entry>\n""" for p in ps)
@@ -340,7 +340,9 @@ def main():
                  f"- [Co-build: {q.parent.name.replace('-', ' ')}]({BASE}/co-build/{q.parent.name}/)" for q in cbs]
     secs = sorted((ROOT / "sectors").glob("*/index.html"))
     if secs:
-        llms += ["", "## Sectors: questions answered", ""] + [f"- [Physical AI for {q.parent.name.replace('-', ' ')}]({BASE}/sectors/{q.parent.name}/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: {BASE}/sectors/{q.parent.name}/index.md" for q in secs]
+        import intent_pages as _ip
+    llms += ["", "## Buying physical AI", ""] + [f"- [{x['title']}]({BASE}/{x['slug']}/): {x['desc']} Markdown: {BASE}/{x['slug']}/index.md" for x in _ip.INTENT]
+    llms += ["", "## Sectors: questions answered", ""] + [f"- [Physical AI for {q.parent.name.replace('-', ' ')}]({BASE}/sectors/{q.parent.name}/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: {BASE}/sectors/{q.parent.name}/index.md" for q in secs]
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     print(f"{len(ps)} paper(s): index.html, sitemap.xml, feed.xml, llms.txt")
     import dataset_ld; dataset_ld.main()  # Dataset markup for Google Dataset Search; index.html was just rewritten
@@ -368,6 +370,8 @@ if __name__ == "__main__":
     target_pages.main()
     import owned_pages  # 16e0 owned keyword pages (physical AI, industrial AI, ontologies, self-improving systems; 13 Nov 2026)
     owned_pages.main()
+    import intent_pages  # 16j buyer intent pages (predictive maintenance software; 2 Dec 2026, ep64), listed in the sitemap
+    intent_pages.main()
     import memory_page  # /agentic-memory-architecture/, under Research
     memory_page.main()
     main()

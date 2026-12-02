@@ -182,6 +182,11 @@ QUERY_TITLES = {
                            "How are ports and terminals using physical AI?",
                            "Ports and terminals use physical AI to follow every box and truck across gates, cranes and yards, on hardware they own. {n} published designs show how."),
 }
+# Buyer intent pages a sector page links down to (16j, ep64, 2 Dec 2026): sector -> [(path, anchor, what it holds)]
+INTENT_LINKS = {
+    "rail and transportation": [("predictive-maintenance-software", "Predictive maintenance software you own",
+                                 "worked designs with models, compute, three year cost and who approves")],
+}
 # The 4th element is the meta description, written as the answer to the query (29 Nov 2026, ep61: the page sat at
 # position 3.7 for the question with 33 impressions and 0 clicks while its description stayed generic).
 
@@ -207,7 +212,8 @@ def main():
         ask = f"{qt[2]} " if qt else ""
         body = (f'<p class="eyebrow">Sector · {E(name)}</p><h1>{E(h1)}</h1>'
                 f'<p class="lead">{E(ask)}{E(WHY.get(sector, ""))} These are the questions engineers ask first, answered from {len(ds)} published CodeNinja Atoms reference architecture{"s" if len(ds) != 1 else ""}.</p>'
-                f'<ol class="toc">{toc}</ol>{secs}'
+                + "".join(f'<p class="ans"><a href="{BASE}/{p}/">{E(t)}</a>: {E(w)}.</p>' for p, t, w in INTENT_LINKS.get(sector, []))
+                + f'<ol class="toc">{toc}</ol>{secs}'
                 f'<p class="src">Every answer on this page is drawn from the papers linked in it: each paper\'s At a glance table, model register and cost appendix. '
                 f'Full text for agents: <a href="{BASE}/llms-full.txt">llms-full.txt</a>. Designed on <a href="{BASE}/praxis/">Praxis</a>; object models load into <a href="{BASE}/hyper-ontology/">Hyper Ontology</a>.</p>')
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "url": f"{BASE}/sectors/{s}/", "name": title,
@@ -221,6 +227,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(shell(f"sectors/{s}/", title, desc, body, [art, faq]), encoding="utf-8")
         md = [f"# Physical AI for {sector}: questions answered", "", f"Canonical: {BASE}/sectors/{s}/", "License: CC BY 4.0", "Publisher: CodeNinja Atoms (https://codeatoms.ai)", "", WHY.get(sector, ""), ""]
+        md += [f"[{t}]({BASE}/{p}/): {w}." for p, t, w in INTENT_LINKS.get(sector, [])] + ([""] if sector in INTENT_LINKS else [])
         for q, lead, _b, t in qs:
             md += [f"## {q}", "", t, ""]
         md += ["## Sources", ""] + [f"- [{d['title']}]({d['url']}) ({d['country']})" + (f", DOI https://doi.org/{d['doi']}" if d.get('doi') else "") for d in ds]

@@ -189,6 +189,10 @@
 - [Co-build: supply chain and logistics](https://codeatoms.ai/co-build/supply-chain-and-logistics/)
 - [Co-build: warehousing and intralogistics](https://codeatoms.ai/co-build/warehousing-and-intralogistics/)
 
+## Buying physical AI
+
+- [Predictive Maintenance Software: Own It, With Designs and Costs](https://codeatoms.ai/predictive-maintenance-software/): Predictive maintenance software forecasts failures from the sensors and records you already run. Own it: five worked designs with models, compute and cost. Markdown: https://codeatoms.ai/predictive-maintenance-software/index.md
+
 ## Sectors: questions answered
 
 - [Physical AI for agriculture and earth observation](https://codeatoms.ai/sectors/agriculture-and-earth-observation/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/agriculture-and-earth-observation/index.md
