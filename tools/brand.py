@@ -261,7 +261,7 @@ def post_script(form_id, fields_js, sent=None):
 f.addEventListener('submit',function(e){{e.preventDefault();var d={fields_js};d.website=f.website?f.website.value:'';d.elapsed=Date.now()-t0;d.page=location.href;
 b.disabled=true;b.textContent='Sending';s.textContent='';
 fetch('{CONTACT_API}',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{
-if(j.ok){{f.outerHTML={sent_js};return}}
+if(j.ok){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{form_id}',page_path:location.pathname}})}}catch(x){{}}f.outerHTML={sent_js};return}}
 s.textContent=j.error||'Something went wrong. Please email {INBOX}.';b.disabled=false;b.textContent=b.dataset.label}})
 .catch(function(){{s.textContent='We could not send your message. Please email {INBOX}.';b.disabled=false;b.textContent=b.dataset.label}})}});}})();</script>"""
 
