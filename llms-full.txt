@@ -736,7 +736,6 @@ For example, imagine a young doctor reading scans alone on a night shift.
 The senior doctor who has seen ten thousand of them is at home.
 The scan is the same. What is missing is the memory of every case before it.
 
-![Parts waiting in trays on a production line: every batch has to be traced back to where it was made.](https://codeatoms.ai/blog/ai-for-wafer-defect-review/figures/parts-in-trays.jpg)
 
 ## This is work AI can do.
 

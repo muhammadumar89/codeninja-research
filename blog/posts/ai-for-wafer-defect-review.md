@@ -6,10 +6,10 @@
  "author_role": "Cofounder, CodeNinja Atoms",
  "author_url": "https://codeatoms.ai/about/#muhammad-umar-bilal",
  "date": "2026-12-01",
- "cover_photo": "cleanroom-aisle.jpg",
+ "cover_photo": "parts-in-trays.jpg",
  "cover_position": "center",
  "cover_line": "Physical AI that sorts every wafer defect image and hands each hold to a named engineer.",
- "cover_credit": "Photo on Pexels (https://www.pexels.com/photo/5118462/), Pexels License",
+ "cover_credit": "Photo by Andrey Matveev on Pexels (https://www.pexels.com/photo/5554948/), Pexels License",
  "tags": [
   "Physical AI",
   "Semiconductors",
@@ -67,7 +67,6 @@ For example, imagine a young doctor reading scans alone on a night shift.
 The senior doctor who has seen ten thousand of them is at home.
 The scan is the same. What is missing is the memory of every case before it.
 
-![Parts waiting in trays on a production line: every batch has to be traced back to where it was made.](figures/parts-in-trays.jpg)
 
 ## This is work AI can do.
 

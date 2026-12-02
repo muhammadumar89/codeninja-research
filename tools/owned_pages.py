@@ -199,7 +199,8 @@ def self_improving_systems(ds, today):
     n = len(ds)
     hl = sum(1 for d in ds if d.get("human_loop"))
     answer = ("A self-improving system is a system that measures its own output, finds where it fell short, and changes itself so the next round does "
-              "better, without a person rewriting it each time. In AI the safest form improves the system's context (its documents, models of the domain, "
+              "better, without a person rewriting it each time. Self-improving systems close that loop round after round on their own, where "
+              "other systems wait to be retrained by hand. In AI the safest form improves the system's context (its documents, models of the domain, "
               "rules and records of past gaps) rather than its weights, so every change can be read and reverted. CodeNinja runs Praxis this way and "
               f"publishes each loop's results in the open" + (f": {loops} RSI loops so far, the latest at {L['platform_pct']:.1f}% of checks passed against "
               f"frontier AI on its own at {L['bare_pct']:.1f}%." if L else "."))
