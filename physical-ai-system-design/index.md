@@ -4,7 +4,7 @@ Canonical: https://codeatoms.ai/physical-ai-system-design/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-Physical AI system design is the engineering of a system that senses a physical operation, reasons over it as typed objects and acts through a named person. Its decisions are what to sense, where inference runs (the edge, the site or one in-country node), the object model, the open-weight model choice, the compute sized from those models' weights, the write paths back into the operator's systems and human control. CodeNinja Atoms has published 44 worked examples of physical AI system design across 12 sectors in the United States (19), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
+Physical AI system design is the engineering of a system that senses a physical operation, reasons over it as typed objects and acts through a named person. Its decisions are what to sense, where inference runs (the edge, the site or one in-country node), the object model, the open-weight model choice, the compute sized from those models' weights, the write paths back into the operator's systems and human control. In hardware terms it runs from the sensor and the edge system on chip (SoC) to one in-country GPU node, and the chip is chosen after the models, sized from their weights. CodeNinja Atoms has published 44 worked examples of physical AI system design across 12 sectors in the United States (19), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
 
 ## How to do physical AI system design, step by step
 
