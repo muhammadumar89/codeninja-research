@@ -382,10 +382,12 @@ def physical(ds, today):
     hl = sum(1 for d in ds if d.get("human_loop"))
     pats = {a: len(g) for a, _b, g in patterns(ds)}
     hw = patterns(ds)  # ep39 7 Nov 2026: Google page 1 for the term is hardware vendors (nvidia, cadence, arm, synopsys, aws); the page had no hardware section
+    # ep66 4 Dec 2026: term 3 -> 23 -> absent with no page change; page 1 (cadence, arteris, synopsys, nvidia) reads it as hardware, so the first screen names the SoC to GPU span
     answer = (f"Physical AI system design is the engineering of a system that senses a physical operation, reasons over it as typed objects and acts "
               f"through a named person. Its decisions are what to sense, where inference runs (the edge, the site or one in-country node), the object "
               f"model, the open-weight model choice, the compute sized from those models' weights, the write paths back into the operator's systems and "
-              f"human control. CodeNinja Atoms has published {n} worked examples of physical AI system design across {len(sectors)} sectors in "
+              f"human control. In hardware terms it runs from the sensor and the edge system on chip (SoC) to one in-country GPU node, and the chip is "
+              f"chosen after the models, sized from their weights. CodeNinja Atoms has published {n} worked examples of physical AI system design across {len(sectors)} sectors in "
               + ", ".join(f"{the(c)} ({k})" for c, k in countries.most_common()) + ", each free to reuse under CC BY 4.0.")
     decisions = [
         ("1. Sensing and sources", f"What the system reads: the operator's existing systems of record, read only, plus the cameras, detectors and instruments the operation needs. "
