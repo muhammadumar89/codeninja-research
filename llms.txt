@@ -24,6 +24,7 @@
 - [Industrial AI](https://codeatoms.ai/industrial-ai/): what industrial AI is, its use cases by sector and its architecture, from the published designs. Markdown: https://codeatoms.ai/industrial-ai/index.md
 - [Ontologies](https://codeatoms.ai/ontologies/): what an ontology is, what it contains, and every published ontology of a real operation as hyper-ontology/1 JSON. Markdown: https://codeatoms.ai/ontologies/index.md
 - [Self-improving systems](https://codeatoms.ai/self-improving-systems/): how self-improving systems work, what makes them safe to run, and Praxis measured loop by loop on PADI. Markdown: https://codeatoms.ai/self-improving-systems/index.md
+- [Sovereign AI in Saudi Arabia](https://codeatoms.ai/saudi-arabia/): what CodeNinja Atoms builds for physical operations in the Kingdom, hosted in country and owned by the operator, with every published Saudi Arabia design. Markdown: https://codeatoms.ai/saudi-arabia/index.md
 
 ## Collections
 
