@@ -26,6 +26,8 @@
 - [Self-improving systems](https://codeatoms.ai/self-improving-systems/): how self-improving systems work, what makes them safe to run, and Praxis measured loop by loop on PADI. Markdown: https://codeatoms.ai/self-improving-systems/index.md
 - [Sovereign AI in Saudi Arabia](https://codeatoms.ai/saudi-arabia/): what CodeNinja Atoms builds for physical operations in the Kingdom, hosted in country and owned by the operator, with every published Saudi Arabia design. Markdown: https://codeatoms.ai/saudi-arabia/index.md
 
+- [Air gapped AI for physical operations](https://codeatoms.ai/air-gapped-ai/): how CodeNinja Atoms runs AI inside an air gapped operation, what stays inside, how models are updated without a network and who approves, with every published design that runs air gapped. Markdown: https://codeatoms.ai/air-gapped-ai/index.md
+
 ## Collections
 
 - [Sovereign AI reference architectures](https://codeatoms.ai/sovereign-ai-reference-architectures/): every published design as a sovereign reference architecture, with sector, country, compute, three-year cost and DOI. Markdown: https://codeatoms.ai/sovereign-ai-reference-architectures/index.md
