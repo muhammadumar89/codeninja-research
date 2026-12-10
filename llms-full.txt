@@ -568,6 +568,125 @@ Learn more at [https://codeatoms.ai](https://codeatoms.ai)
 
 ---
 
+# AI for Railroad Wayside Detectors: Catch Overheating Bearings Early
+
+*In East Palestine, three detectors saw one bearing heating up and only the last raised the alarm. An AI the railroad owns follows each bearing across every detector, and a person decides every set out.*
+
+Canonical: https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/
+Author: Muhammad Umar, Cofounder, CodeNinja Atoms
+Published: 2026-12-09
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
+Watch the 90 second video: [AI for Railroad Wayside Detectors](https://www.youtube.com/shorts/UATm_8z2X3c)
+
+Freight trains carry chemicals through small towns.
+
+In East Palestine, Ohio, one overheated bearing derailed 38 cars, 11 with hazardous materials.
+
+On Nov 18, 14 Union Pacific cars left the track in Arkansas.
+It happened at about 2:30 in the morning, two miles southwest of Humphrey.
+
+No one was hurt and nothing spilled.
+The cause is under investigation.
+
+## How it is done today
+
+Today, trackside detectors read every passing axle.
+
+An alarm sounds only when a single reading crosses a set line.
+
+So warnings can come late.
+In Ohio, three detectors saw that bearing heating up. Only the last raised the alarm.
+
+## Why it is hard
+
+Each reading is judged alone, apart from the work orders and car records.
+
+No one system joins them.
+
+The detector knows a temperature.
+The maintenance system knows what was fixed.
+The car records know which bearing sits on which axle.
+
+For example, imagine a nurse who takes your temperature every hour but throws away each reading after she looks at it.
+She only calls the doctor when one number crosses the line.
+She never sees that you were climbing all night.
+
+That is how most bearings are watched today.
+
+## This is work AI can do.
+
+It follows each bearing across every detector and flags those heating up early.
+
+![Rail, tie plates and ballast: the stretch of track where a wayside detector reads every passing axle.](https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/figures/rail-ties-ballast.jpg)
+
+## What the railroad needs
+
+For that, each railroad needs its own AI over its own fleet.
+
+It reads every detector reading and keys it to the serialized bearing and wheelset it came from.
+
+It keeps one map of the fleet: every car, every axle, every bearing, every work order and every reading the detectors took as that car rolled past.
+
+It watches the trend, not the single number.
+
+It ranks the cars to pull. A person decides every set out.
+
+The stop alarm to the dispatcher stays exactly as it is.
+The AI advises. It touches no signal and no train control.
+
+Every bearing pulled, and what was found inside it, becomes a lesson the next ranking starts from.
+
+## Why own it, not rent it
+
+Owning that AI matters for two reasons.
+
+Fleet records are sensitive, and the rules that pull a car should be code it can test.
+
+And an AI you rent learns for its vendor.
+An AI you own learns for you, and every bearing pulled sharpens the next call.
+
+A better model ships every few months.
+If the AI is yours, you swap the model in and keep every lesson it learned about your fleet.
+
+So it runs inside the railroad, air gapped where it needs to be, on American open weight models and software it owns.
+
+## The reference architecture
+
+We published a design for exactly this work.
+It is an open [reference architecture for wayside detector trending at a freight railroad in the United States](https://codeatoms.ai/wayside-detector-trending-rail-us/), written for the chief mechanical officer and the track leads. The railroad is described by class, never by name.
+
+In short:
+
+- **Sources.** Five named systems, all read only: the wayside detector network of 29 detectors (22 hot box and hot wheel detectors, 4 wheel impact load detectors, 2 acoustic bearing detectors and 1 automated wheel profile system), the maintenance system, the industry car registry and interchange services, the dispatcher advisory channel and the contractor track geometry and rail flaw reports.
+- **Object model.** 14 typed objects with 13 typed links, from the freight car, locomotive, serialized axle bearing, wheelset and traction motor through the detector reading and the trend flag to the work order and the interchange record.
+- **Models.** An American open weight language model for the ranked queue, an open time series model that forecasts each axle's trend with no training run, and open vision models at a new four camera yard entry portal. All Apache 2.0 licensed and self hosted.
+- **Compute.** At the portal, a small edge box, so only detections and short evidence frames cross a cellular link that drops for hours. Centrally, one 141 GB GPU class card in one node in the railroad's own data center, holding the 65.2 GB model with room to spare.
+- **Cost.** About 54,000 US dollars to own the central card for three years, a range of 52,000 to 57,000. Renting the smallest cloud instance that holds one such card runs to about 625,000 on the deepest three year commitment, and about 1.66 million on demand.
+- **Who approves.** The system advises and never acts. A named person decides every set out and every slow order.
+
+The design, its object model and its model register are free to reuse under CC BY 4.0.
+
+## The close
+
+In Ohio the warning was there, at three detectors, before the alarm.
+No one system held those readings side by side.
+
+A railroad that owns its AI follows every bearing across every detector, keeps its fleet records inside its walls, and puts a ranked list of cars in front of a person who decides.
+
+That is how the next hot bearing comes off the train in a yard, not in a town.
+
+That is what [physical AI](https://codeatoms.ai/physical-ai/) is for.
+
+Source: [14 Union Pacific railcars derail near Humphrey, Pine Bluff Commercial](https://www.pbcommercial.com/14-union-pacific-railcars-derail-near-humphrey/)
+
+Reference architecture: [https://codeatoms.ai/wayside-detector-trending-rail-us/](https://codeatoms.ai/wayside-detector-trending-rail-us/)
+
+Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+
+---
+
 # Cessna Trainer Power Loss: AI That Remembers Every Repair
 
 *A student pilot's engine quit on takeoff, and 40 of 44 trainers had fuel residue in the servo. An AI the shop owns remembers every fix, and a mechanic signs off.*
@@ -1898,6 +2017,137 @@ The published designs that already answer parts of this, vision at the station a
 ## About CodeNinja
 
 CodeNinja is a Middle Eastern-American artificial intelligence lab focused on building self-improving systems. We are reinventing knowledge work to close the loop between vertical AI use cases and the generalized intelligence that fuels it, accelerating the path toward organizational superintelligence.
+
+
+---
+
+# Is Your Port Safe From Cyber Attacks? AI That Checks Every Command
+
+*A US port says it faces hundreds, sometimes thousands, of hacking attempts a day. An AI the port owns can check every command against what the equipment is physically doing, and a named supervisor approves every action.*
+
+Canonical: https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/
+Author: Muhammad Umar, Cofounder, CodeNinja Atoms
+Published: 2026-12-09
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
+Watch the 90 second video: [Is Your Port Safe From Cyber Attacks?](https://www.youtube.com/shorts/VxRCwRszEB8)
+
+Is your port safe from cyber attacks?
+
+The Port of Corpus Christi says it faces hundreds, sometimes thousands, of hacking attempts a day.
+
+It is the largest passage of oil exports in the United States.
+
+Its chief executive, Kent Britton, put it simply.
+They are poking at the port's systems, looking for weak points.
+With AI, he said, it will only get more complicated.
+
+Some attackers send messages posing as senior executives, to trick staff into letting them in.
+
+## It is not one port
+
+The Port of Los Angeles, the busiest in the country, said it stopped 120 million attempted attacks on its networks in August.
+
+Its executive director, Gene Seroka, said an attacker only has to get it right one time.
+
+And on Nov 30, CISA warned that attackers now use AI agents to break in faster and at greater scale.
+
+## How it is done today
+
+A port is a city of machines.
+
+Cranes lift the boxes. Gates let the trucks in and out. Berths hold the ships. Pumps, pipes and sensors run behind all of it.
+
+Each of these runs on its own control system, often from a different vendor and a different decade.
+
+The security team watches the networks.
+The operators watch the equipment.
+Most of the time, they watch from different rooms, on different screens.
+
+## Why it is hard
+
+An attacker does not need to break the crane.
+They only need to send the crane one command that looks normal.
+
+A network alarm sees traffic. It does not see whether the crane is loaded, or whether a truck is under it.
+
+For example, imagine a large building where every door has its own guard.
+Each guard checks badges. None of them talk to each other.
+A stranger who gets past one door can walk the halls, because no one holds the whole building in their head.
+
+That is how most ports are defended today.
+
+## This is work AI can do.
+
+It can hold the whole port in one picture, check every command against what the equipment is physically doing, and remember every attempt.
+
+![A crane on a quay at dusk: every crane, gate and berth is a machine an attacker can try to command.](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/figures/quay-crane-twilight.jpg)
+
+## What the port needs
+
+A sovereign AI stack the port owns brings every crane, gate and berth onto one ontology.
+
+That means one map of the port: every machine, every control system, every feed, every person who can issue a command, and how they connect.
+
+It checks every command against what the equipment is physically doing.
+A crane told to move while it is locked out, or a gate told to open with no truck booked, stands out at once.
+
+It remembers every attempt so the next one is caught faster.
+
+The control systems are read one way. The AI watches; it does not reach back into them.
+
+And a named supervisor approves every action.
+The AI drafts the response. The supervisor checks it, signs it or sends it back.
+
+Every signed decision becomes a lesson the next one starts from.
+
+## Why own it, not rent it
+
+Owning it matters for two reasons.
+
+That map of every weak point stays inside the port.
+A list of every machine, every gap and every way in is the last thing a port should send to someone else's cloud.
+
+So it runs inside the port, air gapped where it needs to be, on open weight models.
+
+And a better model ships every few months.
+An AI you rent learns for its vendor. One you own learns for you.
+
+If the AI is yours, you swap the model and keep every lesson it learned about your port.
+
+## The reference architecture
+
+The nearest design we have published is our open [reference architecture for a governed digital twin at a landlord port authority in the United States](https://codeatoms.ai/port-digital-twin-us/).
+
+It builds the one map a port's defense starts from: every asset, feed and record joined into one model the port owns.
+
+In short:
+
+- **Sources.** Eight operational systems, five live sensor feeds and one finance backbone, including the port community system, the GIS estate, AIS vessel tracking, the gate system and environmental sensors.
+- **Object model.** Thirteen typed objects and thirteen links, with the berth as the focal object. A cyber defense layer adds the control system, the command and the attempt as its objects.
+- **Models.** One self hosted open model, BGE M3, for document retrieval.
+- **Compute.** No equipment bought: about 1.1 GB of fp16 weights on the port's existing enterprise virtual machines, inside the continental United States.
+- **Cost.** No hardware line to price over three years. The design adds software and integration work to servers the port already runs.
+- **Who approves.** The twin shows; pilots, berth planners, engineers and finance staff decide in their own systems, and nothing writes back into a system of record.
+
+The design, its object model and its model register are free to reuse under CC BY 4.0.
+
+## The close
+
+A port defending itself has to get it right every time.
+An attacker only has to get it right once.
+
+A port that owns its AI knows every crane, gate and berth, checks every command against the machine it is meant for, and puts every action in front of a named supervisor.
+
+Secure the physical world on AI you own, air gapped where it needs to be, on open weight models.
+
+That is what [physical AI](https://codeatoms.ai/physical-ai/) is for.
+
+Source: [US ports face onslaught of cyber attacks, The Hill](https://thehill.com/policy/technology/6235972-us-ports-ai-cyberattacks/)
+
+Reference architecture: [https://codeatoms.ai/port-digital-twin-us/](https://codeatoms.ai/port-digital-twin-us/)
+
+Learn more at [https://codeatoms.ai](https://codeatoms.ai)
 
 
 ---
@@ -15305,6 +15555,80 @@ CEFIC. 2015. guidanCE for investigating LOGISTICS incidents and IDENTIFYING Root
 CodeNinja is a Middle Eastern American artificial intelligence lab and system of context company. It builds sovereign self-improving systems that organizations own, run inside their own boundary and improve with every decision they make.
 
 [codeatoms.ai](https://codeatoms.ai)
+
+
+---
+
+# NERC CIP compliance evidence you own
+
+Canonical: https://codeatoms.ai/nerc-cip-compliance/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+NERC CIP compliance takes a current inventory of every device on the control networks, change and configuration records, patch and access evidence, and security logs kept ready for the audit. An owned system assembles that evidence from the systems the utility already runs, read only and inside its own boundary, and a named compliance manager confirms every evidence package before it reaches the auditor.
+
+2 worked designs · 1 sector · 1 country · $477K to $510K three year compute to own
+
+## How NERC CIP compliance evidence is assembled
+
+1. **Know every device.** Sensors watching a copy of the control network traffic discover every device passively, and the inventory carries address, protocol, vendor, model, firmware version and CIP categorization for each one. Sensor rollout does not scale past 95 percent inventory coverage, because an inventory that reaches the audit incomplete is the failure the build exists to prevent. ([Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+2. **Read what you already run, one way.** The SIEM, the OT detection tool, the energy management system and the substation data platform are read one way out of the control networks, and nothing writes into an electronic security perimeter. The patch cycle design reads seven systems of record through their own APIs and exports; its only writes are draft change requests and confirmed evidence items. ([Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+3. **Join patch, change and configuration evidence.** When a vendor advisory lands, the system joins it to the device inventory, the verified configuration baseline, the national vulnerability record and the decisions made the last time that vendor's advisories touched these devices, then drafts apply or mitigate with its outage window and change request. ([A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+4. **Keep logs and captures to the audit clock.** Security logs and packet captures are held against a three year retention clock, every investigation case locks its capture evidence to itself, and each evidence artefact carries the CIP standard it answers. ([Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/))
+5. **Assemble the evidence package.** Agents on the operator's own hardware draft triage notes, retrieve playbooks and assemble the evidence package, which lands in the evidence repository where audits already look. ([Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+6. **A named person approves.** An OT security analyst decides every triage, case and risk acceptance; the asset owner approves each disposition and its change request; the compliance manager confirms each evidence package. A confirmed call becomes a precedent the next cycle retrieves. ([Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the evidence lives | In the vendor's cloud | Inside the utility's own data center: both designs keep the asset, vulnerability and evidence record inside the operator's network |
+| Who the model learns for | The vendor's product, across every customer it serves | The utility: every confirmed call becomes a precedent the next cycle retrieves |
+| When a better model ships | You wait for the vendor to adopt it | You swap the open weight model; the object model and the decision record stay |
+| Cost basis | Paid for as long as you use it | Server, support and power over three years, priced line by line in each design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/) | about 510,000 (426,000 to 600,000) | about 0.63 million, US East | about 1.66 million | Owning costs about four fifths of the deepest commitment; every rented option can stay in the United States, so the case is cost, control and a reasoning tier inside the operator's own boundary |
+| [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/) | about 477,000 (437,000 to 496,000) | about 544,000, US East | about 1.45 million | Owning costs about seven eighths of the deepest commitment (0.88) and about a third of on demand (0.33) |
+
+## Worked designs
+
+| Design | Operation | Country | What it evidences | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/) | An electric utility with more than 80 substations under NERC CIP | United States | Every device on the control networks, abnormal behaviour on them, and the CIP evidence an audit asks for, from 10 source systems through 2 adapter families | GLM 5.2 (MIT) for reasoning; Qwen3-Embedding-0.6B (Apache-2.0) for retrieval; detection stays in the procured sensors | One node of eight 141 GB HBM class GPUs in the operator's own data center: 753 GB of FP8 weights, 904 GB with the 1.2 planning factor, against 1,128 GB | About 510,000 to own (426,000 to 600,000), against about 0.63 million to rent | A named OT security analyst decides every triage, case and risk acceptance; agents draft |
+| [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/) | An electric utility's protective relays and engineering workstations under the critical infrastructure protection standards | United States | Which devices each vendor advisory touches and why, the apply or mitigate disposition, its change request and the evidence package, from seven systems of record | gpt-oss-120b (Apache-2.0, United States origin) for the applicability, disposition and evidence agents; Nomic Embed Text v2 MoE for retrieval memory | One node of eight 80 GB HBM cards (640 GB, about 10 kW) in the utility's own data center; no edge tier | About 477,000 to own (437,000 to 496,000), against about 544,000 to rent | The compliance engineer confirms each applicability decision, the asset owner approves each disposition and change request, and the compliance manager confirms each evidence package |
+
+## What it costs
+
+### [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/)
+
+- One server of eight 141 GB HBM class cards: 320,000 to 420,000, typical 370,000
+- Support at 8 to 12 percent of hardware value a year: 77,000 to 151,000
+- Power, 294,336 kWh at the US industrial average of 9.77 cents per kWh: 29,000
+- Total: 426,000 to 600,000, typical 510,000
+- The procured monitoring platform, collector servers, cabinets, time cards, switches and data diodes: carried the same in every option
+
+### [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/)
+
+- One eight card HGX H100 server, 80 GB per card, at its published starting price: 319,924
+- Support at 8 to 12 percent a year: 76,782 to 115,173, typical 95,977
+- Power, 420,480 kWh at the national average industrial or commercial price: 40,534 to 60,843
+- Total: 437,240 to 495,940, typical 476,745
+- The data diode, the servers for the rest of the stack and facilities work: not sized in the paper
+
+## Build this with us
+
+Bring your substations and control networks and we design and build the evidence system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). NERC CIP evidence is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
+
+## Questions
+
+**What does NERC CIP compliance take?** NERC CIP compliance takes a current inventory of every device on the control networks, change and configuration records, patch and access evidence, and security logs kept ready for the audit. An owned system assembles that evidence from the systems the utility already runs, read only and inside its own boundary, and a named compliance manager confirms every evidence package before it reaches the auditor.
+
+**Is it cheaper to own NERC CIP compliance software or rent it?** In the published designs, owning the reasoning node for three years costs about 510,000 US dollars against about 0.63 million on the deepest rented commitment for OT security monitoring and CIP evidence, about four fifths, and about 477,000 against about 544,000 for the OT patch cycle, about seven eighths.
+
+**Who approves NERC CIP evidence the system drafts?** A named person, in both published designs: an OT security analyst decides every triage, case and risk acceptance, the asset owner approves each patch disposition and its change request, and the compliance manager confirms each evidence package.
+
 
 
 ---

@@ -149,6 +149,8 @@
 
 ## Engineering blog
 
+- [AI for Railroad Wayside Detectors: Catch Overheating Bearings Early](https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/): In East Palestine, three detectors saw one bearing heating up and only the last raised the alarm. An AI the railroad owns follows each bearing across every detector, and a person decides every set out. By Muhammad Umar, 2026-12-09. Markdown: https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/index.md
+- [Is Your Port Safe From Cyber Attacks? AI That Checks Every Command](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/): A US port says it faces hundreds, sometimes thousands, of hacking attempts a day. An AI the port owns can check every command against what the equipment is physically doing, and a named supervisor approves every action. By Muhammad Umar, 2026-12-09. Markdown: https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/index.md
 - [Grain Bin Safety: AI That Locks the Auger While a Farmer Is Inside](https://codeatoms.ai/blog/grain-bin-safety-ai-that-locks-the-auger/): Two farmers died inside grain bins on the same day in December. An AI the farm owns can read every bin's sensors before anyone climbs in, and hold the unloading auger locked while a person is inside. By Muhammad Umar, 2026-12-08. Markdown: https://codeatoms.ai/blog/grain-bin-safety-ai-that-locks-the-auger/index.md
 - [State of the Dataset: 8 December 2026](https://codeatoms.ai/blog/state-of-the-dataset-2026-12-08/): Forty four designs, 643 ontology objects and 565 register rows, unchanged for a month, while downloads across the 45 DOIs passed 1,100 and five video posts walked existing designs end to end. By CodeNinja Atoms, 2026-12-08. Markdown: https://codeatoms.ai/blog/state-of-the-dataset-2026-12-08/index.md
 - [Cessna Trainer Power Loss: AI That Remembers Every Repair](https://codeatoms.ai/blog/ai-for-trainer-aircraft-power-loss/): A student pilot's engine quit on takeoff, and 40 of 44 trainers had fuel residue in the servo. An AI the shop owns remembers every fix, and a mechanic signs off. By Muhammad Umar, 2026-12-07. Markdown: https://codeatoms.ai/blog/ai-for-trainer-aircraft-power-loss/index.md
@@ -199,6 +201,7 @@
 ## Buying physical AI
 
 - [Predictive Maintenance Software: Own It, With Designs and Costs](https://codeatoms.ai/predictive-maintenance-software/): Predictive maintenance software forecasts failures from the sensors and records you already run. Own it: five worked designs with models, compute and cost. Markdown: https://codeatoms.ai/predictive-maintenance-software/index.md
+- [NERC CIP Compliance: Owned Evidence With Worked Designs and Costs](https://codeatoms.ai/nerc-cip-compliance/): NERC CIP compliance evidence assembled from the systems a utility already runs, on hardware it owns. Two worked US designs with models and costs. Markdown: https://codeatoms.ai/nerc-cip-compliance/index.md
 
 ## Sectors: questions answered
 
