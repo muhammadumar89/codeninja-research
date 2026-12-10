@@ -2,6 +2,7 @@
 answered in the query's own words and built only from published designs: their At a glance tables, model registers and cost appendices.
 Each page is one entry in INTENT below, so a later week adds a query by adding one spec, never a new script.
     /predictive-maintenance-software/   "predictive maintenance software" (US, 100 to 1K a month, low competition; read 2 Dec 2026)
+    /nerc-cip-compliance/               "nerc cip compliance" (US, 100 to 1K a month, medium competition; read 10 Dec 2026)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -119,7 +120,110 @@ PMS = {
     ],
 }
 
-INTENT = [PMS]
+GCW, OTV = "ot-security-cip-evidence-us", "ot-vulnerability-utility-us"
+CIP = {
+    "slug": "nerc-cip-compliance",
+    "query": "nerc cip compliance",
+    "title": "NERC CIP Compliance: Owned Evidence With Worked Designs and Costs",
+    "h1": "NERC CIP compliance evidence you own",
+    "desc": ("NERC CIP compliance evidence assembled from the systems a utility already runs, on hardware it owns. "
+             "Two worked US designs with models and costs."),
+    "lead": ("NERC CIP compliance takes a current inventory of every device on the control networks, change and configuration records, patch and "
+             "access evidence, and security logs kept ready for the audit. An owned system assembles that evidence from the systems the utility "
+             "already runs, read only and inside its own boundary, and a named compliance manager confirms every evidence package before it reaches the auditor."),
+    "designs": [GCW, OTV],
+    "cost_stat": ("$477K to $510K", "three year compute to own"),
+    "eyebrow": "NERC CIP",
+    "how_h2": "How NERC CIP compliance evidence is assembled",
+    "how_intro": "Both published designs follow the same six steps, from the device on the wire to the evidence package a named person confirms.",
+    "ro_intro": ("A rented tool and an owned system can print the same evidence report. They differ in where the asset and vulnerability record "
+                 "goes, who the model gets better for, and how the bill is built."),
+    "designs_intro": ("Two published designs for electric utilities in the United States. Each is one real operation, described by class, "
+                      "with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it evidences",
+    "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines every option carries the same, or the "
+                    "paper does not size, are named and left out of the totals."),
+    "about": ["NERC CIP", "utility cybersecurity", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your substations and control networks and we design and build the evidence system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
+                   f'NERC CIP evidence is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your substations and control networks and we design and build the evidence system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
+                 f"NERC CIP evidence is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Know every device.", "Sensors watching a copy of the control network traffic discover every device passively, and the inventory carries "
+         "address, protocol, vendor, model, firmware version and CIP categorization for each one. Sensor rollout does not scale past 95 percent "
+         "inventory coverage, because an inventory that reaches the audit incomplete is the failure the build exists to prevent.", [GCW, OTV]),
+        ("Read what you already run, one way.", "The SIEM, the OT detection tool, the energy management system and the substation data platform are "
+         "read one way out of the control networks, and nothing writes into an electronic security perimeter. The patch cycle design reads seven "
+         "systems of record through their own APIs and exports; its only writes are draft change requests and confirmed evidence items.", [GCW, OTV]),
+        ("Join patch, change and configuration evidence.", "When a vendor advisory lands, the system joins it to the device inventory, the verified "
+         "configuration baseline, the national vulnerability record and the decisions made the last time that vendor's advisories touched these "
+         "devices, then drafts apply or mitigate with its outage window and change request.", [OTV]),
+        ("Keep logs and captures to the audit clock.", "Security logs and packet captures are held against a three year retention clock, every "
+         "investigation case locks its capture evidence to itself, and each evidence artefact carries the CIP standard it answers.", [GCW]),
+        ("Assemble the evidence package.", "Agents on the operator's own hardware draft triage notes, retrieve playbooks and assemble the evidence "
+         "package, which lands in the evidence repository where audits already look.", [GCW, OTV]),
+        ("A named person approves.", "An OT security analyst decides every triage, case and risk acceptance; the asset owner approves each "
+         "disposition and its change request; the compliance manager confirms each evidence package. A confirmed call becomes a precedent the "
+         "next cycle retrieves.", [GCW, OTV]),
+    ],
+    "rent_own": [
+        ("Where the evidence lives", "In the vendor's cloud",
+         "Inside the utility's own data center: both designs keep the asset, vulnerability and evidence record inside the operator's network"),
+        ("Who the model learns for", "The vendor's product, across every customer it serves",
+         "The utility: every confirmed call becomes a precedent the next cycle retrieves"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the decision record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, support and power over three years, priced line by line in each design"),
+    ],
+    "money": [  # (design, owned, rented at the deepest three year commitment, on demand, what the arithmetic supports)
+        (GCW, "about 510,000 (426,000 to 600,000)", "about 0.63 million, US East", "about 1.66 million",
+         "Owning costs about four fifths of the deepest commitment; every rented option can stay in the United States, so the case is cost, "
+         "control and a reasoning tier inside the operator's own boundary"),
+        (OTV, "about 477,000 (437,000 to 496,000)", "about 544,000, US East", "about 1.45 million",
+         "Owning costs about seven eighths of the deepest commitment (0.88) and about a third of on demand (0.33)"),
+    ],
+    "cards": {  # per design: operation, what it evidences, models, compute, three year cost, who approves (each from the design's own At a glance and register)
+        GCW: ("An electric utility with more than 80 substations under NERC CIP",
+               "Every device on the control networks, abnormal behaviour on them, and the CIP evidence an audit asks for, from 10 source systems through 2 adapter families",
+               "GLM 5.2 (MIT) for reasoning; Qwen3-Embedding-0.6B (Apache-2.0) for retrieval; detection stays in the procured sensors",
+               "One node of eight 141 GB HBM class GPUs in the operator's own data center: 753 GB of FP8 weights, 904 GB with the 1.2 planning factor, against 1,128 GB",
+               "About 510,000 to own (426,000 to 600,000), against about 0.63 million to rent",
+               "A named OT security analyst decides every triage, case and risk acceptance; agents draft"),
+        OTV: ("An electric utility's protective relays and engineering workstations under the critical infrastructure protection standards",
+               "Which devices each vendor advisory touches and why, the apply or mitigate disposition, its change request and the evidence package, from seven systems of record",
+               "gpt-oss-120b (Apache-2.0, United States origin) for the applicability, disposition and evidence agents; Nomic Embed Text v2 MoE for retrieval memory",
+               "One node of eight 80 GB HBM cards (640 GB, about 10 kW) in the utility's own data center; no edge tier",
+               "About 477,000 to own (437,000 to 496,000), against about 544,000 to rent",
+               "The compliance engineer confirms each applicability decision, the asset owner approves each disposition and change request, and the compliance manager confirms each evidence package"),
+    },
+    "costs": {  # the appendix lines, per design (Appendix A of each paper)
+        GCW: ["One server of eight 141 GB HBM class cards: 320,000 to 420,000, typical 370,000",
+              "Support at 8 to 12 percent of hardware value a year: 77,000 to 151,000",
+              "Power, 294,336 kWh at the US industrial average of 9.77 cents per kWh: 29,000",
+              "Total: 426,000 to 600,000, typical 510,000",
+              "The procured monitoring platform, collector servers, cabinets, time cards, switches and data diodes: carried the same in every option"],
+        OTV: ["One eight card HGX H100 server, 80 GB per card, at its published starting price: 319,924",
+              "Support at 8 to 12 percent a year: 76,782 to 115,173, typical 95,977",
+              "Power, 420,480 kWh at the national average industrial or commercial price: 40,534 to 60,843",
+              "Total: 437,240 to 495,940, typical 476,745",
+              "The data diode, the servers for the rest of the stack and facilities work: not sized in the paper"],
+    },
+    "faq": [
+        ("What does NERC CIP compliance take?", None),  # None: the lead answers it
+        ("Is it cheaper to own NERC CIP compliance software or rent it?",
+         "In the published designs, owning the reasoning node for three years costs about 510,000 US dollars against about 0.63 million on the "
+         "deepest rented commitment for OT security monitoring and CIP evidence, about four fifths, and about 477,000 against about 544,000 for "
+         "the OT patch cycle, about seven eighths."),
+        ("Who approves NERC CIP evidence the system drafts?",
+         "A named person, in both published designs: an OT security analyst decides every triage, case and risk acceptance, the asset owner "
+         "approves each patch disposition and its change request, and the compliance manager confirms each evidence package."),
+    ],
+}
+
+INTENT = [PMS, CIP]
 SLUGS = [s["slug"] for s in INTENT]
 
 
@@ -162,13 +266,17 @@ def build(spec, by, today):
     cite_md = lambda fs: " (" + ", ".join(f"[{short(by[f])}]({by[f]['url']})" for f in fs) + ")"
     cs, cl = spec["cost_stat"]
     lead = spec["lead"]
-    stats = (f'<div class="stats"><span><b>{len(ds)}</b>worked designs</span><span><b>{len(secs)}</b>sectors</span>'
-             f'<span><b>{len(countries)}</b>countries</span><span><b>{E(cs)}</b>{E(cl)}</span></div>')
+    pl = lambda n, w: w if n != 1 else w[:-1].replace("countrie", "country")
+    g = lambda k, d: spec.get(k, d)  # page copy a spec may set; the defaults are the first page's own words
+    gE = lambda k, d: E(spec[k]) if k in spec else d  # the same, escaped for HTML; defaults stay exactly as the first page wrote them
+    stats = (f'<div class="stats"><span><b>{len(ds)}</b>worked designs</span><span><b>{len(secs)}</b>{pl(len(secs), "sectors")}</span>'
+             f'<span><b>{len(countries)}</b>{pl(len(countries), "countries")}</span><span><b>{E(cs)}</b>{E(cl)}</span></div>')
     steps = '<ol class="ans">' + "".join(f"<li><b>{E(h)}</b> {E(t)}{cite(fs)}</li>" for h, t, fs in spec["steps"]) + "</ol>"
     ro = table(["", "Rented SaaS tool", "Owned system"], [[f"<strong>{E(x)}</strong>", E(y), E(z)] for x, y, z in spec["rent_own"]])
     money = table(["Design", "Own, three years (USD)", "Rent, deepest three year commitment", "Rent, on demand", "What the arithmetic supports"],
                   [[a(by[f]), E(o), E(r), E(od), E(w)] for f, o, r, od, w in spec["money"]])
-    cards = table(["Design", "Operation", "Country", "What it predicts", "Models", "Compute", "Three year cost (USD)", "Who approves"],
+    ch = g("cards_head", "What it predicts")
+    cards = table(["Design", "Operation", "Country", ch, "Models", "Compute", "Three year cost (USD)", "Who approves"],
                   [[a(by[f]), E(c[0]), E(by[f]["country"]), E(c[1]), E(c[2]), E(c[3]), E(c[4]), E(c[5])] for f in spec["designs"] for c in [spec["cards"][f]]])
     costs = "".join(f'<h3>{a(by[f])}</h3><ul class="ans">' + "".join(f"<li>{E(x)}</li>" for x in spec["costs"][f]) + "</ul>" for f in spec["designs"])
     cob = []
@@ -176,47 +284,49 @@ def build(spec, by, today):
         p, w = COBUILD[s]
         cob.append(f'<a href="{BASE}/co-build/{p}/">{E(w)}</a>')
     faq = [(q, ans or lead) for q, ans in spec["faq"]]
-    body = (f'<p class="eyebrow">Predictive maintenance</p><h1>{E(spec["h1"])}</h1><p class="lead">{E(lead)}</p>{stats}'
-            + '<h2 id="how">How predictive maintenance software works</h2>'
-            + '<p class="ans">Every published design here follows the same six steps, from the sensor to the signed work order.</p>' + steps
+    how_h2 = g("how_h2", "How predictive maintenance software works")
+    build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
+                   f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')
+    body = (f'<p class="eyebrow">{gE("eyebrow", "Predictive maintenance")}</p><h1>{E(spec["h1"])}</h1><p class="lead">{E(lead)}</p>{stats}'
+            + f'<h2 id="how">{gE("how_h2", how_h2)}</h2>'
+            + f'<p class="ans">{gE("how_intro", "Every published design here follows the same six steps, from the sensor to the signed work order.")}</p>' + steps
             + '<h2 id="rent-or-own">Rent or own</h2>'
-            + '<p class="ans">A rented tool and an owned system can watch the same bearing. They differ in where the readings go, who the model gets better for, and how the bill is built.</p>'
+            + f'<p class="ans">{gE("ro_intro", "A rented tool and an owned system can watch the same bearing. They differ in where the readings go, who the model gets better for, and how the bill is built.")}</p>'
             + ro
             + '<p class="ans">The designs price both sides for three years, from public prices, dated and cited in each paper\'s Appendix A.</p>' + money
             + '<h2 id="designs">Worked designs</h2>'
-            + f'<p class="ans">{len(ds)} published designs across {len(secs)} sectors in {len(countries)} countries. Each is one real operation, described by class, '
-              'with its object model, model register and cost appendix free to reuse under CC BY 4.0.</p>' + cards
+            + '<p class="ans">' + gE("designs_intro", f'{len(ds)} published designs across {len(secs)} sectors in {len(countries)} countries. Each is one real operation, described by class, '
+              'with its object model, model register and cost appendix free to reuse under CC BY 4.0.') + '</p>' + cards
             + '<h2 id="cost">What it costs</h2>'
-            + '<p class="ans">The cost lines from each design\'s Appendix A, in US dollars over three years. Lines sold only by written quotation are named and left out of the totals.</p>'
+            + f'<p class="ans">{gE("costs_intro", "The cost lines from each design\'s Appendix A, in US dollars over three years. Lines sold only by written quotation are named and left out of the totals.")}</p>'
             + costs
             + '<h2 id="build">Build this with us</h2>'
-            + f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
-              f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
-              f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'
+            + build_html
             + f'<p class="src">Built from the published designs only: each paper\'s At a glance table, model register and Appendix A. Designed on '
               f'<a href="{BASE}/praxis/">Praxis</a>; object models load into <a href="{BASE}/hyper-ontology/">Hyper Ontology</a>. Updated {day(today)}.</p>')
     url = f"{BASE}/{spec['slug']}/"
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": spec["title"], "headline": spec["h1"], "description": spec["desc"], "url": url,
            "dateModified": today, "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/",
            "publisher": {"@type": "Organization", "@id": f"{BASE}/#org", "name": "CodeNinja Atoms", "url": f"{BASE}/"},
-           "about": [{"@type": "Thing", "name": spec["query"]}, {"@type": "Thing", "name": "predictive maintenance"}, {"@type": "Thing", "name": "industrial AI"}],
+           "about": [{"@type": "Thing", "name": n} for n in [spec["query"]] + g("about", ["predictive maintenance", "industrial AI"])],
            "citation": [{"@type": "TechArticle", "name": d["title"], "url": d["url"], **({"identifier": f"https://doi.org/{d['doi']}"} if d.get("doi") else {})} for d in ds]},
           {"@context": "https://schema.org", "@type": "FAQPage", "url": url,
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in faq]}]
     md = md_head(spec["h1"], spec["slug"], lead)
-    md += [f"{len(ds)} worked designs · {len(secs)} sectors · {len(countries)} countries · {cs} {cl}", ""]
-    md += ["## How predictive maintenance software works", ""] + [f"{i}. **{h}** {t}{cite_md(fs)}" for i, (h, t, fs) in enumerate(spec["steps"], 1)] + [""]
+    md += [f"{len(ds)} worked designs · {len(secs)} {pl(len(secs), 'sectors')} · {len(countries)} {pl(len(countries), 'countries')} · {cs} {cl}", ""]
+    md += [f"## {how_h2}", ""] + [f"{i}. **{h}** {t}{cite_md(fs)}" for i, (h, t, fs) in enumerate(spec["steps"], 1)] + [""]
     md += ["## Rent or own", ""] + md_table(["", "Rented SaaS tool", "Owned system"], [list(r) for r in spec["rent_own"]]) + [""]
     md += md_table(["Design", "Own, three years (USD)", "Rent, deepest three year commitment", "Rent, on demand", "What the arithmetic supports"],
                    [[f"[{short(by[f])}]({by[f]['url']})", o, r, od, w] for f, o, r, od, w in spec["money"]]) + [""]
-    md += ["## Worked designs", ""] + md_table(["Design", "Operation", "Country", "What it predicts", "Models", "Compute", "Three year cost (USD)", "Who approves"],
+    md += ["## Worked designs", ""] + md_table(["Design", "Operation", "Country", ch, "Models", "Compute", "Three year cost (USD)", "Who approves"],
                                                 [[f"[{short(by[f])}]({by[f]['url']})", c[0], by[f]["country"], *c[1:]] for f in spec["designs"] for c in [spec["cards"][f]]]) + [""]
     md += ["## What it costs", ""]
     for f in spec["designs"]:
         md += [f"### [{short(by[f])}]({by[f]['url']})", ""] + [f"- {x}" for x in spec["costs"][f]] + [""]
-    md += ["## Build this with us", "", f"[Build this with us]({BASE}/co-build/rail-transport/) for rail, or build it with us for "
+    md += ["## Build this with us", "", g("build_md", f"[Build this with us]({BASE}/co-build/rail-transport/) for rail, or build it with us for "
            + " or ".join(f"[{COBUILD[s][1]}]({BASE}/co-build/{COBUILD[s][0]}/)" for s in sorted(secs) if s != "rail and transportation")
-           + f" plants. Predictive maintenance is one part of [industrial AI]({BASE}/industrial-ai/).", ""]
+           + f" plants. Predictive maintenance is one part of [industrial AI]({BASE}/industrial-ai/)."), ""]
     md += ["## Questions", ""] + [x for q, t in faq for x in (f"**{q}** {t}", "")]
     visible = re.sub(r"<[^>]+>", " ", body)
     visible_dash_check(visible, "\n".join(md), spec["title"], spec["desc"])
