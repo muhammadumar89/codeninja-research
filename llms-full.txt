@@ -2958,6 +2958,255 @@ CodeNinja is a Middle Eastern-American artificial intelligence lab focused on bu
 
 ---
 
+# Tracing Listeria Outbreaks with AI: Cold Chain Lot Tracking You Own
+
+*Five outbreaks were open with no food named, one with 51 Listeria cases. An AI the food company owns joins one batch from plant to store, checks every inferred batch against what arrived, and a person decides every hold.*
+
+Canonical: https://codeatoms.ai/blog/tracing-listeria-outbreaks-with-ai/
+Author: Muhammad Umar, Cofounder, CodeNinja Atoms
+Published: 2026-12-09
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
+Watch the 90 second video: [Tracing Listeria Outbreaks with AI](https://www.youtube.com/shorts/R3WrfvakUsI)
+
+On November 4, the FDA had five multistate outbreaks open with no food yet named.
+
+One of them holds 51 Listeria cases.
+Another, a Salmonella outbreak, holds 65.
+
+Behind each number is a person who got sick and a family still waiting to hear what it was.
+
+## How it is done today
+
+To find the food, investigators follow one batch from the plant to the store.
+
+A lot code is the string of letters and numbers that names that batch.
+The federal food traceability rule asks companies to record it when food is packed, changed or shipped.
+
+But no company has to meet the full rule before July 20, 2028.
+Until then, most records track food one step forward and one step back.
+
+## Why it is hard
+
+That record is split across the plant, the cold store, the truck and the retailer.
+
+Each one speaks its own language.
+The plant knows a lot.
+The cold store knows a pallet label.
+The truck knows a shipment line.
+The retailer knows a receipt.
+
+Join them by hand and producing one lot's record takes a week and three phone calls.
+
+For mixed pallets, the FDA is weighing letting distributors record an inferred batch instead of scanning every case.
+
+An inferred batch is a guess. What matters is whether the guess gets better.
+
+For example, imagine a weather forecaster who never checks whether it rained.
+She can forecast every day for ten years and never get any better.
+The forecast only improves when someone writes down what actually happened next to what she said.
+
+## This is work AI can do.
+
+A system the company owns can check every trace against what actually arrived, and learn each week where its guesses went wrong.
+
+![Rows of lettuce in an open field: where a trace of leafy greens ends, one step before the plant.](https://codeatoms.ai/blog/tracing-listeria-outbreaks-with-ai/figures/lettuce-field-rows.jpg)
+
+## What the company needs
+
+For that, each food company needs its own AI over its own cold chain.
+
+It reads the plant, the cold stores, the reefer readings on the trucks, the transport system and the retailer's receiving notices.
+
+It keeps one map of the journey: every lot, every pallet, every dock, every truck and every temperature reading along the way.
+
+When a retailer reports a bad case, it says which pallets shared that dock and that truck.
+
+Agents draft. People decide, by name.
+A traceability analyst confirms every join.
+The quality manager approves every hold.
+The regulatory lead sends every record to the regulator.
+
+No agent places a hold or sends a record on its own.
+
+Every join a person confirms becomes memory the next trace starts from.
+
+## Why own it, not rent it
+
+That loop only runs on software the company owns.
+
+Lot records and partner data are sensitive, and the rules that place a hold should be code the company can test.
+
+And an AI you rent learns for its vendor.
+An AI you own learns for you, and every confirmed trace sharpens the next guess.
+
+A better model ships every few months.
+If the AI is yours, you swap the model in and keep every lesson it learned about your cold chain.
+
+So it runs inside the company, air gapped where it needs to be, on open weight models and software it owns.
+
+## The reference architecture
+
+We published a design for exactly this work.
+It is an open [reference architecture for a cold chain from plant to store in the United States](https://codeatoms.ai/cold-chain-ontology-us/), written for the quality and regulatory lead and the cold chain managers. The food maker is described by class, never by name.
+
+In short:
+
+- **Sources.** Eight read only systems across five custodians, entering through three adapter families: the plant execution system, the company's own and third party cold store warehouse systems, the carriers' reefer telematics, the transport system, the retailers' receiving notices, the quality hold and release system and the recall and complaint register. No adapter can write back.
+- **Object model.** 16 typed objects with 13 typed links, from the product, lot, pallet and case through the dock, truck and reefer reading to the excursion, hold, complaint, receipt and traceability record. The pallet is the hinge where the five vocabularies meet.
+- **Models.** GLM 5.3, a frontier class open weight model, self hosted as the work surface for three drafting agents: one maps identifiers, one watches temperature excursions, one drafts the trace record. Nothing is trained or fine tuned. It improves through the memory of confirmed joins.
+- **Compute.** One node of eight 141 GB cards in the company's own server room, drawing about 10 kW and holding 756 GB of weights. No compute in freezers, on docks or in trucks. Inbound feeds only, no path out.
+- **Cost.** About 591,000 US dollars to own the node for three years. Renting the same eight cards runs to about 625,000 on the deepest three year commitment, and about 1.66 million on demand.
+- **Who approves.** A named analyst, quality manager and regulatory lead. The first gate is one lot's full record in hours instead of a week.
+
+The design, its object model and its model register are free to reuse under CC BY 4.0.
+
+## The close
+
+Today an outbreak waits while people phone the plant, the cold store, the carrier and the store.
+
+A company that owns its AI holds one batch's journey in one place, checks every guess against what arrived, and puts the answer in front of a person who decides.
+
+That is how the next contaminated lot is named in hours, not after more people get sick.
+
+That is what [physical AI](https://codeatoms.ai/physical-ai/) is for.
+
+Source: [FDA Weighs Easing Lot Code Tracking Rules, Food World News](https://www.foodworldnews.com/articles/81869/20261109/fda-food-lot-code-tracking-flexibilities-outbreaks.htm)
+
+Reference architecture: [https://codeatoms.ai/cold-chain-ontology-us/](https://codeatoms.ai/cold-chain-ontology-us/)
+
+Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+
+---
+
+# Water Utility Cybersecurity: Is Your Water Safe From AI Coded Malware?
+
+*Malware that took little skill to build changed pump and valve settings at US water utilities and turned off alarms. An AI the utility owns keeps every pump, valve and controller on one map, checks commands against what the water is doing, and a named operator approves every change.*
+
+Canonical: https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/
+Author: Muhammad Umar, Cofounder, CodeNinja Atoms
+Published: 2026-12-10
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
+Watch the 90 second video: [Water Utility Cybersecurity](https://www.youtube.com/shorts/hW-CP85n-dk)
+
+Is your water utility safe from cyber attacks?
+
+On Dec 9, Dragos revealed the malware behind July's attacks on US water utilities.
+It may have been written with the help of AI.
+
+It switched pump and valve settings and turned off alarms.
+One Georgia utility lost pressure and told its customers to boil their water.
+
+## What happened
+
+The attacks came in two waves.
+
+In the first, operators were locked out of nearly 2,000 controllers at more than a hundred water utilities across the country.
+Some switched to running the plant by hand. Some shut down.
+
+In the second, the malware wrote new values into about 300 more controllers.
+About 97 percent of the ones it targeted show altered values.
+
+It needed no exploit and no password.
+It only needed a controller that could be reached from the internet.
+
+## How it is done today
+
+Today, a controller runs the pump or the valve, and the operator watches the screen.
+
+An alarm tells the operator when something is wrong.
+
+So if the attacker changes the setting and turns off the alarm, the screen looks normal.
+
+## Why it is hard
+
+A controller with altered values keeps running.
+No one sees the change until it shows up in the water itself.
+
+And most utilities hold no known good record of what each controller should be set to.
+So after an attack, they cannot easily tell what was changed.
+
+The settings live in the controllers.
+The pumps and valves live in the maintenance system.
+The pipes and pressure zones live in the map.
+
+For example, imagine a house where someone moves the thermostat and unplugs the smoke alarm.
+The thermostat still shows a number. The alarm stays quiet.
+You only find out when the house is freezing.
+
+That is how a water plant is attacked today.
+
+## This is work AI can do.
+
+It holds every setting next to what the water is doing, and notices when the two stop agreeing.
+
+![Large pipe outlets with hinged flap valves above dark water at a treatment works.](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/figures/flap-valves-outfall.jpg)
+
+## What the utility needs
+
+For that, each utility needs its own AI over its own plant.
+
+It brings every pump, valve and controller onto one ontology: one map of what each controller runs, where that water goes and which zone it feeds.
+
+It checks every command against what the water is physically doing.
+If a setting changes and the pressure falls, it says so, even when the alarm is silent.
+
+It remembers every attempt, so the next one is caught faster.
+
+A named operator approves every change.
+The AI advises. It never touches a pump or a valve on its own.
+
+## Why own it, not rent it
+
+That map of every weak point is the most sensitive file a utility holds.
+It should stay inside the utility.
+
+The control network is read one way, so nothing can flow back into it.
+
+And an AI you rent learns for its vendor.
+An AI you own learns for you, and every attempt it sees sharpens the next call.
+
+A better model ships every few months.
+If the AI is yours, you swap the model in and keep every lesson it learned about your plant.
+
+## The reference architecture
+
+We published a design for this work.
+It is an open [reference architecture for an industrial data ontology at a water utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), written for the operations superintendent, the plant engineer and the compliance manager. The utility is described by class, never by name.
+
+In short:
+
+- **Sources.** Six, all read only: the historian, reached only through a mirror behind a hardware data diode, the maintenance system, the map of pipes and zones, the lab system, the permit records and condition sensing on pump and motor frames. The platform holds no credentials in the control network.
+- **Object model.** 16 typed objects with 14 typed links, from the treatment plant, well, reservoir, pump station and pressure zone through the pump, pipe segment, PLC, RTU, tag and alarm to the work order, lab result and permit limit.
+- **Models.** An open weight model of United States origin, 117 billion parameters, for the agents that map tags, give each alarm its context and draft the monthly permit report, plus an open embedding model so every answer cites its record. Both Apache 2.0, both self hosted.
+- **Compute.** One air cooled server with two 48 GB cards in the utility's own server room. Nothing runs at the stations or wells, and no data leaves the boundary.
+- **Cost.** About 59,000 US dollars to own the server for three years. Renting the same card class runs to about 104,000 on the deepest three year commitment and about 276,000 on demand. A smaller rented card would cost less, but every rented option carries the utility's records outside its walls.
+- **Who approves.** Agents draft and named staff decide. The engineer confirms each tag mapping, the operator on shift confirms each alarm context, and the compliance manager approves the permit report before any figure leaves the room. If the historian mirror goes stale for 15 minutes, the system says so.
+
+The design, its object model and its model register are free to reuse under CC BY 4.0.
+
+## The close
+
+In July, the controllers kept running while the values inside them were wrong.
+No one system held the setting, the pump and the water side by side.
+
+A utility that owns its AI keeps that map inside its walls, reads its control network one way, and puts every change in front of a named operator.
+
+Secure the physical world on AI you own, air gapped where it needs to be, on open weight models.
+
+That is what [physical AI](https://codeatoms.ai/physical-ai/) is for.
+
+Source: [TURNTAG ICS Malware: What Dragos Recommends Asset Owners Look For and Do, Dragos](https://www.dragos.com/blog/turntag-ics-malware-struvite)
+
+Reference architecture: [https://codeatoms.ai/water-utility-ontology-us/](https://codeatoms.ai/water-utility-ontology-us/)
+
+Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+
+---
+
 # What Does It Take to Vibe Code a Truck?
 
 *Software can now be described into existence. Physical systems cannot, because the knowledge needed to design them lives in the heads of senior engineers. This is how CodeNinja Atoms is building the missing piece: deep domain expertise for physical AI system design, carried as context instead of trained into weights.*
