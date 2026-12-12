@@ -3,6 +3,8 @@ answered in the query's own words and built only from published designs: their A
 Each page is one entry in INTENT below, so a later week adds a query by adding one spec, never a new script.
     /predictive-maintenance-software/   "predictive maintenance software" (US, 100 to 1K a month, low competition; read 2 Dec 2026)
     /nerc-cip-compliance/               "nerc cip compliance" (US, 100 to 1K a month, medium competition; read 10 Dec 2026)
+    /fsma-204-compliance/               "fsma 204 compliance" (US, 100 to 1K a month, medium competition; read 11 Dec 2026, ep74)
+    /port-digital-twin/                 "port digital twin" (US, 10 to 100 a month, low competition; read 11 Dec 2026, ep74)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -14,7 +16,8 @@ from target_pages import designs, day, write, md_head, md_table, table, E, BASE,
 RAIL, WAY, STM, SAU, FRT = ("rail-fleet-condition-monitoring-us", "wayside-detector-trending-rail-us", "steam-turbine-condition-monitoring-pakistan",
                             "plant-reliability-assessment-saudi-arabia", "fertilizer-plant-reliability-pakistan")
 COBUILD = {"rail and transportation": ("rail-transport", "rail"), "energy and utilities": ("energy-and-utilities", "energy and utilities"),
-           "heavy industry and construction": ("heavy-industry-and-construction", "heavy industry")}
+           "heavy industry and construction": ("heavy-industry-and-construction", "heavy industry"),
+           "supply chain and logistics": ("supply-chain-and-logistics", "supply chain"), "maritime and ports": ("maritime-and-ports", "ports")}
 
 PMS = {
     "slug": "predictive-maintenance-software",
@@ -223,7 +226,189 @@ CIP = {
     ],
 }
 
-INTENT = [PMS, CIP]
+CCH = "cold-chain-ontology-us"
+FSMA = {
+    "slug": "fsma-204-compliance",
+    "query": "fsma 204 compliance",
+    "title": "FSMA 204 Compliance: Owned Lot Tracing, With a Design and Costs",
+    "h1": "FSMA 204 compliance records you own",
+    "desc": ("FSMA 204 compliance takes Key Data Elements at every Critical Tracking Event, produced within 24 hours. "
+             "One worked US design with models and costs."),
+    "lead": ("FSMA 204 compliance takes lot level records of the Key Data Elements at every Critical Tracking Event of shipping, receiving and "
+             "transformation for each listed food, produced within 24 hours of a records request. An owned system joins the plant's lot, the "
+             "warehouse's pallet, the carrier's reefer readings and the retailer's receipt into one traced journey on your own hardware, so a lot's "
+             "whole record takes hours instead of a week, and a named regulatory lead sends every trace record."),
+    "designs": [CCH],
+    "cost_stat": ("$546K to $615K", "three year compute to own"),
+    "eyebrow": "FSMA 204",
+    "how_h2": "How FSMA 204 traceability records are produced",
+    "how_intro": "The published design follows six steps, from the systems of record to the trace record a named person sends.",
+    "ro_intro": ("A rented tool and an owned system can print the same trace record. They differ in where the lot, partner and temperature "
+                 "record goes, who the model gets better for, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": ("One published design for a refrigerated and frozen food manufacturer in the United States, described by class, "
+                      "with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it traces",
+    "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names by class and does "
+                    "not size are named and left out of the totals."),
+    "about": ["food traceability rule", "cold chain traceability", "industrial data ontology"],
+    "build_html": (f'<p class="ans">Bring your plants, cold stores and retail partners and we design and build the traceability system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["supply chain and logistics"][0]}/">Build this with us</a>. '
+                   f'See the same join trace an outbreak in <a href="{BASE}/blog/tracing-listeria-outbreaks-with-ai/">tracing listeria outbreaks with AI</a>. '
+                   f'Lot tracing runs on an <a href="{BASE}/ontologies/">ontology</a> of the whole cold chain.</p>'),
+    "build_md": (f"Bring your plants, cold stores and retail partners and we design and build the traceability system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['supply chain and logistics'][0]}/). "
+                 f"See the same join trace an outbreak in [tracing listeria outbreaks with AI]({BASE}/blog/tracing-listeria-outbreaks-with-ai/). "
+                 f"Lot tracing runs on an [ontology]({BASE}/ontologies/) of the whole cold chain."),
+    "steps": [
+        ("Read what you already run.", "Eight systems of record across five custodians are read only: the plant manufacturing execution system, "
+         "the cold store warehouse systems, the carriers' reefer telematics, the transportation system, the retailers' receiving notices, the "
+         "quality hold and release system and the recall and complaint register. Each partner feed waits on written data terms, and no adapter "
+         "has a write path.", [CCH]),
+        ("Join five vocabularies into one lot.", "A pallet is a lot in the plant, a license plate in the warehouse, a shipment line in transport, "
+         "a receipt at the retailer and a case in a complaint. A mapping agent drafts each identifier join, runs in shadow beside the quality "
+         "managers first, and a traceability analyst confirms every join.", [CCH]),
+        ("Record every Critical Tracking Event.", "Shipping, receiving and transformation events carry the lot, the location, the custodian and "
+         "the time, so a query walks from a case to its lot, through its tracking events to the pallets, docks and trucks it shared.", [CCH]),
+        ("Join excursions to exposed lots within the hour.", "Dock and reefer readings each name their measurement point, the excursion agent "
+         "names the exposed lots, and the quality manager approves every hold, because under the refrigerated storage rule a hold is a person's "
+         "decision.", [CCH]),
+        ("Produce the trace record within 24 hours.", "The trace agent drafts the lot's whole record, the one object the model itself produces, "
+         "ahead of the rule's compliance date of July 2028. The first corridor's exit gate is that record in hours instead of a week.", [CCH]),
+        ("A named person sends it.", "The regulatory affairs lead sends every trace record; no agent sends a record to a regulator or places or "
+         "lifts a hold. Every confirmed join is kept as memory the next join reads.", [CCH]),
+    ],
+    "rent_own": [
+        ("Where the record lives", "In the vendor's cloud",
+         "On the operator's own hardware in the United States: product, lot and partner data never leave it"),
+        ("Who the model learns for", "The vendor's product, across every customer it serves",
+         "You: every confirmed join is kept as memory the next join reads"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the memory stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Node, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [  # (design, owned, rented at the deepest three year commitment, on demand, what the arithmetic supports)
+        (CCH, "about 591,000 (546,000 to 615,000)", "about 625,000, US East", "about 1.66 million",
+         "Owning costs about nine tenths of the deepest commitment (0.94) and about a third of on demand (0.36); renting is a price reference "
+         "only, because every rented option would carry product, lot and partner data off the operator's hardware"),
+    ],
+    "cards": {  # operation, what it traces, models, compute, three year cost, who approves (from the design's own At a glance and register)
+        CCH: ("A refrigerated and frozen food manufacturer shipping from its plants through cold storage to retail",
+              "Each lot's whole journey across five custodians: tracking events, dock time, trucks, reefer readings, holds and the trace record, from eight read only systems of record",
+              "GLM 5.3 for the mapping, excursion and trace agents; document reading and embedding entries by class; nothing trained or fine tuned",
+              "One node of eight 141 GB HBM cards (1,128 GB, about 10 kW) in the operator's existing server room; no compute in freezers, on docks or in trucks",
+              "About 591,000 to own (546,000 to 615,000), against about 625,000 to rent",
+              "The traceability analyst confirms every join, the quality manager approves every hold, and the regulatory affairs lead sends every trace record"),
+    },
+    "costs": {  # the appendix lines (Appendix A of the paper)
+        CCH: ["One eight card H200 node, 141 GB per card, at its configured price: 407,660",
+              "Support at 8 to 12 percent a year: 97,838 to 146,758, typical 122,298",
+              "Power, 420,480 kWh at the US average industrial or commercial price: 40,534 to 60,843",
+              "Total: 546,032 to 615,261, typical 590,801",
+              "The server for document reading and embedding, the ontology and telemetry stores, the event backbone and rack power: named by class and not sized in the paper"],
+    },
+    "faq": [
+        ("What does FSMA 204 compliance take?", None),  # None: the lead answers it
+        ("Is it cheaper to own a FSMA 204 traceability system or rent it?",
+         "In the published design, owning the reasoning node for three years costs about 591,000 US dollars against about 625,000 on the deepest "
+         "rented commitment, about nine tenths, and about a third of on demand. Renting is a price reference only, because every rented option "
+         "would carry product, lot and partner data off the operator's hardware."),
+        ("Who sends a FSMA 204 trace record?",
+         "A named person: the regulatory affairs lead sends every trace record the trace agent drafts, the quality manager approves every hold, "
+         "and the traceability analyst confirms every identifier join. No agent sends a record to a regulator."),
+    ],
+}
+
+PDT = "port-digital-twin-us"
+PORT = {
+    "slug": "port-digital-twin",
+    "query": "port digital twin",
+    "title": "Port Digital Twin: One Governed Twin, With a Design and Costs",
+    "h1": "A port digital twin you own",
+    "desc": ("A port digital twin binds a port's systems, sensor feeds and finance records into one governed model on servers it already runs. "
+             "One worked US design."),
+    "lead": ("A port digital twin binds the port's operational systems, live sensor feeds and finance records into one governed model of its "
+             "berths, channel, vessel and truck movements, parcels and documents, so land, water and money show in one picture. An owned twin runs "
+             "on the virtual machines the port already operates inside the continental United States, reads every system of record without "
+             "writing back, and leaves every decision to the pilots, berth planners, engineers and finance staff in their own systems."),
+    "designs": [PDT],
+    "cost_stat": ("No hardware", "runs on the port's existing virtual machines"),
+    "eyebrow": "Port digital twin",
+    "how_h2": "How a port digital twin works",
+    "how_intro": ("The published design follows six steps, from the systems the port already runs to the decision a named person makes in "
+                  "their own system."),
+    "ro_intro": ("A rented twin and an owned one can draw the same berth. They differ in where the port's records go, who owns the object "
+                 "model, and how the bill is built."),
+    "money_intro": "The design buys no hardware, so its Appendix A prints no owned against rented comparison.",
+    "designs_intro": ("One published design for a landlord port authority in the United States, described by class, with its object model, "
+                      "model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it joins",
+    "costs_intro": ("The design's Appendix A, in US dollars. It buys no hardware, so it prints no total; these are the lines that would change "
+                    "the answer."),
+    "about": ["maritime ports", "industrial data ontology"],
+    "build_html": (f'<p class="ans">Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: '
+                   f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
+                   f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'),
+    "build_md": (f"Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/). "
+                 f"A port twin runs on an [ontology]({BASE}/ontologies/) of the port."),
+    "steps": [
+        ("Read what you already run.", "The Port Community System, the GIS estate, finance and real estate systems, an AIS feed, terminal and "
+         "gate systems, up to five environmental sensor feeds, pilot navigation software and the document store enter through three adapter "
+         "families, and nothing writes back.", [PDT]),
+        ("Stream live feeds on one backbone.", "An open Kafka backbone carries the live feeds into the ArcGIS services the port already "
+         "operates, so the port owns the backbone instead of renting it.", [PDT]),
+        ("Bind everything to one object model.", "Thirteen typed objects with the berth as the focal object: a query that starts at a berth "
+         "reaches the vessel movements that touch it, the channel it adjoins and the current bathymetric surface, and so the under keel "
+         "condition a pilot or berth planner needs.", [PDT]),
+        ("Link documents to the map.", "One self hosted embedding model searches drawings, inspections and messages, so each drawing and "
+         "inspection sits on the asset it belongs to.", [PDT]),
+        ("Publish ten services and seven surfaces.", "Every required capability arrives as a service the port operates on its own, inside "
+         "the continental United States.", [PDT]),
+        ("People decide in their own systems.", "The twin shows; pilots, berth planners, engineers and finance staff decide in their own "
+         "systems, and no system of record is replaced.", [PDT]),
+    ],
+    "rent_own": [
+        ("Where the twin lives", "In the vendor's cloud",
+         "On virtual machines the port already operates inside the continental United States"),
+        ("Who owns the object model", "The vendor's schema",
+         "The port: everything the design builds transfers to it"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight embedding model; the object model stays"),
+        ("Cost basis", "Paid for as long as you use it",
+         "No hardware: software and integration work on servers the port already runs"),
+    ],
+    "money": [  # (design, owned, rented at the deepest three year commitment, on demand, what the arithmetic supports)
+        (PDT, "no hardware line: the twin runs on virtual machines the port already operates", "not priced: nothing is rented", "not priced",
+         "If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000"),
+    ],
+    "cards": {  # operation, what it joins, models, compute, three year cost, who decides (from the design's own At a glance and register)
+        PDT: ("A landlord port authority",
+              "Berths, channel, vessel and truck movements, bathymetry, parcels, leases, capital projects, inspections and drawings, from 8 operational systems, 5 live sensor feeds and 1 finance backbone",
+              "BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream",
+              "No equipment bought: about 1.1 GB of fp16 weights on the port's existing enterprise virtual machines",
+              "No hardware line: software and integration work on servers the port already runs",
+              "Pilots, berth planners, engineers and finance staff decide in their own systems; nothing writes back into a system of record"),
+    },
+    "costs": {  # the appendix lines (Appendix A of the paper)
+        PDT: ["No hardware and no model service: the embedding weights, about 1.1 GB at fp16, fit a virtual machine the port already runs",
+              "If the drawing and inspection corpus grows into millions of pages: a server of eight 48 GB class cards is about 85,000",
+              "If a later phase adds a generative work surface: one node of eight 141 GB class GPUs, 320,000 to 420,000"],
+    },
+    "faq": [
+        ("What is a port digital twin?", None),  # None: the lead answers it
+        ("What does a port digital twin cost?",
+         "In the published design no hardware is bought: the one model needs about 1.1 GB of weights at fp16 on virtual machines the port "
+         "already runs, so the cost is software and integration work. A generative work surface added later would be one node of eight 141 GB "
+         "class GPUs, 320,000 to 420,000 US dollars."),
+        ("Who decides in a port digital twin?",
+         "The people who decide today: pilots, berth planners, engineers and finance staff, in their own systems. The twin shows the picture "
+         "and never writes back into a system of record."),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT]
 SLUGS = [s["slug"] for s in INTENT]
 
 
@@ -269,7 +454,7 @@ def build(spec, by, today):
     pl = lambda n, w: w if n != 1 else w[:-1].replace("countrie", "country")
     g = lambda k, d: spec.get(k, d)  # page copy a spec may set; the defaults are the first page's own words
     gE = lambda k, d: E(spec[k]) if k in spec else d  # the same, escaped for HTML; defaults stay exactly as the first page wrote them
-    stats = (f'<div class="stats"><span><b>{len(ds)}</b>worked designs</span><span><b>{len(secs)}</b>{pl(len(secs), "sectors")}</span>'
+    stats = (f'<div class="stats"><span><b>{len(ds)}</b>{pl(len(ds), "worked designs")}</span><span><b>{len(secs)}</b>{pl(len(secs), "sectors")}</span>'
              f'<span><b>{len(countries)}</b>{pl(len(countries), "countries")}</span><span><b>{E(cs)}</b>{E(cl)}</span></div>')
     steps = '<ol class="ans">' + "".join(f"<li><b>{E(h)}</b> {E(t)}{cite(fs)}</li>" for h, t, fs in spec["steps"]) + "</ol>"
     ro = table(["", "Rented SaaS tool", "Owned system"], [[f"<strong>{E(x)}</strong>", E(y), E(z)] for x, y, z in spec["rent_own"]])
@@ -294,7 +479,7 @@ def build(spec, by, today):
             + '<h2 id="rent-or-own">Rent or own</h2>'
             + f'<p class="ans">{gE("ro_intro", "A rented tool and an owned system can watch the same bearing. They differ in where the readings go, who the model gets better for, and how the bill is built.")}</p>'
             + ro
-            + '<p class="ans">The designs price both sides for three years, from public prices, dated and cited in each paper\'s Appendix A.</p>' + money
+            + f'<p class="ans">{gE("money_intro", "The designs price both sides for three years, from public prices, dated and cited in each paper\'s Appendix A.")}</p>' + money
             + '<h2 id="designs">Worked designs</h2>'
             + '<p class="ans">' + gE("designs_intro", f'{len(ds)} published designs across {len(secs)} sectors in {len(countries)} countries. Each is one real operation, described by class, '
               'with its object model, model register and cost appendix free to reuse under CC BY 4.0.') + '</p>' + cards
@@ -314,7 +499,7 @@ def build(spec, by, today):
           {"@context": "https://schema.org", "@type": "FAQPage", "url": url,
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in faq]}]
     md = md_head(spec["h1"], spec["slug"], lead)
-    md += [f"{len(ds)} worked designs · {len(secs)} {pl(len(secs), 'sectors')} · {len(countries)} {pl(len(countries), 'countries')} · {cs} {cl}", ""]
+    md += [f"{len(ds)} {pl(len(ds), 'worked designs')} · {len(secs)} {pl(len(secs), 'sectors')} · {len(countries)} {pl(len(countries), 'countries')} · {cs} {cl}", ""]
     md += [f"## {how_h2}", ""] + [f"{i}. **{h}** {t}{cite_md(fs)}" for i, (h, t, fs) in enumerate(spec["steps"], 1)] + [""]
     md += ["## Rent or own", ""] + md_table(["", "Rented SaaS tool", "Owned system"], [list(r) for r in spec["rent_own"]]) + [""]
     md += md_table(["Design", "Own, three years (USD)", "Rent, deepest three year commitment", "Rent, on demand", "What the arithmetic supports"],
