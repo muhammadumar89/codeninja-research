@@ -25,6 +25,7 @@
 - [Ontologies](https://codeatoms.ai/ontologies/): what an ontology is, what it contains, and every published ontology of a real operation as hyper-ontology/1 JSON. Markdown: https://codeatoms.ai/ontologies/index.md
 - [Self-improving systems](https://codeatoms.ai/self-improving-systems/): how self-improving systems work, what makes them safe to run, and Praxis measured loop by loop on PADI. Markdown: https://codeatoms.ai/self-improving-systems/index.md
 - [Sovereign AI in Saudi Arabia](https://codeatoms.ai/saudi-arabia/): what CodeNinja Atoms builds for physical operations in the Kingdom, hosted in country and owned by the operator, with every published Saudi Arabia design. Markdown: https://codeatoms.ai/saudi-arabia/index.md
+- [Sovereign AI in Pakistan](https://codeatoms.ai/pakistan/): what CodeNinja Atoms builds for physical operations in Pakistan, hosted in country and owned by the operator, with every published Pakistan design. Markdown: https://codeatoms.ai/pakistan/index.md
 
 - [Air gapped AI for physical operations](https://codeatoms.ai/air-gapped-ai/): how CodeNinja Atoms runs AI inside an air gapped operation, what stays inside, how models are updated without a network and who approves, with every published design that runs air gapped. Markdown: https://codeatoms.ai/air-gapped-ai/index.md
 
@@ -149,6 +150,7 @@
 
 ## Engineering blog
 
+- [Factory Cybersecurity: Are Battery Plants Safe From AI Driven Cyber Attacks?](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/): A cyberattack stopped all 15 plants of a major battery maker, including its plants in the United States, and each one came back only after checks. An AI the plant owns keeps every machine, cell line and command on one map, checks each command against what the line is doing, and a named engineer approves each step of the restart. By Muhammad Umar, 2026-12-11. Markdown: https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/index.md
 - [Water Utility Cybersecurity: Is Your Water Safe From AI Coded Malware?](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/): Malware that took little skill to build changed pump and valve settings at US water utilities and turned off alarms. An AI the utility owns keeps every pump, valve and controller on one map, checks commands against what the water is doing, and a named operator approves every change. By Muhammad Umar, 2026-12-10. Markdown: https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/index.md
 - [AI for Railroad Wayside Detectors: Catch Overheating Bearings Early](https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/): In East Palestine, three detectors saw one bearing heating up and only the last raised the alarm. An AI the railroad owns follows each bearing across every detector, and a person decides every set out. By Muhammad Umar, 2026-12-09. Markdown: https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/index.md
 - [Is Your Port Safe From Cyber Attacks? AI That Checks Every Command](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/): A US port says it faces hundreds, sometimes thousands, of hacking attempts a day. An AI the port owns can check every command against what the equipment is physically doing, and a named supervisor approves every action. By Muhammad Umar, 2026-12-09. Markdown: https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/index.md
@@ -204,6 +206,8 @@
 
 - [Predictive Maintenance Software: Own It, With Designs and Costs](https://codeatoms.ai/predictive-maintenance-software/): Predictive maintenance software forecasts failures from the sensors and records you already run. Own it: five worked designs with models, compute and cost. Markdown: https://codeatoms.ai/predictive-maintenance-software/index.md
 - [NERC CIP Compliance: Owned Evidence With Worked Designs and Costs](https://codeatoms.ai/nerc-cip-compliance/): NERC CIP compliance evidence assembled from the systems a utility already runs, on hardware it owns. Two worked US designs with models and costs. Markdown: https://codeatoms.ai/nerc-cip-compliance/index.md
+- [FSMA 204 Compliance: Owned Lot Tracing, With a Design and Costs](https://codeatoms.ai/fsma-204-compliance/): FSMA 204 compliance takes Key Data Elements at every Critical Tracking Event, produced within 24 hours. One worked US design with models and costs. Markdown: https://codeatoms.ai/fsma-204-compliance/index.md
+- [Port Digital Twin: One Governed Twin, With a Design and Costs](https://codeatoms.ai/port-digital-twin/): A port digital twin binds a port's systems, sensor feeds and finance records into one governed model on servers it already runs. One worked US design. Markdown: https://codeatoms.ai/port-digital-twin/index.md
 
 ## Sectors: questions answered
 

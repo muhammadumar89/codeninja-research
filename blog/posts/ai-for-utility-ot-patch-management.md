@@ -17,8 +17,8 @@
  ],
  "audience": "For utility leaders accountable for the patch cycle, their compliance engineers and asset owners, and the data and platform engineers who would build an owned AI that works each security advisory against the utility's own records.",
  "description": "CISA flagged critical flaws in Siemens grid control room software. How an owned AI at a utility joins the records, recalls the last decision, files the audit.",
- "youtube_id": "QD4ffH3Ssls",
- "video_url": "https://www.youtube.com/watch?v=QD4ffH3Ssls",
+ "youtube_id": "pEAI95TRkX0",
+ "video_url": "https://www.youtube.com/shorts/pEAI95TRkX0",
  "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01",
  "design_url": "https://codeatoms.ai/ot-vulnerability-utility-us/",
  "cluster": "OT security + NERC CIP",
@@ -26,7 +26,7 @@
 }
 ---
 
-Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/watch?v=QD4ffH3Ssls)
+Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/shorts/pEAI95TRkX0)
 
 When the grid fails in a cold snap, families lose heat at home.
 

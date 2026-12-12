@@ -7,7 +7,7 @@ Author: Muhammad Umar, Cofounder, CodeNinja Atoms
 Published: 2026-11-25
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
-Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/watch?v=QD4ffH3Ssls)
+Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/shorts/pEAI95TRkX0)
 
 When the grid fails in a cold snap, families lose heat at home.
 

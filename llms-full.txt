@@ -829,7 +829,7 @@ Author: Muhammad Umar, Cofounder, CodeNinja Atoms
 Published: 2026-11-25
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
-Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/watch?v=QD4ffH3Ssls)
+Watch the 90 second video: [AI for Utility OT Patch Management](https://www.youtube.com/shorts/pEAI95TRkX0)
 
 When the grid fails in a cold snap, families lose heat at home.
 
@@ -1308,6 +1308,137 @@ A trained model is a computation, and a computation of this kind shows what it i
 ## About CodeNinja
 
 CodeNinja is a Middle Eastern-American artificial intelligence lab focused on building self-improving systems. We are reinventing knowledge work to close the loop between vertical AI use cases and the generalized intelligence that fuels it, accelerating the path toward organizational superintelligence.
+
+
+---
+
+# Factory Cybersecurity: Are Battery Plants Safe From AI Driven Cyber Attacks?
+
+*A cyberattack stopped all 15 plants of a major battery maker, including its plants in the United States, and each one came back only after checks. An AI the plant owns keeps every machine, cell line and command on one map, checks each command against what the line is doing, and a named engineer approves each step of the restart.*
+
+Canonical: https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/
+Author: Muhammad Umar, Cofounder, CodeNinja Atoms
+Published: 2026-12-11
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai), a fully owned subsidiary of CodeNinja
+Watch the 90 second video: [Factory Cybersecurity](https://www.youtube.com/shorts/kyBnJ1fmxiA)
+
+Is your factory safe from cyber attacks?
+
+On Dec 6, a cyberattack stopped all 15 plants of a major electric vehicle battery maker, worldwide.
+Its plants in the United States stopped with the rest.
+
+On Nov 30, CISA warned that attackers now use AI agents to break in faster and at greater scale.
+
+## What happened
+
+The attack was found in the early hours of the morning.
+
+The company shut down its own networks to stop the damage from spreading.
+With the networks down, the lines stopped too.
+
+Then every system had to be checked before a plant could start again.
+
+By the next afternoon, seven of the 15 plants had passed their checks and were running.
+By that night, ten were.
+The rest would follow in stages.
+
+When the first reports came out, it was still unclear which systems were hit, or how the attackers got in.
+
+## How it is done today
+
+A battery plant is a long chain of machines.
+
+Coating, cutting, stacking, filling, charging, testing.
+Each step runs on its own controller, often from a different vendor and a different decade.
+
+The security team watches the network.
+The engineers watch the line.
+
+When something goes wrong, the safest move is the one this plant made: pull the plug on everything.
+
+## Why it is hard
+
+Stopping is easy. Starting again is the hard part.
+
+Before a line restarts, someone has to know that every controller is running the settings it should, and that no command waiting in the system came from an attacker.
+
+That knowledge is scattered across many systems that never shared a key.
+So the checks are done by hand, plant by plant, machine by machine.
+
+For example, imagine a hospital after a power cut.
+You would not switch every machine back on at once.
+A nurse goes bed by bed, checks each patient against their chart, and only then turns the next machine on.
+
+A plant needs that chart for every machine. Most do not have one.
+
+## This is work AI can do.
+
+It can hold the whole plant in one picture, check every command against what the line is physically doing, and remember every attempt.
+
+![Rows of battery cells with their terminals: every cell line is a chain of machines an attacker can try to command.](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/figures/battery-cell-terminals.jpg)
+
+## What the plant needs
+
+An AI the plant owns puts every machine, cell line and command on one ontology.
+
+That means one map of the plant: every controller, every line, every feed, every person who can issue a command, and how they connect.
+
+It checks each command against what the line is physically doing.
+A coater told to change speed while it is stopped, or an oven told to heat with no cells inside, stands out at once.
+
+It remembers every attempt, so the next one is caught faster.
+
+The machines are read one way. The AI watches; it never writes back to a controller.
+
+And a named engineer approves each step of the restart.
+The AI shows which machines are clean and which are not. The engineer signs each one back into service.
+
+## Why own it, not rent it
+
+That map stays inside the plant.
+
+A list of every machine, every setting and every way in is the last file a factory should send to someone else's cloud.
+So it runs inside the plant, air gapped where it needs to be, on open weight models.
+
+And a better model ships every few months.
+An AI you rent learns for its vendor. One you own learns for you.
+
+If the AI is yours, you swap the model and keep every lesson it learned about your plant.
+
+## The reference architecture
+
+The video links our open [reference architecture for unifying factory systems at a government vehicle rebuild depot in the United States](https://codeatoms.ai/factory-ontology-rebuild-depot-us/).
+
+It was written for a vehicle depot, and it builds the same thing a battery plant's defense starts from: one operating map of every machine, joined across systems that never shared a key, owned by the plant.
+
+In short:
+
+- **Sources.** Five systems, all read only: production control, inventory, maintenance, the test cell software and the site's machine data standard.
+- **Object model.** 14 typed objects with 13 typed links, from the machine tool, sensor and edge gateway to the work order, part lot, test run and operator role.
+- **Models.** Three open weight models, all Apache 2.0, all self hosted: a 117 billion parameter model of United States origin for the agents, a forecasting model that spots machine condition drifting, and an embedding model for searching work orders and reports. No training run.
+- **Compute.** Small fanless boxes beside each machine group, and one server with two 48 GB cards in the depot's own server room, on its existing power.
+- **Cost.** About 67,000 US dollars to own the server for three years. Renting the same card class runs to about 104,000 on the deepest three year commitment and about 276,000 on demand.
+- **Who approves.** The system proposes and a person commits. The test cell operator signs every release, a planner approves every maintenance work order, and no machine is ever written to.
+
+The design, its object model and its model register are free to reuse under CC BY 4.0.
+
+## The close
+
+On Dec 6, the safest move was to stop everything.
+The hard part was knowing, machine by machine, when it was safe to start again.
+
+A plant that owns its AI knows every machine and every command, keeps that map inside its walls, and puts each step of the restart in front of a named engineer.
+
+Secure the physical world on AI you own, air gapped where it needs to be, on open weight models.
+
+That is what [industrial AI](https://codeatoms.ai/industrial-ai/) is for.
+
+Source: [Cyberattack disrupts global production at a battery maker, BleepingComputer](https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/)
+
+Reference architecture: [https://codeatoms.ai/factory-ontology-rebuild-depot-us/](https://codeatoms.ai/factory-ontology-rebuild-depot-us/)
+
+Learn more at [https://codeatoms.ai](https://codeatoms.ai)
 
 
 ---
@@ -13390,6 +13521,70 @@ CodeNinja is a Middle Eastern American artificial intelligence lab and system of
 
 ---
 
+# FSMA 204 compliance records you own
+
+Canonical: https://codeatoms.ai/fsma-204-compliance/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+FSMA 204 compliance takes lot level records of the Key Data Elements at every Critical Tracking Event of shipping, receiving and transformation for each listed food, produced within 24 hours of a records request. An owned system joins the plant's lot, the warehouse's pallet, the carrier's reefer readings and the retailer's receipt into one traced journey on your own hardware, so a lot's whole record takes hours instead of a week, and a named regulatory lead sends every trace record.
+
+1 worked design · 1 sector · 1 country · $546K to $615K three year compute to own
+
+## How FSMA 204 traceability records are produced
+
+1. **Read what you already run.** Eight systems of record across five custodians are read only: the plant manufacturing execution system, the cold store warehouse systems, the carriers' reefer telematics, the transportation system, the retailers' receiving notices, the quality hold and release system and the recall and complaint register. Each partner feed waits on written data terms, and no adapter has a write path. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+2. **Join five vocabularies into one lot.** A pallet is a lot in the plant, a license plate in the warehouse, a shipment line in transport, a receipt at the retailer and a case in a complaint. A mapping agent drafts each identifier join, runs in shadow beside the quality managers first, and a traceability analyst confirms every join. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+3. **Record every Critical Tracking Event.** Shipping, receiving and transformation events carry the lot, the location, the custodian and the time, so a query walks from a case to its lot, through its tracking events to the pallets, docks and trucks it shared. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+4. **Join excursions to exposed lots within the hour.** Dock and reefer readings each name their measurement point, the excursion agent names the exposed lots, and the quality manager approves every hold, because under the refrigerated storage rule a hold is a person's decision. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+5. **Produce the trace record within 24 hours.** The trace agent drafts the lot's whole record, the one object the model itself produces, ahead of the rule's compliance date of July 2028. The first corridor's exit gate is that record in hours instead of a week. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+6. **A named person sends it.** The regulatory affairs lead sends every trace record; no agent sends a record to a regulator or places or lifts a hold. Every confirmed join is kept as memory the next join reads. ([Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the record lives | In the vendor's cloud | On the operator's own hardware in the United States: product, lot and partner data never leave it |
+| Who the model learns for | The vendor's product, across every customer it serves | You: every confirmed join is kept as memory the next join reads |
+| When a better model ships | You wait for the vendor to adopt it | You swap the open weight model; the object model and the memory stay |
+| Cost basis | Paid for as long as you use it | Node, support and power over three years, priced line by line in the design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/) | about 591,000 (546,000 to 615,000) | about 625,000, US East | about 1.66 million | Owning costs about nine tenths of the deepest commitment (0.94) and about a third of on demand (0.36); renting is a price reference only, because every rented option would carry product, lot and partner data off the operator's hardware |
+
+## Worked designs
+
+| Design | Operation | Country | What it traces | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/) | A refrigerated and frozen food manufacturer shipping from its plants through cold storage to retail | United States | Each lot's whole journey across five custodians: tracking events, dock time, trucks, reefer readings, holds and the trace record, from eight read only systems of record | GLM 5.3 for the mapping, excursion and trace agents; document reading and embedding entries by class; nothing trained or fine tuned | One node of eight 141 GB HBM cards (1,128 GB, about 10 kW) in the operator's existing server room; no compute in freezers, on docks or in trucks | About 591,000 to own (546,000 to 615,000), against about 625,000 to rent | The traceability analyst confirms every join, the quality manager approves every hold, and the regulatory affairs lead sends every trace record |
+
+## What it costs
+
+### [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/)
+
+- One eight card H200 node, 141 GB per card, at its configured price: 407,660
+- Support at 8 to 12 percent a year: 97,838 to 146,758, typical 122,298
+- Power, 420,480 kWh at the US average industrial or commercial price: 40,534 to 60,843
+- Total: 546,032 to 615,261, typical 590,801
+- The server for document reading and embedding, the ontology and telemetry stores, the event backbone and rack power: named by class and not sized in the paper
+
+## Build this with us
+
+Bring your plants, cold stores and retail partners and we design and build the traceability system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/supply-chain-and-logistics/). See the same join trace an outbreak in [tracing listeria outbreaks with AI](https://codeatoms.ai/blog/tracing-listeria-outbreaks-with-ai/). Lot tracing runs on an [ontology](https://codeatoms.ai/ontologies/) of the whole cold chain.
+
+## Questions
+
+**What does FSMA 204 compliance take?** FSMA 204 compliance takes lot level records of the Key Data Elements at every Critical Tracking Event of shipping, receiving and transformation for each listed food, produced within 24 hours of a records request. An owned system joins the plant's lot, the warehouse's pallet, the carrier's reefer readings and the retailer's receipt into one traced journey on your own hardware, so a lot's whole record takes hours instead of a week, and a named regulatory lead sends every trace record.
+
+**Is it cheaper to own a FSMA 204 traceability system or rent it?** In the published design, owning the reasoning node for three years costs about 591,000 US dollars against about 625,000 on the deepest rented commitment, about nine tenths, and about a third of on demand. Renting is a price reference only, because every rented option would carry product, lot and partner data off the operator's hardware.
+
+**Who sends a FSMA 204 trace record?** A named person: the regulatory affairs lead sends every trace record the trace agent drafts, the quality manager approves every hold, and the traceability analyst confirms every identifier join. No agent sends a record to a regulator.
+
+
+
+---
+
 # Sovereign AI Architecture for a Grid Control Room in Saudi Arabia
 
 Canonical: https://codeatoms.ai/grid-control-room-saudi-arabia/
@@ -19428,6 +19623,68 @@ Utility Dive. 2025. The hidden cost of ambiguous energy software terminology Uti
 ### About CodeNinja
 
 CodeNinja is a Middle Eastern-American artificial intelligence lab focused on building self-improving systems. We are reinventing knowledge work to close the loop between vertical AI use cases and the generalized intelligence that fuels it, accelerating the path toward organizational superintelligence.
+
+
+---
+
+# A port digital twin you own
+
+Canonical: https://codeatoms.ai/port-digital-twin/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+A port digital twin binds the port's operational systems, live sensor feeds and finance records into one governed model of its berths, channel, vessel and truck movements, parcels and documents, so land, water and money show in one picture. An owned twin runs on the virtual machines the port already operates inside the continental United States, reads every system of record without writing back, and leaves every decision to the pilots, berth planners, engineers and finance staff in their own systems.
+
+1 worked design · 1 sector · 1 country · No hardware runs on the port's existing virtual machines
+
+## How a port digital twin works
+
+1. **Read what you already run.** The Port Community System, the GIS estate, finance and real estate systems, an AIS feed, terminal and gate systems, up to five environmental sensor feeds, pilot navigation software and the document store enter through three adapter families, and nothing writes back. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+2. **Stream live feeds on one backbone.** An open Kafka backbone carries the live feeds into the ArcGIS services the port already operates, so the port owns the backbone instead of renting it. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+3. **Bind everything to one object model.** Thirteen typed objects with the berth as the focal object: a query that starts at a berth reaches the vessel movements that touch it, the channel it adjoins and the current bathymetric surface, and so the under keel condition a pilot or berth planner needs. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+4. **Link documents to the map.** One self hosted embedding model searches drawings, inspections and messages, so each drawing and inspection sits on the asset it belongs to. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+5. **Publish ten services and seven surfaces.** Every required capability arrives as a service the port operates on its own, inside the continental United States. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+6. **People decide in their own systems.** The twin shows; pilots, berth planners, engineers and finance staff decide in their own systems, and no system of record is replaced. ([Port Twin](https://codeatoms.ai/port-digital-twin-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the twin lives | In the vendor's cloud | On virtual machines the port already operates inside the continental United States |
+| Who owns the object model | The vendor's schema | The port: everything the design builds transfers to it |
+| When a better model ships | You wait for the vendor to adopt it | You swap the open weight embedding model; the object model stays |
+| Cost basis | Paid for as long as you use it | No hardware: software and integration work on servers the port already runs |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Port Twin](https://codeatoms.ai/port-digital-twin-us/) | no hardware line: the twin runs on virtual machines the port already operates | not priced: nothing is rented | not priced | If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000 |
+
+## Worked designs
+
+| Design | Operation | Country | What it joins | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Port Twin](https://codeatoms.ai/port-digital-twin-us/) | A landlord port authority | United States | Berths, channel, vessel and truck movements, bathymetry, parcels, leases, capital projects, inspections and drawings, from 8 operational systems, 5 live sensor feeds and 1 finance backbone | BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream | No equipment bought: about 1.1 GB of fp16 weights on the port's existing enterprise virtual machines | No hardware line: software and integration work on servers the port already runs | Pilots, berth planners, engineers and finance staff decide in their own systems; nothing writes back into a system of record |
+
+## What it costs
+
+### [Port Twin](https://codeatoms.ai/port-digital-twin-us/)
+
+- No hardware and no model service: the embedding weights, about 1.1 GB at fp16, fit a virtual machine the port already runs
+- If the drawing and inspection corpus grows into millions of pages: a server of eight 48 GB class cards is about 85,000
+- If a later phase adds a generative work surface: one node of eight 141 GB class GPUs, 320,000 to 420,000
+
+## Build this with us
+
+Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: [Build this with us](https://codeatoms.ai/co-build/maritime-and-ports/). A port twin runs on an [ontology](https://codeatoms.ai/ontologies/) of the port.
+
+## Questions
+
+**What is a port digital twin?** A port digital twin binds the port's operational systems, live sensor feeds and finance records into one governed model of its berths, channel, vessel and truck movements, parcels and documents, so land, water and money show in one picture. An owned twin runs on the virtual machines the port already operates inside the continental United States, reads every system of record without writing back, and leaves every decision to the pilots, berth planners, engineers and finance staff in their own systems.
+
+**What does a port digital twin cost?** In the published design no hardware is bought: the one model needs about 1.1 GB of weights at fp16 on virtual machines the port already runs, so the cost is software and integration work. A generative work surface added later would be one node of eight 141 GB class GPUs, 320,000 to 420,000 US dollars.
+
+**Who decides in a port digital twin?** The people who decide today: pilots, berth planners, engineers and finance staff, in their own systems. The twin shows the picture and never writes back into a system of record.
+
 
 
 ---
