@@ -79,6 +79,7 @@ def main():
 <body>{brand.header(BASE + "/", nav, access=f"{BASE}/praxis/#access")}
 <main class="light"><div class="about">
 <h1>About CodeNinja Atoms</h1>
+<p class="stmt" id="what-is">CodeNinja Atoms (codeatoms.ai) is a Middle Eastern American sovereign AI company for air gapped physical AI operations. It builds AI that organisations own end to end: open weight models and software running inside their own walls, on <a href="https://codeatoms.ai/praxis/">CodeNinja Praxis</a> and <a href="https://codeatoms.ai/hyper-ontology/">Hyper Ontology</a>. CodeNinja Atoms is part of CodeNinja.</p>
 <section class="mission" aria-labelledby="mission-h"><p class="eyebrow" id="mission-h">Our mission</p><div>{mission}</div></section>
 <section aria-labelledby="leaders-h"><div class="leaders-h"><h2 id="leaders-h">Executive Leadership</h2><p class="eyebrow">CodeNinja founders</p></div>
 {rows}</section>
