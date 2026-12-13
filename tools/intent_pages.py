@@ -414,8 +414,8 @@ HOTBOX = {
     "query": "hot box detector",
     "title": "Hot Box Detector Trending: Warning Before the Alarm, With Costs",
     "h1": "Hot box detector readings, trended per axle",
-    "desc": ("A hot box detector alarms on one hot reading. Trended per axle across every detector a train passes, the same readings warn days "
-             "or weeks earlier. One worked US design."),
+    "desc": ("A hot box detector alarms on one hot reading. Trended per axle across every detector, the same readings warn days or "
+             "weeks earlier. One US design."),
     "lead": ("A hot box detector reads the temperature of every bearing on a passing train and alarms when one reading crosses a threshold, so "
              "the dispatcher stops the train. Trended per axle across every hot box, hot wheel, acoustic bearing and wheel impact detector the car "
              "passes, and keyed to the serialized bearing, the same readings show a bearing heating up days or weeks before any stop alarm. An owned "
