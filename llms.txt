@@ -208,6 +208,7 @@
 - [NERC CIP Compliance: Owned Evidence With Worked Designs and Costs](https://codeatoms.ai/nerc-cip-compliance/): NERC CIP compliance evidence assembled from the systems a utility already runs, on hardware it owns. Two worked US designs with models and costs. Markdown: https://codeatoms.ai/nerc-cip-compliance/index.md
 - [FSMA 204 Compliance: Owned Lot Tracing, With a Design and Costs](https://codeatoms.ai/fsma-204-compliance/): FSMA 204 compliance takes Key Data Elements at every Critical Tracking Event, produced within 24 hours. One worked US design with models and costs. Markdown: https://codeatoms.ai/fsma-204-compliance/index.md
 - [Port Digital Twin: One Governed Twin, With a Design and Costs](https://codeatoms.ai/port-digital-twin/): A port digital twin binds a port's systems, sensor feeds and finance records into one governed model on servers it already runs. One worked US design. Markdown: https://codeatoms.ai/port-digital-twin/index.md
+- [Hot Box Detector Trending: Warning Before the Alarm, With Costs](https://codeatoms.ai/hot-box-detector/): A hot box detector alarms on one hot reading. Trended per axle across every detector, the same readings warn days or weeks earlier. One US design. Markdown: https://codeatoms.ai/hot-box-detector/index.md
 
 ## Sectors: questions answered
 
