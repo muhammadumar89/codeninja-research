@@ -316,6 +316,7 @@ def main():
     title = "Co-build an Ontology for Your Operation | CodeNinja Atoms"
     desc = (f"Co-build a sovereign physical AI reference architecture and object model for one of your operations with CodeNinja Atoms, "
             f"in any of 13 sectors. {totals['designs']} designs published so far across {covered} sectors and {ncountries} countries.")
+    probs = "".join(f'<li><a href="{BASE}/{s}/">{E(a)}</a>: {E(w)}.</li>' for s, a, w, _x, _y in intent_registry.INTENT)
     body = (f'<p class="eyebrow">Co-build</p><h1>Co-build an ontology for your operation</h1>'
             f'<p class="lead">We publish the design. You bring the operation. Together they become an object model your systems can run on.</p>'
             f'<p class="rec"><strong>Recommended path.</strong> Open the page for your sector, read the nearest published design, then send the one form '
@@ -330,7 +331,7 @@ def main():
             f'<a href="{BASE}/physical-ai-system-design/">physical AI system design</a>, and as the output of a <a href="{BASE}/self-improving-ai-system/">self-improving AI system</a>; '
             f'the object models read kind by kind at <a href="{BASE}/industrial-data-ontology/">industrial data ontology</a>.</p>'
             f'<h2>Problems we solve</h2><p>Each page answers one problem in the words buyers search for, from published designs, and ends in an ask to build it with us.</p>'
-            f'<ul>{"".join(f\'<li><a href="{BASE}/{s}/">{E(a)}</a>: {E(w)}.</li>\' for s, a, w, _x, _y in intent_registry.INTENT)}</ul>'
+            f'<ul>{probs}</ul>'
             f'<ul class="sectorlist">{"".join(items)}</ul>'
             f'<h2>What this is not</h2><p>It is not a pilot that ends in a slide pack, and it is not a licence you buy before anything is designed. '
             f'It is one operation, one design document your engineers can argue with number by number, and one object model you own. '
