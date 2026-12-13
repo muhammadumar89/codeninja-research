@@ -7,6 +7,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 
 [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
+[Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from one worked freight rail design with costs.
 
 ## What does a physical AI system for rail and transportation look like?
 

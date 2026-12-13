@@ -7,6 +7,14 @@ We publish the design. You bring the operation. Together they become an object m
 
 44 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
 
+## Problems we solve
+
+- [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
+- [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/): how utility evidence is assembled from systems already running, with two worked designs and costs.
+- [FSMA 204 compliance records you own](https://codeatoms.ai/fsma-204-compliance/): lot tracing records within 24 hours, from one worked cold chain design with costs.
+- [A port digital twin you own](https://codeatoms.ai/port-digital-twin/): one governed twin of berths, channel, parcels and documents on the port's own servers.
+- [Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from one worked freight rail design with costs.
+
 ## Sectors
 
 - [Mining](https://codeatoms.ai/co-build/mining/): first design open
