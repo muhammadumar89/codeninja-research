@@ -183,10 +183,9 @@ QUERY_TITLES = {
                            "Ports and terminals use physical AI to follow every box and truck across gates, cranes and yards, on hardware they own. {n} published designs show how."),
 }
 # Buyer intent pages a sector page links down to (16j, ep64, 2 Dec 2026): sector -> [(path, anchor, what it holds)]
-INTENT_LINKS = {
-    "rail and transportation": [("predictive-maintenance-software", "Predictive maintenance software you own",
-                                 "worked designs with models, compute, three year cost and who approves")],
-}
+# Read from intent_registry.py (ep75, 13 Dec 2026) so every intent page is linked from each sector it serves.
+import intent_registry
+INTENT_LINKS = {sec: intent_registry.for_sector(sec) for _s, _a, _w, secs, _d in intent_registry.INTENT for sec in secs}
 # The 4th element is the meta description, written as the answer to the query (29 Nov 2026, ep61: the page sat at
 # position 3.7 for the question with 33 impressions and 0 clicks while its description stayed generic).
 

@@ -12,6 +12,7 @@ import html, json, datetime
 from collections import defaultdict, Counter
 from pathlib import Path
 import brand
+import intent_registry
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://codeatoms.ai"
@@ -328,6 +329,8 @@ def main():
             f'<a href="{BASE}/industrial-ai-reference-architecture/">industrial AI reference architecture</a>, as the six decisions of '
             f'<a href="{BASE}/physical-ai-system-design/">physical AI system design</a>, and as the output of a <a href="{BASE}/self-improving-ai-system/">self-improving AI system</a>; '
             f'the object models read kind by kind at <a href="{BASE}/industrial-data-ontology/">industrial data ontology</a>.</p>'
+            f'<h2>Problems we solve</h2><p>Each page answers one problem in the words buyers search for, from published designs, and ends in an ask to build it with us.</p>'
+            f'<ul>{"".join(f\'<li><a href="{BASE}/{s}/">{E(a)}</a>: {E(w)}.</li>\' for s, a, w, _x, _y in intent_registry.INTENT)}</ul>'
             f'<ul class="sectorlist">{"".join(items)}</ul>'
             f'<h2>What this is not</h2><p>It is not a pilot that ends in a slide pack, and it is not a licence you buy before anything is designed. '
             f'It is one operation, one design document your engineers can argue with number by number, and one object model you own. '
@@ -344,7 +347,7 @@ def main():
     md = ["# Co-build an ontology for your operation", "", f"Canonical: {BASE}/co-build/", "Publisher: CodeNinja Atoms (https://codeatoms.ai)", "",
           "We publish the design. You bring the operation. Together they become an object model your systems can run on.", "",
           f"{totals['designs']} reference architectures are published so far, across {covered} of the 13 sectors on the grid, in {clist(countries)}.", "",
-          "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
+          "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
           "", "## What you bring", ""] + [f"- {h}: {t}" for h, t in BRING_YOU] + ["", "## What comes out", ""] + [f"- {h}: {t}" for h, t in OUT]
     (ROOT / "co-build" / "index.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"co-build/: index + {len(SECTORS)} sector pages ({covered} sectors published, {totals['designs']} designs)")

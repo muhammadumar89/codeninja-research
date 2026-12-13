@@ -497,6 +497,8 @@ HOTBOX = {
 
 INTENT = [PMS, CIP, FSMA, PORT, HOTBOX]
 SLUGS = [s["slug"] for s in INTENT]
+import intent_registry
+assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
 
 
 def sources(f):

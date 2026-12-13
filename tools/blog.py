@@ -10,6 +10,7 @@ block at the end.
 import html, json, re, datetime, subprocess, math, hashlib
 from pathlib import Path
 import brand
+import intent_registry
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
@@ -215,6 +216,13 @@ def shell(path, title, desc, body, ld, og_image, og_type="website", extra_head="
 {brand.SCRIPT}</body></html>"""
 
 
+def intent_ask(p):
+    """ep75 (13 Dec 2026): a post whose design has a buyer intent page links to it, so video viewers reach the co-build ask."""
+    slug = (p.get("design_url") or "").rstrip("/").rsplit("/", 1)[-1]
+    links = intent_registry.for_design(slug) if slug else []
+    return "".join(f'<p class="ans"><b>Build it for your operation:</b> <a href="{BASE}/{s}/">{E(a)}</a>, {E(w)}.</p>' for s, a, w in links)
+
+
 def post_page(p):
     body_html, _toc = md_to_html(p["body"], p["slug"])
     a = AUTHORS.get(p["author"], {})
@@ -230,7 +238,7 @@ def post_page(p):
                  + (f' · <a href="{a["sameAs"]}" rel="noopener">LinkedIn</a>' if a.get("sameAs") else "") + "</p></div></div>")
     body = (f'<article class="post"><div class="tags">{tags}</div><h1>{E(p["title"])}</h1><p class="dek">{E(p["subtitle"])}</p>{byline}'
             f'<img class="coverimg" src="cover.png" alt="{E(p["title"])}" width="1600" height="900">'
-            f'<div class="body">{body_html}</div>{authorbox}</article>')
+            f'<div class="body">{body_html}</div>{intent_ask(p)}{authorbox}</article>')
     sources = re.findall(r"https?://[^\s)]+?(?=[.,;]?(?:\s|$))", p["body"].split("## Sources")[-1]) if "## Sources" in p["body"] else []
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"], "alternativeHeadline": p["subtitle"],
           "image": img, "url": p["url"], "mainEntityOfPage": p["url"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),

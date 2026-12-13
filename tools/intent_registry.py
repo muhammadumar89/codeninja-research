@@ -1,0 +1,36 @@
+"""The buyer intent pages (16j) as plain data, so every other page can link to them without importing intent_pages.py
+(intent_pages imports target_pages, which imports sector_pages: importing it from those tools would be circular).
+Umar, 13 Dec 2026 (ep75 chat): intent pages were orphans, reachable only from search. Each entry here is linked from
+its sector pages (sector_pages.py), the /co-build/ hub (co_build.py), the footer of each source design (seo.py) and every
+blog post whose design_url is one of its designs (blog.py). intent_pages.py checks this list against its INTENT specs,
+so a new intent page cannot ship without an entry here.
+    (slug, anchor, what it holds, sectors as sector_pages names them, source design slugs)
+"""
+INTENT = [
+    ("predictive-maintenance-software", "Predictive maintenance software you own",
+     "worked designs with models, compute, three year cost and who approves",
+     ["rail and transportation", "energy and utilities", "heavy industry and construction"],
+     ["rail-fleet-condition-monitoring-us", "wayside-detector-trending-rail-us", "steam-turbine-condition-monitoring-pakistan",
+      "plant-reliability-assessment-saudi-arabia", "fertilizer-plant-reliability-pakistan"]),
+    ("nerc-cip-compliance", "NERC CIP compliance evidence you own",
+     "how utility evidence is assembled from systems already running, with two worked designs and costs",
+     ["energy and utilities"], ["ot-security-cip-evidence-us", "ot-vulnerability-utility-us"]),
+    ("fsma-204-compliance", "FSMA 204 compliance records you own",
+     "lot tracing records within 24 hours, from one worked cold chain design with costs",
+     ["supply chain and logistics"], ["cold-chain-ontology-us"]),
+    ("port-digital-twin", "A port digital twin you own",
+     "one governed twin of berths, channel, parcels and documents on the port's own servers",
+     ["maritime and ports"], ["port-digital-twin-us"]),
+    ("hot-box-detector", "Hot box detector readings, trended per axle",
+     "days or weeks of warning before a stop alarm, from one worked freight rail design with costs",
+     ["rail and transportation"], ["wayside-detector-trending-rail-us"]),
+]
+SLUGS = [i[0] for i in INTENT]
+
+
+def for_sector(sector):
+    return [(s, a, w) for s, a, w, secs, _d in INTENT if sector in secs]
+
+
+def for_design(slug):
+    return [(s, a, w) for s, a, w, _secs, ds in INTENT if slug in ds]
