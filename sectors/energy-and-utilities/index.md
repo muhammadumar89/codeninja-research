@@ -8,6 +8,7 @@ Grids and plants run on control systems, maintenance records and field crews tha
 
 [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
 [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/): how utility evidence is assembled from systems already running, with two worked designs and costs.
+[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs.
 
 ## What does a physical AI system for energy and utilities look like?
 

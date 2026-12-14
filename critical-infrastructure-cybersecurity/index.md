@@ -1,0 +1,101 @@
+# Critical infrastructure cybersecurity you own
+
+Canonical: https://codeatoms.ai/critical-infrastructure-cybersecurity/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, ports and plants, and having the evidence ready when a regulator or an auditor asks. In the five published designs, an owned system runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, drafts what a person should check, and a named engineer, controller or manager decides.
+
+5 worked designs · 4 sectors · 1 country · $59K to $477K three year compute to own, priced designs
+
+## How an owned system checks critical infrastructure
+
+1. **Read what already runs, without writing into the process.** The water utility reads its historian only through a mirror behind a hardware data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port twin is a read only projection over the systems of record; the pipeline design never addresses a field device. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/))
+2. **Know every device.** The pipeline design inventories every OT device passively from network taps, with its firmware version, address and approved logic fingerprint; the utility patch design joins every vendor advisory to the device inventory and its verified configuration baseline. ([Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/))
+3. **One way out, one approved way in.** Telemetry and evidence leave each pipeline station zone through a hardware one way diode, and model updates arrive only through a separately approved change path; the water utility's diode makes the read a physical property that cannot be misconfigured into a write. ([Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/), [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/))
+4. **Run inside the operator's boundary.** Every model runs as open weights on hardware or virtual machines the operator controls: a utility server room, a utility data center, a gas control center, the port's own infrastructure inside the continental United States, and the depot's server room inside the government boundary. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/), [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/))
+5. **Draft the check, with its evidence.** Agents draft the alarm context pack and the permit report, the apply or mitigate disposition and its change request, and the evidence package, each citing the records behind it. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/), [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/))
+6. **A named person decides.** The operator on shift confirms each alarm context pack, the asset owner approves each patch disposition, a pipeline controller decides every action, port pilots, planners and engineers decide in their own systems, and the depot's test cell operator signs every release. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/), [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the record lives | In the vendor's cloud | Inside the operator's own boundary: every design keeps its records on hardware or virtual machines the operator controls |
+| How the system reaches the network | Whatever connection the service needs | Read only toward the process: diodes, read only subscriptions and projections, and nothing written to a field device |
+| When a better model ships | You wait for the vendor to adopt it | You swap the open weight model; the object model and the decision record stay |
+| Cost basis | Paid for as long as you use it | Server, support and power over three years, priced line by line in each design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) | about 59,000 (57,000 to 61,000) | about 104,000 for the same card class, US East | about 276,000 | Owning costs a little under three fifths of the same card class commitment (0.57); one rented 96 GB card of a different class is about 33,000, against which owning costs about 1.8 times as much; renting would carry the utility's records outside its boundary |
+| [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/) | about 477,000 (437,000 to 496,000) | about 544,000, US East | about 1.45 million | Owning costs about seven eighths of the deepest commitment (0.88) and about a third of on demand (0.33) |
+| [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/) | about 465,000 (432,000 to 485,000) | about 625,000, US East | about 1.66 million | Owning costs about three quarters of the deepest commitment (0.74); station hardware is priced by quotation |
+| [Port Twin](https://codeatoms.ai/port-digital-twin-us/) | no hardware line: the twin runs on virtual machines the port already operates | not priced: nothing is rented | not priced | If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000 |
+| [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/) | about 67,000 (62,000 to 70,000) | about 104,000 for the same card class, US East | about 276,000 | Owning costs a little under two thirds of the same card class commitment (0.64) and about twice the cheapest rental that holds the model (2.01), so ownership is chosen for the government boundary, not the price |
+
+## Worked designs
+
+| Design | Operation | Country | What it checks | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) | A municipal water utility in the middle of a control system migration | United States | Every alarm tag tied to the pump it measures, the station and pressure zone it serves, the open work and the permit limits on its zone, read through a hardware data diode; a 15 minute staleness alarm on the historian mirror | gpt-oss-120b for the tag mapping, alarm context and compliance drafting agents; Nomic Embed Text v2 MoE for cited retrieval; United States origin weights | One air cooled node of two 48 GB PCIe cards (96 GB) in the utility's own server room; no inference at the stations or wells | About 59,000 to own (57,000 to 61,000), against about 104,000 to rent the same card class | The engineer confirms each tag mapping, the operator on shift confirms each alarm context pack, and the compliance manager approves the monthly permit report draft |
+| [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/) | An electric utility's protective relays and engineering workstations | United States | Which devices each vendor advisory touches, joined to the device inventory and its verified configuration baseline, with the apply or mitigate disposition, change request and evidence package, from seven systems of record | gpt-oss-120b (United States origin) for the applicability, disposition and evidence agents; Nomic Embed Text v2 MoE for retrieval memory | One node of eight 80 GB HBM cards (640 GB, about 10 kW) in the utility's own data center; no edge tier | About 477,000 to own (437,000 to 496,000), against about 544,000 to rent | The compliance engineer confirms each applicability decision, the asset owner approves each disposition and change request, and no agent applies a patch |
+| [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/) | A natural gas transmission operator with compressor stations and gas control centers | United States | The OT network at every station from passive taps, with every device as inventoried, behind a hardware one way diode out of each station zone, and security directive evidence written by the monitoring | Mistral Large 3 675B for the control room assistant and the compliance agent; Chronos-2 for telemetry forecasting; RF-DETR for station cameras; BGE-M3 for retrieval | Edge modules in 7W to 60W envelopes at each station; one node of eight 141 GB HBM class GPUs in the gas control center | About 465,000 to own (432,000 to 485,000), against about 625,000 to rent | A named controller confirms or clears every leak event and decides every action; nothing writes to a field device |
+| [Port Twin](https://codeatoms.ai/port-digital-twin-us/) | A landlord port authority | United States | One governed picture of berths, channel, vessel and truck movements, leases and documents, a read only projection over 8 operational systems, 5 live sensor feeds and 1 finance backbone | BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream | No equipment bought: about 1.1 GB of fp16 weights on the port's existing enterprise virtual machines | No hardware line: software and integration work on servers the port already runs | Pilots, berth planners, engineers and finance staff decide in their own systems; nothing writes back into a system of record |
+| [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/) | A government vehicle rebuild depot | United States | A power pack failing its scripted test run traced the same day to its part lots, the machine that cut them and that machine's condition, from five read only systems | gpt-oss-120b for the work surface; Chronos-2 for machine condition forecasting; nomic-embed-text-v2-moe for retrieval; no training run | Fanless DIN rail edge boxes beside each machine group; two 48 GB PCIe cards in the depot's own server room | About 67,000 to own (62,000 to 70,000), against about 104,000 to rent the same card class | The test cell operator signs every release or return, a planner approves every maintenance work order, and no machine, test cell or site control is ever written to |
+
+## What it costs
+
+### [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/)
+
+- A 2U server that supports two GPUs, at its published starting price: 16,475
+- Two 48 GB L40S cards: 19,764
+- Support at 8 to 12 percent a year: 8,697 to 13,046, typical 10,872
+- Power at the US average commercial price, taken at the 2000 W supply rating as a ceiling: 12,169
+- Total: 57,106 to 61,454, typical 59,280
+- The hardware data diode, the historian mirror, the time card and the condition sensing: named by class and not sized in the paper
+
+### [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/)
+
+- One eight card HGX H100 server, 80 GB per card, at its published starting price: 319,924
+- Support at 8 to 12 percent a year: 76,782 to 115,173, typical 95,977
+- Power, 420,480 kWh at the national average industrial or commercial price: 40,534 to 60,843
+- Total: 437,240 to 495,940, typical 476,745
+- The data diode, the servers for the rest of the stack and facilities work: not sized in the paper
+
+### [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/)
+
+- One server of eight H200 cards of 141 GB, at its published starting price: 325,000
+- Support at 8 to 12 percent a year: 78,000 to 117,000, typical 98,000
+- Power, 294,336 kWh at the US average industrial or commercial price: 29,000 to 43,000
+- Total: 432,000 to 485,000, typical 465,000
+- Station edge modules, hazardous area enclosures, cameras, data diodes, passive network taps, methane and vibration sensors and clocks: by quotation
+
+### [Port Twin](https://codeatoms.ai/port-digital-twin-us/)
+
+- No hardware and no model service: the embedding weights, about 1.1 GB at fp16, fit a virtual machine the port already runs
+- If the drawing and inspection corpus grows into millions of pages: a server of eight 48 GB class cards is about 85,000
+- If a later phase adds a generative work surface: one node of eight 141 GB class GPUs, 320,000 to 420,000
+
+### [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/)
+
+- Two card 48 GB L40S server, as configured: 47,191
+- Support at 8 to 12 percent a year: 11,326 to 16,989, typical 14,157
+- Power, 37,843 kWh at the US average industrial or commercial price: 3,697 to 5,499
+- Total: 62,214 to 69,678, typical 66,847
+- Edge boxes, sensors, observation cameras, time card, switches and UPS units: by quotation
+
+## Build this with us
+
+Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/) for water and power, or build it with us for [oil and gas](https://codeatoms.ai/co-build/oil-and-gas/), [ports](https://codeatoms.ai/co-build/maritime-and-ports/) or [manufacturing](https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/).
+
+Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/), [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/), [pipeline cybersecurity](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), [port cyber defense](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/) and [factory cybersecurity](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/). Related pages: [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/) and [pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/).
+
+## Questions
+
+**What does critical infrastructure cybersecurity take?** Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, ports and plants, and having the evidence ready when a regulator or an auditor asks. In the five published designs, an owned system runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, drafts what a person should check, and a named engineer, controller or manager decides.
+
+**Does an owned AI system write into the control network?** Not in any of the five published designs. The water utility reads its historian through a hardware data diode and holds no credentials in the control network, the pipeline design never addresses a field device, the depot reads machines through read only subscriptions, the port twin never writes back into a system of record, and in the utility patch design no agent applies a patch.
+
+**Who approves what the system drafts?** A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the compliance manager at the electric utility, a pipeline controller, the port's pilots, planners and engineers in their own systems, and the test cell operator and planner at the depot.
+

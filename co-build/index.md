@@ -14,6 +14,9 @@ We publish the design. You bring the operation. Together they become an object m
 - [FSMA 204 compliance records you own](https://codeatoms.ai/fsma-204-compliance/): lot tracing records within 24 hours, from one worked cold chain design with costs.
 - [A port digital twin you own](https://codeatoms.ai/port-digital-twin/): one governed twin of berths, channel, parcels and documents on the port's own servers.
 - [Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from one worked freight rail design with costs.
+- [Tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/): one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs.
+- [Pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/): passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs.
+- [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs.
 
 ## Sectors
 
