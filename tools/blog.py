@@ -165,6 +165,7 @@ body{background:var(--paper)}html.js header.top:not(.solid):not(.open){backgroun
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.tags a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--rule-l);padding:6px 10px}
 .tags a:hover{border-color:var(--ink)}
 .post h1{font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.034em;color:var(--ink);margin:0 0 18px}
+.post .ask{font-size:17px;line-height:1.5;margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--red);background:#f6f5f2}.post .ask a{font-weight:600}
 .post .dek{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.1vw,25px);line-height:1.42;color:var(--muted-l);margin:0 0 28px}
 .byline{display:flex;align-items:center;gap:14px;padding:18px 0;border-top:1px solid var(--rule-l);border-bottom:1px solid var(--rule-l);margin-bottom:36px;font-size:14.5px;color:var(--muted-l)}
 .byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}.byline b{color:var(--ink);font-weight:500}.byline a{color:inherit;text-decoration:none}
@@ -223,6 +224,36 @@ def intent_ask(p):
     return "".join(f'<p class="ans"><b>Build it for your operation:</b> <a href="{BASE}/{s}/">{E(a)}</a>, {E(w)}.</p>' for s, a, w in links)
 
 
+COBUILD_SLUG = {"rail and transportation": "rail-transport", "aviation and aerospace manufacturing": "aviation-manufacturing"}
+
+
+def _design_row(slug):
+    for l in (ROOT / "dataset" / "designs.jsonl").read_text(encoding="utf-8").splitlines():
+        if l.strip():
+            r = json.loads(l)
+            if r.get("design_id") == slug:
+                return r
+    return None
+
+
+def first_screen_ask(p):
+    """ep76 (14 Dec 2026, approved move video-post-first-screen-ask): a video post whose design is a US design carries a plain
+    'Build this with us' ask under the dek, so a viewer arriving from YouTube sees the co-build path before the long read."""
+    if not p.get("youtube_id"):
+        return ""
+    slug = (p.get("design_url") or "").rstrip("/").rsplit("/", 1)[-1]
+    r = _design_row(slug) if slug else None
+    if not r or r.get("country") != "United States":
+        return ""
+    sec = r.get("sector") or ""
+    path = COBUILD_SLUG.get(sec, sec.replace(" ", "-"))
+    if not (ROOT / "co-build" / path / "index.html").exists():
+        path = ""
+    href = f"{BASE}/co-build/{path + '/' if path else ''}"
+    return (f'<p class="ask"><b>Run this in your operation?</b> We design and build it with you, on your hardware, and you own it. '
+            f'<a href="{href}">Build this with us</a></p>')
+
+
 def post_page(p):
     body_html, _toc = md_to_html(p["body"], p["slug"])
     a = AUTHORS.get(p["author"], {})
@@ -236,7 +267,7 @@ def post_page(p):
     authorbox = (f'<div class="authorbox">' + (f'<img src="{a["photo"]}" alt="" width="72" height="72">' if a.get("photo") else "")
                  + f'<div><b>{E(p["author"])}</b><p>{E(p.get("author_role", ""))}. <a href="{a.get("url", BASE + "/about/")}">About the leadership</a>'
                  + (f' · <a href="{a["sameAs"]}" rel="noopener">LinkedIn</a>' if a.get("sameAs") else "") + "</p></div></div>")
-    body = (f'<article class="post"><div class="tags">{tags}</div><h1>{E(p["title"])}</h1><p class="dek">{E(p["subtitle"])}</p>{byline}'
+    body = (f'<article class="post"><div class="tags">{tags}</div><h1>{E(p["title"])}</h1><p class="dek">{E(p["subtitle"])}</p>{byline}{first_screen_ask(p)}'
             f'<img class="coverimg" src="cover.png" alt="{E(p["title"])}" width="1600" height="900">'
             f'<div class="body">{body_html}</div>{intent_ask(p)}{authorbox}</article>')
     sources = re.findall(r"https?://[^\s)]+?(?=[.,;]?(?:\s|$))", p["body"].split("## Sources")[-1]) if "## Sources" in p["body"] else []
