@@ -361,8 +361,8 @@ def main():
             crumbs += [(title.split(":")[0].split("|")[0].strip(), url)]
         else:
             crumbs = []
-        md = "index.md" if kind in ("sector", "post", "dev", "padi", "cobuild", "memo", "target") and (folder / "index.md").exists() else None
-        if kind in ("sector", "post", "dev", "padi", "cobuild", "memo", "target") and md:
+        md = "index.md" if (kind in ("sector", "post", "dev", "padi", "cobuild", "memo", "target") or slug == "about") and (folder / "index.md").exists() else None
+        if md:
             mds.append((folder / "index.md").read_text(encoding="utf-8"))
         if kind in ("design", "method"):
             h = enrich_article(h, image if kind == "design" else None, slug)

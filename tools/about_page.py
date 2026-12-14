@@ -89,6 +89,15 @@ def main():
 {brand.SCRIPT}</body></html>"""
     (ROOT / "about").mkdir(exist_ok=True)
     (ROOT / "about" / "index.html").write_text(out, encoding="utf-8")
+    # ep76 (14 Dec 2026): a Markdown copy, so /about/index.md answers like every other entity page (ep75 found it 404)
+    md = ["# About CodeNinja Atoms", "",
+          "CodeNinja Atoms (codeatoms.ai) is a Middle Eastern American sovereign AI company for air gapped physical AI operations. It builds AI that "
+          f"organisations own end to end: open weight models and software running inside their own walls, on [CodeNinja Praxis]({BASE}/praxis/) and "
+          f"[Hyper Ontology]({BASE}/hyper-ontology/). CodeNinja Atoms is part of CodeNinja.", "", "## Our mission", ""]
+    md += [x for p in MISSION for x in (p, "")]
+    md += ["## Executive Leadership", ""] + [x for p in LEADERS for x in (f"### {p['name']}", "", p["title"], "", p["bio"], "", f"LinkedIn: {p['link']}", "")]
+    md += [f"CodeNinja Atoms is a fully owned subsidiary of [CodeNinja]({brand.PARENT}).", ""]
+    (ROOT / "about" / "index.md").write_text("\n".join(md), encoding="utf-8")
     print("about/index.html", len(out))
 
 
