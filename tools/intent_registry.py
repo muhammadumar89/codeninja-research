@@ -24,6 +24,17 @@ INTENT = [
     ("hot-box-detector", "Hot box detector readings, trended per axle",
      "days or weeks of warning before a stop alarm, from one worked freight rail design with costs",
      ["rail and transportation"], ["wayside-detector-trending-rail-us"]),
+    ("tailings-monitoring", "Tailings monitoring you own",
+     "one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs",
+     ["mining"], ["tailings-monitoring-us"]),
+    ("pipeline-cybersecurity", "Pipeline cybersecurity you own",
+     "passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs",
+     ["oil and gas"], ["pipeline-integrity-gas-transmission-us"]),
+    ("critical-infrastructure-cybersecurity", "Critical infrastructure cybersecurity you own",
+     "what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs",
+     ["energy and utilities", "oil and gas", "maritime and ports", "discrete manufacturing and automotive"],
+     ["water-utility-ontology-us", "ot-vulnerability-utility-us", "pipeline-integrity-gas-transmission-us", "port-digital-twin-us",
+      "factory-ontology-rebuild-depot-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 

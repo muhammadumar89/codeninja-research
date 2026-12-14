@@ -6,6 +6,10 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /fsma-204-compliance/               "fsma 204 compliance" (US, 100 to 1K a month, medium competition; read 11 Dec 2026, ep74)
     /port-digital-twin/                 "port digital twin" (US, 10 to 100 a month, low competition; read 11 Dec 2026, ep74)
     /hot-box-detector/                  "hot box detector" (US, 10 to 100 a month, low competition; read 13 Dec 2026, ep75)
+    /tailings-monitoring/               "tailings monitoring" (US, 10 to 100 a month, low competition, rising year on year; read 14 Dec 2026)
+    /pipeline-cybersecurity/            "pipeline cybersecurity" (US, 10 to 100 a month, low competition, stable; read 14 Dec 2026)
+    /critical-infrastructure-cybersecurity/  "critical infrastructure cybersecurity" (US, 100 to 1K a month, low competition, +900% three month;
+                                        read 14 Dec 2026; hub over the five US cyber Shorts' designs)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -18,7 +22,9 @@ RAIL, WAY, STM, SAU, FRT = ("rail-fleet-condition-monitoring-us", "wayside-detec
                             "plant-reliability-assessment-saudi-arabia", "fertilizer-plant-reliability-pakistan")
 COBUILD = {"rail and transportation": ("rail-transport", "rail"), "energy and utilities": ("energy-and-utilities", "energy and utilities"),
            "heavy industry and construction": ("heavy-industry-and-construction", "heavy industry"),
-           "supply chain and logistics": ("supply-chain-and-logistics", "supply chain"), "maritime and ports": ("maritime-and-ports", "ports")}
+           "supply chain and logistics": ("supply-chain-and-logistics", "supply chain"), "maritime and ports": ("maritime-and-ports", "ports"),
+           "mining": ("mining", "mining"), "oil and gas": ("oil-and-gas", "oil and gas"),
+           "discrete manufacturing and automotive": ("discrete-manufacturing-and-automotive", "manufacturing")}
 
 PMS = {
     "slug": "predictive-maintenance-software",
@@ -495,7 +501,350 @@ HOTBOX = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX]
+TSF = "tailings-monitoring-us"
+TAIL = {
+    "slug": "tailings-monitoring",
+    "query": "tailings monitoring",
+    "title": "Tailings Monitoring: One Section Story You Own, With Costs",
+    "h1": "Tailings monitoring you own",
+    "desc": ("Tailings monitoring joins piezometers, inclinometers, radar surveys and inspection walks into one argument an engineer "
+             "confirms. One worked US design."),
+    "lead": ("Tailings monitoring reads the piezometers, inclinometers, survey prisms, seepage weirs, pond level gauges and weather stations on a "
+             "tailings storage facility, with satellite radar surveys and the daily inspection walks, so the engineers see an embankment section "
+             "drifting before it reaches a trigger. An owned system joins each reading to the deposition, the rain and the instruments around it "
+             "into one argument for the section, on the owner's own hardware, and a named engineer confirms every pattern before anyone acts on it."),
+    "designs": [TSF],
+    "cost_stat": ("About $456K", "three year cost to own the node"),
+    "eyebrow": "Tailings monitoring",
+    "how_h2": "How tailings monitoring readings become one argument",
+    "how_intro": "The published design follows six steps, from the instruments already in the embankment to the response a named engineer approves.",
+    "ro_intro": ("A rented service and an owned system can draw the same piezometer trend. They differ in where the instrument, survey and "
+                 "inspection record goes, who the model gets better for, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": ("One published design for a mining company in the United States running one high consequence tailings storage facility, "
+                      "described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names by class and does not "
+                    "size are named and left out of the totals."),
+    "about": ["tailings management", "dam safety monitoring", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your instruments, inspections and the engineer of record\'s reports and we design and build the monitoring system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/mining/">Build this with us</a>. '
+                   f'Tailings monitoring runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your instruments, inspections and the engineer of record's reports and we design and build the monitoring system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/mining/). "
+                 f"Tailings monitoring runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read what you already run.", "Eight systems of record are read only through two adapter families: the instrumentation data logger network "
+         "and its historian, the satellite radar deformation reports, the daily inspection app, the trigger action response plan, the engineer of "
+         "record's reports and drawings, the deposition and raise plans, the water balance model and the regulator's correspondence. Nothing writes "
+         "into a system of record.", [TSF]),
+        ("Screen every reading at the edge.", "Granite Tiny Time Mixers screens every reading for anomalies on CPU class edge units at the logger "
+         "network, inside the reading interval, and keeps screening against the local model when the link to the server room fails.", [TSF]),
+        ("Build trend baselines.", "Chronos-2 builds trend baselines zero shot with rainfall and pond level as covariates, so a piezometer rising "
+         "slowly after a deposition change and a wet month shows as a residual against its own conditions.", [TSF]),
+        ("Join the reading into one section story.", "The pattern agent joins the reading to the deposition that moved the beach toward it, the "
+         "rain that fell, the inclinometer two hundred feet away, last quarter's radar survey and the matching past episodes, in an object model "
+         "anchored on the engineer of record's section definitions.", [TSF]),
+        ("Keep the alarm path you trust.", "The existing trigger action response plan alarm path keeps firing untouched. Pattern drafts sit beside "
+         "it, held to an alert budget per engineer per shift and a false trigger rate gate.", [TSF]),
+        ("A named engineer decides.", "The tailings engineer confirms every pattern draft, the responsible tailings facility engineer approves every "
+         "response draft, and the engineer of record approves every regulator submission. Every confirmed pattern and its outcome is kept as "
+         "memory the next trigger is read against.", [TSF]),
+    ],
+    "rent_own": [
+        ("Where the record lives", "In the vendor's cloud",
+         "On the owner's own hardware in the United States: instrument, survey and inspection data never leave it"),
+        ("Who the model learns for", "The vendor's product, across every customer it serves",
+         "You: every confirmed pattern and its outcome is kept as memory the next trigger is read against"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the memory stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Node, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [
+        (TSF, "about 456,000 (437,000 to 496,000)", "about 544,000, US East", "about 1.45 million",
+         "Owning costs about five sixths of the deepest commitment (0.84) and a little under a third of on demand (0.32); renting is a price "
+         "reference only, because every rented option would carry instrument, survey and inspection data off the owner's hardware"),
+    ],
+    "cards": {
+        TSF: ("A mining company running one high consequence tailings storage facility",
+              "Piezometers, inclinometers, survey prisms, seepage weirs, pond level, weather, radar surveys and inspection walks, joined into one story per embankment section from eight read only systems of record",
+              "gpt-oss-120b for the pattern, response and reporting agents; Granite Tiny Time Mixers screening readings at the edge; Chronos-2 for trend baselines; Nomic Embed Text v2 MoE for cited retrieval; nothing trained into weights",
+              "CPU class edge units at the logger network; one node of eight 80 GB GPUs (640 GB, about 10 kW) in the site server room, holding 70.1 GB by the sizing rule",
+              "About 456,000 to own (437,000 to 496,000), against about 544,000 to rent",
+              "The tailings engineer confirms every pattern, the responsible tailings facility engineer approves every response, and the engineer of record approves every regulator submission"),
+    },
+    "costs": {
+        TSF: ["One eight card HGX H100 server, 80 GB per card, at its configured price: 319,924",
+              "Support at 8 to 12 percent a year: 76,782 to 115,173, typical 95,977",
+              "Power, 420,480 kWh at the US average industrial or commercial price: 40,534 to 60,843",
+              "Total: 437,240 to 495,940, typical 456,435",
+              "The edge units, the site tier server, the servers for the rest of the stack, any data diode and the room survey: named by class and not sized in the paper"],
+    },
+    "faq": [
+        ("What is tailings monitoring?", None),
+        ("What does it cost to own a tailings monitoring system?",
+         "In the published design, owning the reasoning node for three years costs about 456,000 US dollars (437,000 to 496,000) against about "
+         "544,000 on the deepest rented commitment, about five sixths, and about 1.45 million on demand. Renting is a price reference only, because "
+         "every rented option would carry instrument, survey and inspection data off the owner's hardware."),
+        ("Who decides on a tailings trigger?",
+         "A named engineer, every time: the tailings engineer confirms every pattern the system drafts, the responsible tailings facility engineer "
+         "approves every response, and the engineer of record approves every regulator submission. The existing alarm path keeps firing untouched."),
+    ],
+}
+
+PIG = "pipeline-integrity-gas-transmission-us"
+PIPE = {
+    "slug": "pipeline-cybersecurity",
+    "query": "pipeline cybersecurity",
+    "title": "Pipeline Cybersecurity: Passive OT Monitoring You Own, With Costs",
+    "h1": "Pipeline cybersecurity you own",
+    "desc": ("Pipeline cybersecurity: passive taps on every station OT network, a one way diode out of each zone and evidence from the "
+             "monitoring. One US design."),
+    "lead": ("Pipeline cybersecurity starts with knowing every device on the OT network at every compressor station and gas control center, "
+             "keeping the path out of each station zone one way, and showing the security directive evidence on demand. An owned system listens on "
+             "passive taps without probing a single device, sends telemetry and evidence out through a hardware one way diode, writes the security "
+             "directive evidence from the monitoring itself, and never writes to a field device; a named controller decides every action."),
+    "designs": [PIG],
+    "cost_stat": ("About $465K", "three year cost to own the control center node"),
+    "eyebrow": "Pipeline cybersecurity",
+    "how_h2": "How an owned system watches a pipeline's OT network",
+    "how_intro": "The published design follows six steps, from the network tap at the station to the action a named controller decides.",
+    "ro_intro": ("A rented service and an owned system can show the same device inventory. They differ in where the OT record goes, who the "
+                 "model gets better for, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": ("One published design for a natural gas transmission operator in the United States, described by class, with its object "
+                      "model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper prices by quotation are named "
+                    "and left out of the totals."),
+    "about": ["pipeline security", "OT security", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your stations, control centers and security plan and we design and build the monitoring system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/oil-and-gas/">Build this with us</a>. '
+                   f'Watch the problem in <a href="{BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/">pipeline cybersecurity against AI driven cyber attacks</a>. '
+                   f'Pipeline monitoring is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your stations, control centers and security plan and we design and build the monitoring system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/oil-and-gas/). "
+                 f"Watch the problem in [pipeline cybersecurity against AI driven cyber attacks]({BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/). "
+                 f"Pipeline monitoring is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Listen, never probe.", "OT network sensors listen on network taps and switched port analyzer ports at every station and both gas control "
+         "centers, decoding protocol traffic as it passes. Active scanning is ruled out because it can perturb the three generations of remote "
+         "terminal units and programmable logic controllers on the line, and a per station visibility survey settles the serial segments passive "
+         "decoding cannot see.", [PIG]),
+        ("Know every device as inventoried.", "Each OT device carries its class, vendor, firmware version, address, approved logic fingerprint and "
+         "last seen time, and every remote access session links to the device it reached, so the question of whether a station's network is "
+         "behaving as inventoried walks one object model.", [PIG]),
+        ("One way out of every station zone.", "Only telemetry, detections, forecast residuals and evidence records leave the station OT zone, "
+         "through a hardware enforced one way diode with no return path to misconfigure, chosen over a bidirectional firewall conduit. The control "
+         "engineer signs the zone and conduit design.", [PIG]),
+        ("One approved path in.", "Model and container updates never travel the diode: they enter through a separately approved change path under "
+         "management of change, pulled from an air gapped registry. When that path fails, a station keeps its last approved weights and flags the "
+         "version skew.", [PIG]),
+        ("Evidence that writes itself.", "The security directive evidence record comes from the monitoring, scoped to the operator's approved "
+         "cybersecurity implementation plan, and every record in it traces to the source event that produced it. The plan owner is engaged before "
+         "anything is installed.", [PIG]),
+        ("A named controller decides.", "Every model that could influence a decision runs in shadow mode beside the incumbent alarms before any "
+         "controller facing alert exists. A controller decides every action, shutdown stays with the certified control paths, and nothing writes "
+         "to a field device.", [PIG]),
+    ],
+    "rent_own": [
+        ("Where the OT record lives", "In the vendor's cloud",
+         "On premises in the gas control centers and at the stations: no data leaves the operator's boundary"),
+        ("How the system reaches the network", "Whatever connection the service needs",
+         "Passive taps in, a hardware one way diode out, and model updates only through a separately approved change path"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model through the approved change path; the object model stays"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Node, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [
+        (PIG, "about 465,000 (432,000 to 485,000)", "about 625,000, US East", "about 1.66 million",
+         "Owning costs about three quarters of the deepest commitment (0.74); the station modules, enclosures, cameras, diodes and sensors are "
+         "priced by quotation"),
+    ],
+    "cards": {
+        PIG: ("A natural gas transmission operator with compressor stations and gas control centers",
+              "The OT network at every station, compressor health and leak indicators, from four read only systems through three adapter families, with security directive evidence written by the monitoring",
+              "Mistral Large 3 675B for the control room assistant and the compliance agent; Chronos-2 for telemetry forecasting; RF-DETR for station camera scene detection; BGE-M3 for retrieval",
+              "Edge modules in 7W to 60W envelopes inside hazardous area enclosures at each station; one node of eight 141 GB HBM class GPUs in the gas control center",
+              "About 465,000 to own (432,000 to 485,000), against about 625,000 to rent",
+              "A named controller confirms or clears every leak event and decides every action; nothing writes to a field device"),
+    },
+    "costs": {
+        PIG: ["One server of eight H200 cards of 141 GB, at its published starting price: 325,000",
+              "Support at 8 to 12 percent a year: 78,000 to 117,000, typical 98,000",
+              "Power, 294,336 kWh at the US average industrial or commercial price: 29,000 to 43,000",
+              "Total: 432,000 to 485,000, typical 465,000",
+              "Station edge modules, hazardous area enclosures, cameras, data diodes, passive network taps, methane and vibration sensors and clocks: by quotation"],
+    },
+    "faq": [
+        ("What does pipeline cybersecurity take?", None),
+        ("How does the system reach the pipeline's OT network?",
+         "In the published design it listens on passive taps and switched port analyzer ports and never probes a device. Only telemetry, detections "
+         "and evidence records leave each station zone, through a hardware one way diode, and model updates come in only through a separately "
+         "approved change path. Nothing writes to a field device."),
+        ("What does it cost to own?",
+         "About 465,000 US dollars over three years for the control center node, support and power (432,000 to 485,000), about three quarters of "
+         "the 625,000 the deepest three year rented commitment costs; the station modules, enclosures, cameras, diodes and sensors are priced by quotation."),
+    ],
+}
+
+WAT, FAC = "water-utility-ontology-us", "factory-ontology-rebuild-depot-us"
+CICS = {
+    "slug": "critical-infrastructure-cybersecurity",
+    "query": "critical infrastructure cybersecurity",
+    "title": "Critical Infrastructure Cybersecurity: Five Designs You Own",
+    "h1": "Critical infrastructure cybersecurity you own",
+    "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, ports and plants: what an owned system checks and who "
+             "approves. Five worked US designs."),
+    "lead": ("Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, "
+             "ports and plants, and having the evidence ready when a regulator or an auditor asks. In the five published designs, an owned system "
+             "runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, "
+             "drafts what a person should check, and a named engineer, controller or manager decides."),
+    "designs": [WAT, OTV, PIG, PDT, FAC],
+    "cost_stat": ("$59K to $477K", "three year compute to own, priced designs"),
+    "eyebrow": "Critical infrastructure cybersecurity",
+    "how_h2": "How an owned system checks critical infrastructure",
+    "how_intro": "The five published designs share the same six steps, from the systems already running to the decision a named person makes.",
+    "ro_intro": ("A rented tool and an owned system can draw the same device list. They differ in where the operator's records go, how the "
+                 "system reaches the network, and how the bill is built."),
+    "designs_intro": ("Five published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
+                      "pipeline, a port authority and a vehicle rebuild depot. Each is described by class, with its object model, model register "
+                      "and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it checks",
+    "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines sold only by written quotation, or named "
+                    "by class and not sized, are named and left out of the totals."),
+    "about": ["critical infrastructure", "OT security", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a> for water and power, or build it with us for '
+                   f'<a href="{BASE}/co-build/{COBUILD["oil and gas"][0]}/">oil and gas</a>, '
+                   f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">ports</a> or '
+                   f'<a href="{BASE}/co-build/{COBUILD["discrete manufacturing and automotive"][0]}/">manufacturing</a>.</p>'
+                   f'<p class="ans">Watch each problem: <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity</a>, '
+                   f'<a href="{BASE}/blog/ai-for-utility-ot-patch-management/">utility OT patch management</a>, '
+                   f'<a href="{BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/">pipeline cybersecurity</a>, '
+                   f'<a href="{BASE}/blog/port-cyber-defense-ai-you-own/">port cyber defense</a> and '
+                   f'<a href="{BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/">factory cybersecurity</a>. '
+                   f'Related pages: <a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a> and '
+                   f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>.</p>'),
+    "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
+                 f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
+                 f"[ports]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/) or "
+                 f"[manufacturing]({BASE}/co-build/{COBUILD['discrete manufacturing and automotive'][0]}/).\n\n"
+                 f"Watch each problem: [water utility cybersecurity]({BASE}/blog/water-utility-cybersecurity-ai-coded-malware/), "
+                 f"[utility OT patch management]({BASE}/blog/ai-for-utility-ot-patch-management/), "
+                 f"[pipeline cybersecurity]({BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), "
+                 f"[port cyber defense]({BASE}/blog/port-cyber-defense-ai-you-own/) and "
+                 f"[factory cybersecurity]({BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/). "
+                 f"Related pages: [NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/) and "
+                 f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/)."),
+    "steps": [
+        ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
+         "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
+         "twin is a read only projection over the systems of record; the pipeline design never addresses a field device.", [WAT, FAC, PDT, PIG]),
+        ("Know every device.", "The pipeline design inventories every OT device passively from network taps, with its firmware version, address and "
+         "approved logic fingerprint; the utility patch design joins every vendor advisory to the device inventory and its verified configuration "
+         "baseline.", [PIG, OTV]),
+        ("One way out, one approved way in.", "Telemetry and evidence leave each pipeline station zone through a hardware one way diode, and model "
+         "updates arrive only through a separately approved change path; the water utility's diode makes the read a physical property that cannot "
+         "be misconfigured into a write.", [PIG, WAT]),
+        ("Run inside the operator's boundary.", "Every model runs as open weights on hardware or virtual machines the operator controls: a utility "
+         "server room, a utility data center, a gas control center, the port's own infrastructure inside the continental United States, and the "
+         "depot's server room inside the government boundary.", [WAT, OTV, PIG, PDT, FAC]),
+        ("Draft the check, with its evidence.", "Agents draft the alarm context pack and the permit report, the apply or mitigate disposition and "
+         "its change request, and the evidence package, each citing the records behind it.", [WAT, OTV, PIG]),
+        ("A named person decides.", "The operator on shift confirms each alarm context pack, the asset owner approves each patch disposition, a "
+         "pipeline controller decides every action, port pilots, planners and engineers decide in their own systems, and the depot's test cell "
+         "operator signs every release.", [WAT, OTV, PIG, PDT, FAC]),
+    ],
+    "rent_own": [
+        ("Where the record lives", "In the vendor's cloud",
+         "Inside the operator's own boundary: every design keeps its records on hardware or virtual machines the operator controls"),
+        ("How the system reaches the network", "Whatever connection the service needs",
+         "Read only toward the process: diodes, read only subscriptions and projections, and nothing written to a field device"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the decision record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, support and power over three years, priced line by line in each design"),
+    ],
+    "money": [
+        (WAT, "about 59,000 (57,000 to 61,000)", "about 104,000 for the same card class, US East", "about 276,000",
+         "Owning costs a little under three fifths of the same card class commitment (0.57); one rented 96 GB card of a different class is "
+         "about 33,000, against which owning costs about 1.8 times as much; renting would carry the utility's records outside its boundary"),
+        (OTV, "about 477,000 (437,000 to 496,000)", "about 544,000, US East", "about 1.45 million",
+         "Owning costs about seven eighths of the deepest commitment (0.88) and about a third of on demand (0.33)"),
+        (PIG, "about 465,000 (432,000 to 485,000)", "about 625,000, US East", "about 1.66 million",
+         "Owning costs about three quarters of the deepest commitment (0.74); station hardware is priced by quotation"),
+        (PDT, "no hardware line: the twin runs on virtual machines the port already operates", "not priced: nothing is rented", "not priced",
+         "If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000"),
+        (FAC, "about 67,000 (62,000 to 70,000)", "about 104,000 for the same card class, US East", "about 276,000",
+         "Owning costs a little under two thirds of the same card class commitment (0.64) and about twice the cheapest rental that holds the "
+         "model (2.01), so ownership is chosen for the government boundary, not the price"),
+    ],
+    "cards": {
+        WAT: ("A municipal water utility in the middle of a control system migration",
+              "Every alarm tag tied to the pump it measures, the station and pressure zone it serves, the open work and the permit limits on its zone, read through a hardware data diode; a 15 minute staleness alarm on the historian mirror",
+              "gpt-oss-120b for the tag mapping, alarm context and compliance drafting agents; Nomic Embed Text v2 MoE for cited retrieval; United States origin weights",
+              "One air cooled node of two 48 GB PCIe cards (96 GB) in the utility's own server room; no inference at the stations or wells",
+              "About 59,000 to own (57,000 to 61,000), against about 104,000 to rent the same card class",
+              "The engineer confirms each tag mapping, the operator on shift confirms each alarm context pack, and the compliance manager approves the monthly permit report draft"),
+        OTV: ("An electric utility's protective relays and engineering workstations",
+              "Which devices each vendor advisory touches, joined to the device inventory and its verified configuration baseline, with the apply or mitigate disposition, change request and evidence package, from seven systems of record",
+              "gpt-oss-120b (United States origin) for the applicability, disposition and evidence agents; Nomic Embed Text v2 MoE for retrieval memory",
+              "One node of eight 80 GB HBM cards (640 GB, about 10 kW) in the utility's own data center; no edge tier",
+              "About 477,000 to own (437,000 to 496,000), against about 544,000 to rent",
+              "The compliance engineer confirms each applicability decision, the asset owner approves each disposition and change request, and no agent applies a patch"),
+        PIG: ("A natural gas transmission operator with compressor stations and gas control centers",
+              "The OT network at every station from passive taps, with every device as inventoried, behind a hardware one way diode out of each station zone, and security directive evidence written by the monitoring",
+              "Mistral Large 3 675B for the control room assistant and the compliance agent; Chronos-2 for telemetry forecasting; RF-DETR for station cameras; BGE-M3 for retrieval",
+              "Edge modules in 7W to 60W envelopes at each station; one node of eight 141 GB HBM class GPUs in the gas control center",
+              "About 465,000 to own (432,000 to 485,000), against about 625,000 to rent",
+              "A named controller confirms or clears every leak event and decides every action; nothing writes to a field device"),
+        PDT: ("A landlord port authority",
+              "One governed picture of berths, channel, vessel and truck movements, leases and documents, a read only projection over 8 operational systems, 5 live sensor feeds and 1 finance backbone",
+              "BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream",
+              "No equipment bought: about 1.1 GB of fp16 weights on the port's existing enterprise virtual machines",
+              "No hardware line: software and integration work on servers the port already runs",
+              "Pilots, berth planners, engineers and finance staff decide in their own systems; nothing writes back into a system of record"),
+        FAC: ("A government vehicle rebuild depot",
+              "A power pack failing its scripted test run traced the same day to its part lots, the machine that cut them and that machine's condition, from five read only systems",
+              "gpt-oss-120b for the work surface; Chronos-2 for machine condition forecasting; nomic-embed-text-v2-moe for retrieval; no training run",
+              "Fanless DIN rail edge boxes beside each machine group; two 48 GB PCIe cards in the depot's own server room",
+              "About 67,000 to own (62,000 to 70,000), against about 104,000 to rent the same card class",
+              "The test cell operator signs every release or return, a planner approves every maintenance work order, and no machine, test cell or site control is ever written to"),
+    },
+    "costs": {
+        WAT: ["A 2U server that supports two GPUs, at its published starting price: 16,475",
+              "Two 48 GB L40S cards: 19,764",
+              "Support at 8 to 12 percent a year: 8,697 to 13,046, typical 10,872",
+              "Power at the US average commercial price, taken at the 2000 W supply rating as a ceiling: 12,169",
+              "Total: 57,106 to 61,454, typical 59,280",
+              "The hardware data diode, the historian mirror, the time card and the condition sensing: named by class and not sized in the paper"],
+        OTV: CIP["costs"][OTV],
+        PIG: PIPE["costs"][PIG],
+        PDT: PORT["costs"][PDT],
+        FAC: ["Two card 48 GB L40S server, as configured: 47,191",
+              "Support at 8 to 12 percent a year: 11,326 to 16,989, typical 14,157",
+              "Power, 37,843 kWh at the US average industrial or commercial price: 3,697 to 5,499",
+              "Total: 62,214 to 69,678, typical 66,847",
+              "Edge boxes, sensors, observation cameras, time card, switches and UPS units: by quotation"],
+    },
+    "faq": [
+        ("What does critical infrastructure cybersecurity take?", None),
+        ("Does an owned AI system write into the control network?",
+         "Not in any of the five published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
+         "the control network, the pipeline design never addresses a field device, the depot reads machines through read only subscriptions, the "
+         "port twin never writes back into a system of record, and in the utility patch design no agent applies a patch."),
+        ("Who approves what the system drafts?",
+         "A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the "
+         "compliance manager at the electric utility, a pipeline controller, the port's pilots, planners and engineers in their own systems, and "
+         "the test cell operator and planner at the depot."),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
