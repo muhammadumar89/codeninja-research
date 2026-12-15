@@ -9,7 +9,9 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /tailings-monitoring/               "tailings monitoring" (US, 10 to 100 a month, low competition, rising year on year; read 14 Dec 2026)
     /pipeline-cybersecurity/            "pipeline cybersecurity" (US, 10 to 100 a month, low competition, stable; read 14 Dec 2026)
     /critical-infrastructure-cybersecurity/  "critical infrastructure cybersecurity" (US, 100 to 1K a month, low competition, +900% three month;
-                                        read 14 Dec 2026; hub over the five US cyber Shorts' designs)
+                                        read 14 Dec 2026; hub over the US cyber Shorts' designs; rail added 15 Dec as the sixth story)
+    /water-cybersecurity/               "water cybersecurity" (US, 10 to 100 a month, low competition, +900% three month and year on year; read 15 Dec 2026)
+    /scada-security/                    "scada security" (US, 100 to 1K a month, low competition, +900% year on year; read 15 Dec 2026)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -694,23 +696,23 @@ WAT, FAC = "water-utility-ontology-us", "factory-ontology-rebuild-depot-us"
 CICS = {
     "slug": "critical-infrastructure-cybersecurity",
     "query": "critical infrastructure cybersecurity",
-    "title": "Critical Infrastructure Cybersecurity: Five Designs You Own",
+    "title": "Critical Infrastructure Cybersecurity: Six Designs You Own",
     "h1": "Critical infrastructure cybersecurity you own",
-    "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, ports and plants: what an owned system checks and who "
-             "approves. Five worked US designs."),
+    "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, rail, ports and plants: what an owned system checks and "
+             "who approves. Six US designs."),
     "lead": ("Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, "
-             "ports and plants, and having the evidence ready when a regulator or an auditor asks. In the five published designs, an owned system "
+             "rail, ports and plants, and having the evidence ready when a regulator or an auditor asks. In the six published designs, an owned system "
              "runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, "
              "drafts what a person should check, and a named engineer, controller or manager decides."),
-    "designs": [WAT, OTV, PIG, PDT, FAC],
-    "cost_stat": ("$59K to $477K", "three year compute to own, priced designs"),
+    "designs": [WAT, OTV, PIG, WAY, PDT, FAC],
+    "cost_stat": ("$54K to $477K", "three year compute to own, priced designs"),
     "eyebrow": "Critical infrastructure cybersecurity",
     "how_h2": "How an owned system checks critical infrastructure",
-    "how_intro": "The five published designs share the same six steps, from the systems already running to the decision a named person makes.",
+    "how_intro": "The six published designs share the same six steps, from the systems already running to the decision a named person makes.",
     "ro_intro": ("A rented tool and an owned system can draw the same device list. They differ in where the operator's records go, how the "
                  "system reaches the network, and how the bill is built."),
-    "designs_intro": ("Five published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
-                      "pipeline, a port authority and a vehicle rebuild depot. Each is described by class, with its object model, model register "
+    "designs_intro": ("Six published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
+                      "pipeline, a freight railroad, a port authority and a vehicle rebuild depot. Each is described by class, with its object model, model register "
                       "and cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it checks",
     "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines sold only by written quotation, or named "
@@ -719,31 +721,40 @@ CICS = {
     "build_html": (f'<p class="ans">Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: '
                    f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a> for water and power, or build it with us for '
                    f'<a href="{BASE}/co-build/{COBUILD["oil and gas"][0]}/">oil and gas</a>, '
+                   f'<a href="{BASE}/co-build/{COBUILD["rail and transportation"][0]}/">rail</a>, '
                    f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">ports</a> or '
                    f'<a href="{BASE}/co-build/{COBUILD["discrete manufacturing and automotive"][0]}/">manufacturing</a>.</p>'
                    f'<p class="ans">Watch each problem: <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity</a>, '
                    f'<a href="{BASE}/blog/ai-for-utility-ot-patch-management/">utility OT patch management</a>, '
                    f'<a href="{BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/">pipeline cybersecurity</a>, '
+                   f'<a href="{BASE}/blog/railway-cybersecurity-ot-you-cannot-patch/">railway cybersecurity</a>, '
                    f'<a href="{BASE}/blog/port-cyber-defense-ai-you-own/">port cyber defense</a> and '
                    f'<a href="{BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/">factory cybersecurity</a>. '
-                   f'Related pages: <a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a> and '
-                   f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>.</p>'),
+                   f'Related pages: <a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a>, '
+                   f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>, '
+                   f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a> and '
+                   f'<a href="{BASE}/scada-security/">SCADA security you own</a>.</p>'),
     "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
                  f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
+                 f"[rail]({BASE}/co-build/{COBUILD['rail and transportation'][0]}/), "
                  f"[ports]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/) or "
                  f"[manufacturing]({BASE}/co-build/{COBUILD['discrete manufacturing and automotive'][0]}/).\n\n"
                  f"Watch each problem: [water utility cybersecurity]({BASE}/blog/water-utility-cybersecurity-ai-coded-malware/), "
                  f"[utility OT patch management]({BASE}/blog/ai-for-utility-ot-patch-management/), "
                  f"[pipeline cybersecurity]({BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), "
+                 f"[railway cybersecurity]({BASE}/blog/railway-cybersecurity-ot-you-cannot-patch/), "
                  f"[port cyber defense]({BASE}/blog/port-cyber-defense-ai-you-own/) and "
                  f"[factory cybersecurity]({BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/). "
-                 f"Related pages: [NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/) and "
-                 f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/)."),
+                 f"Related pages: [NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/), "
+                 f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/), "
+                 f"[water cybersecurity you own]({BASE}/water-cybersecurity/) and "
+                 f"[SCADA security you own]({BASE}/scada-security/)."),
     "steps": [
         ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
-         "twin is a read only projection over the systems of record; the pipeline design never addresses a field device.", [WAT, FAC, PDT, PIG]),
+         "twin is a read only projection over the systems of record; the pipeline design never addresses a field device; the rail design reads its 29 "
+         "wayside detectors read only and connects to no vital circuit, no train control path and no positive train control system.", [WAT, FAC, PDT, PIG, WAY]),
         ("Know every device.", "The pipeline design inventories every OT device passively from network taps, with its firmware version, address and "
          "approved logic fingerprint; the utility patch design joins every vendor advisory to the device inventory and its verified configuration "
          "baseline.", [PIG, OTV]),
@@ -751,13 +762,15 @@ CICS = {
          "updates arrive only through a separately approved change path; the water utility's diode makes the read a physical property that cannot "
          "be misconfigured into a write.", [PIG, WAT]),
         ("Run inside the operator's boundary.", "Every model runs as open weights on hardware or virtual machines the operator controls: a utility "
-         "server room, a utility data center, a gas control center, the port's own infrastructure inside the continental United States, and the "
-         "depot's server room inside the government boundary.", [WAT, OTV, PIG, PDT, FAC]),
+         "server room, a utility data center, a gas control center, the railroad's own data center, the port's own infrastructure inside the "
+         "continental United States, and the depot's server room inside the government boundary.", [WAT, OTV, PIG, WAY, PDT, FAC]),
         ("Draft the check, with its evidence.", "Agents draft the alarm context pack and the permit report, the apply or mitigate disposition and "
-         "its change request, and the evidence package, each citing the records behind it.", [WAT, OTV, PIG]),
+         "its change request, and the evidence package, each citing the records behind it; the rail design ranks trend flags into one queue held "
+         "under an alert budget agreed with the supervisors.", [WAT, OTV, PIG, WAY]),
         ("A named person decides.", "The operator on shift confirms each alarm context pack, the asset owner approves each patch disposition, a "
-         "pipeline controller decides every action, port pilots, planners and engineers decide in their own systems, and the depot's test cell "
-         "operator signs every release.", [WAT, OTV, PIG, PDT, FAC]),
+         "pipeline controller decides every action, a named person on the railroad decides every set out and every slow order while dispatch "
+         "keeps the stop decision, port pilots, planners and engineers decide in their own systems, and the depot's test cell operator signs every "
+         "release.", [WAT, OTV, PIG, WAY, PDT, FAC]),
     ],
     "rent_own": [
         ("Where the record lives", "In the vendor's cloud",
@@ -777,6 +790,8 @@ CICS = {
          "Owning costs about seven eighths of the deepest commitment (0.88) and about a third of on demand (0.33)"),
         (PIG, "about 465,000 (432,000 to 485,000)", "about 625,000, US East", "about 1.66 million",
          "Owning costs about three quarters of the deepest commitment (0.74); station hardware is priced by quotation"),
+        (WAY, "about 54,000 for the card, support and power (52,000 to 57,000); host server by quotation", "about 625,000, US East", "about 1.66 million",
+         "No ratio is printed because the host server is quoted separately: it would have to cost more than about 571,000 before owning matched the deepest commitment"),
         (PDT, "no hardware line: the twin runs on virtual machines the port already operates", "not priced: nothing is rented", "not priced",
          "If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000"),
         (FAC, "about 67,000 (62,000 to 70,000)", "about 104,000 for the same card class, US East", "about 276,000",
@@ -802,6 +817,12 @@ CICS = {
               "Edge modules in 7W to 60W envelopes at each station; one node of eight 141 GB HBM class GPUs in the gas control center",
               "About 465,000 to own (432,000 to 485,000), against about 625,000 to rent",
               "A named controller confirms or clears every leak event and decides every action; nothing writes to a field device"),
+        WAY: ("A freight railroad",
+              "Every reading from 29 existing wayside detectors trended per axle, read only, with advisories reaching the dispatcher through a channel that touches no signal, train control or PTC system",
+              "gpt-oss-120b for the ranked queue; Chronos-2 for per axle trend forecasting; D-FINE and PP-OCRv6 at the yard portal; no training run",
+              "One 141 GB GPU card in the railroad's own data center; an NPU edge box at the four camera yard portal",
+              "About 54,000 to own the central card (52,000 to 57,000), against about 625,000 to rent",
+              "A named person decides every set out and every slow order; dispatch keeps the stop decision, the single reading stop alarm is unchanged, and advisories change no inspection frequency and no job duty"),
         PDT: ("A landlord port authority",
               "One governed picture of berths, channel, vessel and truck movements, leases and documents, a read only projection over 8 operational systems, 5 live sensor feeds and 1 finance backbone",
               "BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream",
@@ -824,6 +845,7 @@ CICS = {
               "The hardware data diode, the historian mirror, the time card and the condition sensing: named by class and not sized in the paper"],
         OTV: CIP["costs"][OTV],
         PIG: PIPE["costs"][PIG],
+        WAY: HOTBOX["costs"][WAY],
         PDT: PORT["costs"][PDT],
         FAC: ["Two card 48 GB L40S server, as configured: 47,191",
               "Support at 8 to 12 percent a year: 11,326 to 16,989, typical 14,157",
@@ -834,17 +856,188 @@ CICS = {
     "faq": [
         ("What does critical infrastructure cybersecurity take?", None),
         ("Does an owned AI system write into the control network?",
-         "Not in any of the five published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
-         "the control network, the pipeline design never addresses a field device, the depot reads machines through read only subscriptions, the "
+         "Not in any of the six published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
+         "the control network, the pipeline design never addresses a field device, the rail design connects to no vital circuit, train control "
+         "path or positive train control system, the depot reads machines through read only subscriptions, the "
          "port twin never writes back into a system of record, and in the utility patch design no agent applies a patch."),
         ("Who approves what the system drafts?",
          "A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the "
-         "compliance manager at the electric utility, a pipeline controller, the port's pilots, planners and engineers in their own systems, and "
+         "compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the port's pilots, planners and engineers in their own systems, and "
          "the test cell operator and planner at the depot."),
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS]
+WATER = {
+    "slug": "water-cybersecurity",
+    "query": "water cybersecurity",
+    "title": "Water Cybersecurity: What an Owned System Watches, With Costs",
+    "h1": "Water cybersecurity you own",
+    "desc": ("Water cybersecurity: read the control network through a hardware data diode, hold no credentials in it, and a named operator "
+             "decides. One US design."),
+    "lead": ("Water cybersecurity means keeping a utility's control network segregated, so nothing reached through the enterprise side can send "
+             "it a command, while every alarm still ties to the pump, station and pressure zone behind it. In the published design an owned "
+             "system reads the control network only through a hardware data diode, holds no credentials in it and no write path toward any "
+             "system of record, runs on two 48 GB cards in the utility's own server room for about 59,000 US dollars over three years, and a "
+             "named operator, engineer or compliance manager decides."),
+    "designs": [WAT],
+    "cost_stat": ("About $59K", "three year cost to own the server"),
+    "eyebrow": "Water cybersecurity",
+    "how_h2": "How an owned system watches a water utility's control network",
+    "how_intro": "The published design follows six steps, from the one way read out of the control network to the decision a named person makes.",
+    "ro_intro": ("A rented tool and an owned system can show the same alarm list. They differ in where the utility's records go, how the "
+                 "system reaches the control network, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": ("One published design for a municipal water utility in the United States in the middle of a control system migration, "
+                      "described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names by class and does not "
+                    "size are named and left out of the totals."),
+    "about": ["water utility security", "OT security", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
+                   f'Watch the problem in <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity against AI coded malware</a>. '
+                   f'The same pattern across power, pipelines, rail, ports and plants: <a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a>. '
+                   f'Water cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
+                 f"Watch the problem in [water utility cybersecurity against AI coded malware]({BASE}/blog/water-utility-cybersecurity-ai-coded-malware/). "
+                 f"The same pattern across power, pipelines, rail, ports and plants: [critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/). "
+                 f"Water cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read the control network one way.", "The historian is read only through a mirror in the demilitarized zone behind a hardware data "
+         "diode, which makes the read a physical property of the link that cannot be misconfigured into a write. Only telemetry crosses: tag "
+         "values, alarms and event history.", [WAT]),
+        ("Refuse every write.", "The platform holds no credentials in the control network and no write path toward any system of record; its "
+         "single write path ends at a confirmation record in memory. A demilitarized zone feed held by firewall rules alone was set aside, and so "
+         "was writing work orders back into the maintenance system: no agent sends a control command or changes a work order or a permit report "
+         "without a named approval.", [WAT]),
+        ("Tie every alarm to its asset.", "Six read only sources, the historian, the maintenance system, the GIS, the laboratory system, the "
+         "permit records and the condition sensing, bind into 16 typed objects and 14 typed links, so each alarm tag leads to the pump it measures, "
+         "the station and pressure zone it serves, the open work on it and the permit limits on its zone.", [WAT]),
+        ("Watch condition, not cameras.", "Permanent vibration on critical pump and motor frames, motor current at the starter panels, and "
+         "reservoir level and discharge pressure from existing instrumentation; no cameras or video anywhere.", [WAT]),
+        ("Fail in plain view.", "If the link fails, a 15 minute staleness alarm on the historian mirror fires, the command center drops into an "
+         "explicit degraded mode, and the raw alarm list stands alone throughout. Updates arrive as artifacts brought inside the boundary through "
+         "an offline registry, never as live pulls from outside it.", [WAT]),
+        ("A named person decides.", "Agents draft and named staff decide: the engineer confirms each tag mapping, the operator on shift confirms "
+         "each alarm context pack, and the compliance manager approves the monthly permit report draft before any figure leaves the room.", [WAT]),
+    ],
+    "rent_own": [
+        ("Where the record lives", "In the vendor's cloud",
+         "In the utility's own server room: no data leaves the boundary and the inference path makes no external calls"),
+        ("How the system reaches the network", "Whatever connection the service needs",
+         "One way through a hardware data diode, with no credentials in the control network and no write path back"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model through the offline registry; the object model and the memory stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, two cards, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [CICS["money"][0]],
+    "cards": {WAT: CICS["cards"][WAT]},
+    "costs": {WAT: CICS["costs"][WAT]},
+    "faq": [
+        ("What does water cybersecurity take?", None),
+        ("Can an owned AI system send a command into a water utility's control network?",
+         "Not in the published design. The historian is read through a hardware data diode, the platform holds no credentials in the control "
+         "network and no write path toward any system of record, and no agent sends a control command or changes a work order or a permit "
+         "report without a named approval."),
+        ("What does it cost to own?",
+         "About 59,000 US dollars over three years for the server, two 48 GB cards, support and power (57,000 to 61,000), against about 104,000 "
+         "to rent the same card class on the deepest three year commitment. Renting is a price reference only, because every rented option would "
+         "carry the utility's records outside its boundary."),
+    ],
+}
+
+SCADA = {
+    "slug": "scada-security",
+    "query": "scada security",
+    "title": "SCADA Security: Passive Monitoring You Own, With Costs",
+    "h1": "SCADA security you own",
+    "desc": ("SCADA security for utility control networks: passive copies of traffic, one way out of every perimeter, decisions by name. "
+             "Two US designs."),
+    "lead": ("SCADA security means knowing every device on the control networks and seeing abnormal behaviour on them without touching the "
+             "control path, then deciding what each vendor advisory means for the devices it touches. In two published designs for US electric "
+             "utilities, an owned system listens to passive copies of control network traffic, reads one way out of every electronic security "
+             "perimeter, drafts the apply or mitigate call for each advisory on hardware the utility owns, and a named analyst, asset owner or "
+             "compliance manager decides."),
+    "designs": [GCW, OTV],
+    "cost_stat": ("$477K to $510K", "three year compute to own"),
+    "eyebrow": "SCADA security",
+    "how_h2": "How an owned system secures a utility's control networks",
+    "how_intro": "Both published designs follow the same six steps, from a passive copy of the traffic to the decision a named person makes.",
+    "ro_intro": ("A rented tool and an owned system can draw the same device list. They differ in where the asset and vulnerability record "
+                 "goes, how the system reaches the control networks, and how the bill is built."),
+    "designs_intro": ("Two published designs for electric utilities in the United States. Each is one real operation, described by class, "
+                      "with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": CIP["costs_intro"],
+    "about": ["SCADA security", "OT security", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your substations and control networks and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
+                   f'Watch each problem: <a href="{BASE}/blog/ai-for-water-plant-network-visibility/">seeing every device on the network</a> and '
+                   f'<a href="{BASE}/blog/ai-for-utility-ot-patch-management/">utility OT patch management</a>. '
+                   f'Related pages: <a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a> and '
+                   f'<a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a>. '
+                   f'SCADA security is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your substations and control networks and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
+                 f"Watch each problem: [seeing every device on the network]({BASE}/blog/ai-for-water-plant-network-visibility/) and "
+                 f"[utility OT patch management]({BASE}/blog/ai-for-utility-ot-patch-management/). "
+                 f"Related pages: [critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/) and "
+                 f"[NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/). "
+                 f"SCADA security is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Listen to a copy, never probe.", "Procured OT monitoring sensors take passive SPAN and TAP copies of control network traffic. Active "
+         "scanning inside the control networks is set aside, because an active probe writes packets into a control path, which the one way rule "
+         "forbids outright.", [GCW]),
+        ("Know every device.", "Every device on the control networks behind more than 80 substations is discovered passively, and sensor rollout "
+         "does not scale past 95 percent measured inventory coverage, because an inventory that reaches the audit incomplete is the failure the "
+         "build exists to prevent.", [GCW]),
+        ("Detect in the platform, reason above it.", "Signature, heuristic and ATT&CK for ICS detection and baseline deviation alerting stay in a "
+         "procured OT monitoring platform; the open weight model above it drafts triage notes, retrieves playbooks and assembles evidence, and "
+         "alerts are held to a false positive rate gate per input.", [GCW]),
+        ("One way out of every perimeter.", "Every flow is a read out of a source and nothing writes into an electronic security perimeter; egress "
+         "from the highest impact perimeters passes hardware data diodes, with a constrained DMZ conduit elsewhere. The patch design keeps SCADA "
+         "and telemetry integration out of scope, because it would pull the design across the segregation boundary.", [GCW, OTV]),
+        ("Decide each advisory against the inventory.", "When a vendor advisory lands, the patch design joins it to the device inventory, the "
+         "verified configuration baseline and the decisions made the last time that vendor's advisories touched these devices, drafts apply or "
+         "mitigate with its outage window and change request, and refuses data older than an agreed age rather than guessing from a stale "
+         "baseline.", [OTV]),
+        ("A named person decides.", "An OT security analyst decides every triage, case and risk acceptance; the compliance engineer confirms each "
+         "applicability decision, the asset owner approves each disposition and its change request, and the compliance manager confirms each "
+         "evidence package. No agent applies a patch, changes a baseline or closes a change.", [GCW, OTV]),
+    ],
+    "rent_own": [
+        ("Where the record lives", "In the vendor's cloud",
+         "Inside the utility's own data center: both designs keep the asset, vulnerability and decision record inside the operator's network"),
+        ("How the system reaches the network", "Whatever connection the service needs",
+         "Passive copies of the traffic in, one way out of every perimeter, and nothing written into the control path"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the decision record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, support and power over three years, priced line by line in each design"),
+    ],
+    "money": CIP["money"],
+    "cards": {
+        GCW: ("An electric utility with more than 80 substations under NERC CIP",
+              "Passive copies of control network traffic: every device, abnormal behaviour and the CIP evidence an audit asks for, from 10 source systems through 2 adapter families",
+              CIP["cards"][GCW][2], CIP["cards"][GCW][3], CIP["cards"][GCW][4], CIP["cards"][GCW][5]),
+        OTV: CIP["cards"][OTV],
+    },
+    "costs": CIP["costs"],
+    "faq": [
+        ("What does SCADA security take?", None),
+        ("Does the monitoring touch the control path?",
+         "No. In the published design the sensors read passive SPAN and TAP copies of control network traffic, active scanning is ruled out "
+         "because a probe writes packets into a control path, and nothing writes into an electronic security perimeter."),
+        ("What does it cost to own?",
+         "In the published designs, owning the reasoning node for three years costs about 510,000 US dollars against about 0.63 million on the "
+         "deepest rented commitment for OT security monitoring, about four fifths, and about 477,000 against about 544,000 for the OT patch "
+         "cycle, about seven eighths."),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)

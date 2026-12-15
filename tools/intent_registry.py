@@ -31,10 +31,16 @@ INTENT = [
      "passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs",
      ["oil and gas"], ["pipeline-integrity-gas-transmission-us"]),
     ("critical-infrastructure-cybersecurity", "Critical infrastructure cybersecurity you own",
-     "what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs",
-     ["energy and utilities", "oil and gas", "maritime and ports", "discrete manufacturing and automotive"],
-     ["water-utility-ontology-us", "ot-vulnerability-utility-us", "pipeline-integrity-gas-transmission-us", "port-digital-twin-us",
-      "factory-ontology-rebuild-depot-us"]),
+     "what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs",
+     ["energy and utilities", "oil and gas", "rail and transportation", "maritime and ports", "discrete manufacturing and automotive"],
+     ["water-utility-ontology-us", "ot-vulnerability-utility-us", "pipeline-integrity-gas-transmission-us", "wayside-detector-trending-rail-us",
+      "port-digital-twin-us", "factory-ontology-rebuild-depot-us"]),
+    ("water-cybersecurity", "Water cybersecurity you own",
+     "what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs",
+     ["energy and utilities"], ["water-utility-ontology-us"]),
+    ("scada-security", "SCADA security you own",
+     "passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs",
+     ["energy and utilities"], ["ot-security-cip-evidence-us", "ot-vulnerability-utility-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 
