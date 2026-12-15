@@ -7,7 +7,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 Wells, terminals and plants hold safety, inventory and process data in systems that were never joined, often on sites where the data may not leave the country.
 
 [Pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/): passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs.
-[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs.
+[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
 
 ## What does a physical AI system for oil and gas look like?
 

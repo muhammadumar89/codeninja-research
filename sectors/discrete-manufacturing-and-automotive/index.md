@@ -6,7 +6,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 Vehicles and people share plant roads, test tracks and yards, and the cameras, gates and test schedules that should prove who was where are usually separate systems.
 
-[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs.
+[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
 
 ## What does a physical AI system for discrete manufacturing and automotive look like?
 

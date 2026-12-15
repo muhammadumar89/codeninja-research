@@ -16,7 +16,9 @@ We publish the design. You bring the operation. Together they become an object m
 - [Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from one worked freight rail design with costs.
 - [Tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/): one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs.
 - [Pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/): passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs.
-- [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, ports and plants, from five worked designs with costs.
+- [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
+- [Water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/): what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs.
+- [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
 
 ## Sectors
 
