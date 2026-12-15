@@ -4,7 +4,7 @@ Canonical: https://codeatoms.ai/physical-ai-system-design/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-Physical AI system design is the engineering of a system that senses a physical operation, reasons over it as typed objects and acts through a named person. Its decisions are what to sense, where inference runs (the edge, the site or one in-country node), the object model, the open-weight model choice, the compute sized from those models' weights, the write paths back into the operator's systems and human control. In hardware terms it runs from the sensor and the edge system on chip (SoC) to one in-country GPU node, and the chip is chosen after the models, sized from their weights. CodeNinja Atoms has published 44 worked examples of physical AI system design across 12 sectors in the United States (19), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
+Physical AI system design is the engineering of a system that senses a physical operation, reasons over it as typed objects and acts through a named person. Its decisions are what to sense, where inference runs (the edge, the site or one in-country node), the object model, the open-weight model choice, the compute sized from those models' weights, the write paths back into the operator's systems and human control. In hardware terms it runs from the sensor and the edge system on chip (SoC) to one in-country GPU node, and the chip is chosen after the models, sized from their weights. CodeNinja Atoms has published 45 worked examples of physical AI system design across 12 sectors in the United States (20), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
 
 ## How to do physical AI system design, step by step
 
@@ -20,27 +20,28 @@ Physical AI system design is the engineering of a system that senses a physical 
 
 | Decision | What the published designs do |
 |---|---|
-| 1. Sensing and sources | What the system reads: the operator's existing systems of record, read only, plus the cameras, detectors and instruments the operation needs. 43 of 44 designs name their sources on the first page of the paper; every design names them in the body. |
-| 2. Where inference runs | 6 of 44 designs state an edge or boundary tier in their At a glance table. By compute pattern: 28 frontier reasoning node, 7 one inference card, 9 no new compute; in every design inference stays in the operator's country. |
-| 3. The object model | 643 typed objects and 560 typed links across the 44 designs, each published as hyper-ontology/1 JSON. |
-| 4. Open-weight model choice | 127 model choices in all, each with its licence and the reason it was picked; no closed model in any serving path. |
-| 5. Sizing from the weights | 44 of 44 designs state their compute and 44 of 44 their three-year cost on the first page, sized from the models' own weights, from no new hardware to an eight-GPU node. |
-| 6. Write paths and human control | 44 of 44 designs name their write paths (how a decision is written into the owning system) and 44 of 44 name the person who approves each action that changes the physical world. |
+| 1. Sensing and sources | What the system reads: the operator's existing systems of record, read only, plus the cameras, detectors and instruments the operation needs. 44 of 45 designs name their sources on the first page of the paper; every design names them in the body. |
+| 2. Where inference runs | 6 of 45 designs state an edge or boundary tier in their At a glance table. By compute pattern: 28 frontier reasoning node, 8 one inference card, 9 no new compute; in every design inference stays in the operator's country. |
+| 3. The object model | 657 typed objects and 574 typed links across the 45 designs, each published as hyper-ontology/1 JSON. |
+| 4. Open-weight model choice | 130 model choices in all, each with its licence and the reason it was picked; no closed model in any serving path. |
+| 5. Sizing from the weights | 45 of 45 designs state their compute and 45 of 45 their three-year cost on the first page, sized from the models' own weights, from no new hardware to an eight-GPU node. |
+| 6. Write paths and human control | 45 of 45 designs name their write paths (how a decision is written into the owning system) and 45 of 45 name the person who approves each action that changes the physical world. |
 
 ## The hardware in a physical AI system design
 
-Hardware is chosen after the models and sized from their weights. The 44 designs by compute pattern:
+Hardware is chosen after the models and sized from their weights. The 45 designs by compute pattern:
 
 | Compute pattern | What it is | Designs |
 |---|---|---|
 | Frontier reasoning node | eight 141 GB HBM-class GPUs holding an open-weight frontier model at FP8, owned or hosted in the country | 28 |
-| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 7 |
+| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 8 |
 | No new compute | the design runs on servers or software the operator already owns; nothing to buy | 9 |
 
 ## Worked examples of physical AI system design
 
 | Design | Sector | Country | What it senses or reads | Compute |
 |---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/) | rail and transportation | United States | An open reference architecture for system design in physical AI, built for a regional freight railroad in the United States running close to 900 route miles through dozens of small towns, with 47 wayside detectors, two dispatchers on duty and no data science staff, where owning the two inference cards that run it costs about 53,500 US dollars over three years before host servers. | Two tiers in one room, the dispatch center, on the railroad's own hardware with no internet path: one GPU of the 80 GB HBM class for the work surface model (58.4 GB of weights, 70.1 GB with the 1.2 planning factor) and one 48 GB PCIe card for the forecaster; nothing is installed beside the track |
 | [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/) | discrete manufacturing and automotive | Pakistan | An open reference architecture for physical AI system design, built for a vehicle assembly plant in Pakistan, where owning the inference node that runs the work surface costs about 572,000 US dollars over three years. | Three tiers in the plant: fanless industrial edge units on an octa core 6 TOPS NPU SoC rated minus 40 to 85 C beside 5 MP global shutter GigE Vision cameras at five station exits; one air cooled 48 GB PCIe inference server in the plant server room; one node of eight 141 GB HBM GPUs (1,128 GB) holding 753 GB of FP8 weights with the 1.2 planning factor, 904 GB. Pakistan sits in Country Groups D:2, D:3 and D:4, so the US export licence determination for the accelerator classes is a phase one checkpoint before anything is quoted |
 | [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | mining | United States | An open industrial AI reference architecture for system design in physical AI, built for a mining company in the United States that runs one large tailings storage facility classified at a high consequence level, where owning the reasoning node that runs it costs about 456,000 US dollars over three years. | Three tiers on the owner's own hardware: on-device edge units at the logger network on CPU class hardware, a site tier beside the GPU node, and one node of eight 80 GB GPUs (640 GB) in the site server room holding 58.4 GB of INT4 weights with a 1.2 planning factor, 70.1 GB; the node draws about 10 kW, so a room survey precedes any order, with an in-country colocation room as the fallback; the hardware stays in the United States, so no export control question arises |
 | [Sovereign AI Reference Architectures for a Remote Mine on a Satellite Link in Pakistan](https://codeatoms.ai/remote-mine-satellite-pakistan/) | mining | Pakistan | An open reference architecture for system design in physical AI, built for a mining operator at a remote open pit mine in Pakistan, reached by road and air, on its own power, with one satellite link that drops in bad weather, where owning the inference node that runs it costs about 572,000 US dollars over three years. | One node of eight 141 GB HBM cards (1,128 GB) in the site server room on the mine's own power, holding 753 GB of FP8 weights with 375 GB beside them; BGE-M3 on the same node; no edge tier, the rugged tablets in the field run nothing. The node is a 4A090 class item for a D:2, D:3 and D:4 destination, so an export licence determination naming the end user is the first phase one checkpoint, with an in country colocation fallback if the path closes |

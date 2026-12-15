@@ -4,7 +4,26 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 44 published industrial ontology examples, 643 objects and 560 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 45 published industrial ontology examples, 657 objects and 574 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States (rail and transportation, United States)
+
+Design: https://codeatoms.ai/wayside-bearing-watch-us/ · JSON: https://codeatoms.ai/wayside-bearing-watch-us/ontology/objects.json
+
+- Wayside detector (asset, in Wayside detector system)
+- Train (asset, in Dispatch system)
+- Car (asset, in Car management system)
+- Axle (asset, in Detector readings joined to the consist in the dispatch system)
+- Bearing (asset, in Car management system owns the type; the platform follows the individual bearing)
+- Reading (measure, in Wayside detector system)
+- Alarm (event, in Wayside detector system)
+- Warning (record, in The living model (platform owned))
+- Set out (event, in Maintenance system)
+- Work order (record, in Maintenance system)
+- Decision record (record, in The living model (platform owned), written to the dispatcher's log)
+- Set out siding (site, in Dispatch system)
+- Hazardous materials load (material, in Car management system)
+- Interchange consist feed (system, in Interchange consist feed)
 
 ## Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan (discrete manufacturing and automotive, Pakistan)
 

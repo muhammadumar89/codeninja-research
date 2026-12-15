@@ -4,35 +4,35 @@ Canonical: https://codeatoms.ai/industrial-data-ontology/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 44 industrial data ontologies, one per real operation across 12 sectors in the United States (19), Saudi Arabia (13), Pakistan (11), Germany (1): 643 objects, 2177 properties and 560 links, 556 of the 643 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
+An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 45 industrial data ontologies, one per real operation across 12 sectors in the United States (20), Saudi Arabia (13), Pakistan (11), Germany (1): 657 objects, 2220 properties and 574 links, 570 of the 657 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
 
-All 643 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
+All 657 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
 
 ## What an industrial data ontology holds
 
 | Kind | Objects | What it is | Examples from the published models |
 |---|---|---|---|
-| record | 180 | what the operation writes down: work orders, tickets, findings, calibrations | Disposition, Incident/Accident Record, Work order |
-| asset | 155 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
-| event | 90 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
+| record | 183 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
+| asset | 160 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
+| event | 92 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
+| site | 47 | a place the operation runs: a station, a field, a centre | Compressor Station, Distribution Center, Farm holding |
 | actor | 47 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Mechanical desk controller, Customer |
-| site | 46 | a place the operation runs: a station, a field, a centre | Compressor Station, Distribution Center, Farm holding |
-| measure | 38 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
+| measure | 39 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
 | document | 35 | a report, letter or dataset the operation keeps | QA/QC Accuracy Report, Shift log entry, Agent draft |
 | person | 20 | a named job a person holds: the one who reads, decides or approves | Shift Lead, Instrumentation Technician, Worker |
-| system | 16 | a software or control system the model names as an object in its own right | HVDC Transmission System, Edge Gateway, Data Source Connection |
-| material | 15 | stock that moves through the operation: parts, wafers, containers | Consignment, Spare part, Wafer |
+| system | 17 | a software or control system the model names as an object in its own right | HVDC Transmission System, Edge Gateway, Data Source Connection |
+| material | 16 | stock that moves through the operation: parts, wafers, containers | Consignment, Spare part, Wafer |
 | vocabulary | 1 |  | Exception type |
 
 ## The parts of an industrial data ontology
 
 | Part | What it is | In the published models |
 |---|---|---|
-| Object | one thing the operation tracks, with a kind | 643 objects across 44 models |
-| Properties | what the operation records about the object | 2177 properties |
-| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 556 of 643 objects name one |
-| Status vocabulary | the fixed values the object's state can take | 161 of 643 objects carry one |
-| Typed links | typed relations to other objects in the same model | 560 links, 536 of them named |
+| Object | one thing the operation tracks, with a kind | 657 objects across 45 models |
+| Properties | what the operation records about the object | 2220 properties |
+| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 570 of 657 objects name one |
+| Status vocabulary | the fixed values the object's state can take | 164 of 657 objects carry one |
+| Typed links | typed relations to other objects in the same model | 574 links, 550 of them named |
 
 ## ISO 15926 and the Industrial Data Ontology (IDO)
 
@@ -42,6 +42,7 @@ Searchers for this term often mean the Industrial Data Ontology (IDO), a W3C OWL
 
 | Design | Sector | Country | Objects | Links | Anchored | JSON | DOI |
 |---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/) | rail and transportation | United States | 14 | 14 | 14 of 14 | https://codeatoms.ai/wayside-bearing-watch-us/ontology/objects.json |  |
 | [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/) | discrete manufacturing and automotive | Pakistan | 16 | 12 | 14 of 16 | https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/ontology/objects.json | 10.5281/zenodo.24048589 |
 | [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | mining | United States | 15 | 12 | 14 of 15 | https://codeatoms.ai/tailings-monitoring-us/ontology/objects.json | 10.5281/zenodo.24048569 |
 | [Sovereign AI Reference Architectures for a Remote Mine on a Satellite Link in Pakistan](https://codeatoms.ai/remote-mine-satellite-pakistan/) | mining | Pakistan | 15 | 13 | 15 of 15 | https://codeatoms.ai/remote-mine-satellite-pakistan/ontology/objects.json | 10.5281/zenodo.24048581 |

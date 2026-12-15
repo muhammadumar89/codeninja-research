@@ -4,22 +4,22 @@ Canonical: https://codeatoms.ai/ontologies/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 44 ontologies of real operations across 12 sectors in the United States (19), Saudi Arabia (13), Pakistan (11), Germany (1): 643 objects and 560 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
+An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 45 ontologies of real operations across 12 sectors in the United States (20), Saudi Arabia (13), Pakistan (11), Germany (1): 657 objects and 574 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
 
 ## What an ontology contains
 
 | Kind | What it is | Objects |
 |---|---|---|
-| record | what the operation writes down: work orders, tickets, findings, calibrations | 180 |
-| asset | equipment and other physical things the operation owns and maintains | 155 |
-| event | something that happens at a time: an alarm, a fault, a mission | 90 |
+| record | what the operation writes down: work orders, tickets, findings, calibrations | 183 |
+| asset | equipment and other physical things the operation owns and maintains | 160 |
+| event | something that happens at a time: an alarm, a fault, a mission | 92 |
+| site | a place the operation runs: a station, a field, a centre | 47 |
 | actor | a role that acts on the operation: a desk, a crew, an officer | 47 |
-| site | a place the operation runs: a station, a field, a centre | 46 |
-| measure | a reading, sample or score taken from the operation | 38 |
+| measure | a reading, sample or score taken from the operation | 39 |
 | document | a report, letter or dataset the operation keeps | 35 |
 | person | a named job a person holds: the one who reads, decides or approves | 20 |
-| system | a software or control system the model names as an object in its own right | 16 |
-| material | stock that moves through the operation: parts, wafers, containers | 15 |
+| system | a software or control system the model names as an object in its own right | 17 |
+| material | stock that moves through the operation: parts, wafers, containers | 16 |
 
 ## Ontology examples by sector
 
@@ -33,7 +33,7 @@ An ontology is a typed model of a domain: the kinds of things in it, the propert
 | maritime and ports | 56 | [Industrial Ontology Examples](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/), [Port Drone Watch](https://codeatoms.ai/drone-detection-dispatch-port-germany/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Terminal Pulse](https://codeatoms.ai/truck-turn-container-terminal-us/) |
 | mining | 46 | [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for a Remote Mine on a Satellite Link in Pakistan](https://codeatoms.ai/remote-mine-satellite-pakistan/), [Industrial AI for an Open Pit Mine Haul Fleet in Saudi Arabia](https://codeatoms.ai/open-pit-mine-haul-fleet-saudi-arabia/) |
 | oil and gas | 56 | [Pipeline Integrity Watch](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/), [Corridor Guard](https://codeatoms.ai/dc-interference-gas-pipelines-pakistan/), [Loop Integrity Watch](https://codeatoms.ai/tank-gauge-integrity-pakistan/), [Sovereign HSE Watch](https://codeatoms.ai/sovereign-hse-pakistan/) |
-| rail and transportation | 42 | [Sovereign AI Reference Architectures for Passenger Rail Fleet Maintenance in Saudi Arabia](https://codeatoms.ai/passenger-rail-fleet-saudi-arabia/), [Wayside Trend Watch](https://codeatoms.ai/wayside-detector-trending-rail-us/), [Consist Watch](https://codeatoms.ai/rail-fleet-condition-monitoring-us/) |
+| rail and transportation | 56 | [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/), [Sovereign AI Reference Architectures for Passenger Rail Fleet Maintenance in Saudi Arabia](https://codeatoms.ai/passenger-rail-fleet-saudi-arabia/), [Wayside Trend Watch](https://codeatoms.ai/wayside-detector-trending-rail-us/), [Consist Watch](https://codeatoms.ai/rail-fleet-condition-monitoring-us/) |
 | semiconductors | 32 | [Physical AI System Design for Wafer Defect Inspection in the United States](https://codeatoms.ai/wafer-defect-inspection-us/), [Silicon Ledger](https://codeatoms.ai/chip-design-ontology-saudi-arabia/) |
 | supply chain and logistics | 47 | [Sovereign AI Architecture for a Freight Corridor and Customs Clearance in Saudi Arabia](https://codeatoms.ai/freight-corridor-customs-saudi-arabia/), [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/), [A Self-Improving AI System for Carrier Exception Handling in the United States](https://codeatoms.ai/carrier-exceptions-us/) |
 | warehousing and intralogistics | 29 | [Physical AI System Design for a Mobile Robot Fulfilment Centre in Saudi Arabia](https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/), [Warehouse Twin Command](https://codeatoms.ai/warehouse-digital-twin-us/) |
