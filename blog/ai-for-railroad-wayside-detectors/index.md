@@ -113,3 +113,5 @@ Source: [14 Union Pacific railcars derail near Humphrey, Pine Bluff Commercial](
 Reference architecture: [https://codeatoms.ai/wayside-detector-trending-rail-us/](https://codeatoms.ai/wayside-detector-trending-rail-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+A sibling design for a regional freight railroad: [Sovereign AI reference architectures for wayside bearing watch](https://codeatoms.ai/wayside-bearing-watch-us/).
