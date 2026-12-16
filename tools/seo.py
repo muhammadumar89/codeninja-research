@@ -235,9 +235,28 @@ def foot(slug, ds):
             f"</div></footer>{F1}")
 
 
+COBUILD_PATH = {"rail-and-transportation": "rail-transport", "aviation-and-aerospace-manufacturing": "aviation-manufacturing"}
+
+
+def first_screen_ask(slug, ds):
+    """ep78 (16 Dec 2026, approved move design-first-screen-ask): a US design page carries a plain 'Build this with us' ask in the
+    first screen, under the site bar and above the paper, to the co-build page of its sector (read from the design's objects.json).
+    US designs only (America first rule). It sits inside the bar block, so every rebuild strips and rewrites it."""
+    me = next((d for d in ds if d["slug"] == slug), None)
+    if not me or me["country"] != "United States":
+        return ""
+    sec = me["sector"].replace(" ", "-")
+    path = COBUILD_PATH.get(sec, sec)
+    href = f"{BASE}/co-build/{path}/" if (ROOT / "co-build" / path / "index.html").exists() else f"{BASE}/co-build/"
+    return ('<div class="atoms-ask" style="background:#f6f5f2;border-bottom:1px solid #E6E6E3;padding:14px 24px;font:400 16px/1.5 \'Inter Tight\',\'Helvetica Neue\',Arial,sans-serif;color:#111218">'
+            '<div style="max-width:1100px;margin:0 auto;border-left:3px solid #E31E30;padding-left:14px"><b>Run this in your operation?</b> '
+            f'We design and build it with you, on your hardware, and you own it. <a href="{href}" style="color:#111218;font-weight:600">Build this with us</a></div></div>')
+
+
 def add_bar_foot(h, slug, ds):
     h = strip_block(strip_block(h, B0, B1), F0, F1)
-    h = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + bar(), h, count=1)
+    ask = first_screen_ask(slug, ds)
+    h = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + (bar()[:-len(B1)] + ask + B1 if ask else bar()), h, count=1)
     return h.replace("</body>", foot(slug, ds) + "</body>", 1)
 
 

@@ -12,6 +12,7 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
                                         read 14 Dec 2026; hub over the US cyber Shorts' designs; rail added 15 Dec as the sixth story)
     /water-cybersecurity/               "water cybersecurity" (US, 10 to 100 a month, low competition, +900% three month and year on year; read 15 Dec 2026)
     /scada-security/                    "scada security" (US, 100 to 1K a month, low competition, +900% year on year; read 15 Dec 2026)
+    /ot-incident-response/              "ot incident response" (US, 10 to 100 a month, medium competition, top of page bid $5.62 to $16.51; read 16 Dec 2026, ep78)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -759,8 +760,9 @@ CICS = {
                    f'<a href="{BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/">factory cybersecurity</a>. '
                    f'Related pages: <a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a>, '
                    f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>, '
-                   f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a> and '
-                   f'<a href="{BASE}/scada-security/">SCADA security you own</a>.</p>'),
+                   f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a>, '
+                   f'<a href="{BASE}/scada-security/">SCADA security you own</a> and '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>.</p>'),
     "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
                  f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
@@ -775,8 +777,9 @@ CICS = {
                  f"[factory cybersecurity]({BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/). "
                  f"Related pages: [NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/), "
                  f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/), "
-                 f"[water cybersecurity you own]({BASE}/water-cybersecurity/) and "
-                 f"[SCADA security you own]({BASE}/scada-security/)."),
+                 f"[water cybersecurity you own]({BASE}/water-cybersecurity/), "
+                 f"[SCADA security you own]({BASE}/scada-security/) and "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/)."),
     "steps": [
         ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
@@ -1064,7 +1067,90 @@ SCADA = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA]
+OTIR = {
+    "slug": "ot-incident-response",
+    "query": "ot incident response",
+    "title": "OT Incident Response: What an Intruder Touched, With Costs",
+    "h1": "OT incident response you own",
+    "desc": ("OT incident response on hardware you own: the device an alert implicates, the captured traffic behind it, every attempt kept, "
+             "a named analyst deciding."),
+    "lead": ("OT incident response means answering three questions fast: which machine an intruder touched, what was sent to it on the wire, and "
+             "what to do next, with the evidence kept for the audit. In the published design for a US electric utility, an owned system ties every "
+             "alert to the device it implicates, the detection rule and ATT&CK for ICS technique behind it, and the packet capture that proves what "
+             "happened, keeps every alert and capture against a three year retention clock, and a named OT security analyst decides every triage and case."),
+    "designs": [GCW],
+    "cost_stat": ("$510K", "three year compute to own"),
+    "eyebrow": "OT incident response",
+    "how_h2": "How an owned system answers an OT incident",
+    "how_intro": "The published design follows six steps, from a passive copy of the control traffic to the decision a named person makes.",
+    "ro_intro": ("A rented tool and an owned system can raise the same alert. They differ in where the captures and the case record go, how "
+                 "the system reaches the control networks, and how the bill is built."),
+    "designs_intro": ("One published design for an electric utility in the United States, described by class, with its object model, model "
+                      "register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it shows after an alert",
+    "costs_intro": CIP["costs_intro"],
+    "about": ["OT incident response", "OT security", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your control networks and the systems that already log them and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/farm-equipment-cybersecurity-what-an-intruder-touched/">farm equipment cybersecurity, what an intruder touched</a>. '
+                   f'Related pages: <a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a>, '
+                   f'<a href="{BASE}/scada-security/">SCADA security you own</a> and '
+                   f'<a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a>. '
+                   f'OT incident response is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your control networks and the systems that already log them and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
+                 f"Watch the problem: [farm equipment cybersecurity, what an intruder touched]({BASE}/blog/farm-equipment-cybersecurity-what-an-intruder-touched/). "
+                 f"Related pages: [critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/), "
+                 f"[SCADA security you own]({BASE}/scada-security/) and "
+                 f"[NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/). "
+                 f"OT incident response is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Listen to a copy, never probe.", "Passive SPAN and TAP copies inside each electronic security perimeter capture the DNP3 and TASE.2 "
+         "control traffic. Active scanning is ruled out, because an active probe writes packets into a control path, and a monitoring "
+         "capability that can write is also a path an adversary can write.", [GCW]),
+        ("Name the machine it touched.", "Every device on the control networks behind more than 80 substations sits in one inventory with its "
+         "address, protocol, vendor model, firmware version and last seen time, so an alert names the device it implicates, not just an address.", [GCW]),
+        ("Tie the alert to its rule, technique and logs.", "Each alert carries the detection rule that raised it, its MITRE ATT&CK for ICS "
+         "technique, the activity group it is associated with and its severity, beside the SIEM, the OT detection tool and the IT monitoring "
+         "platform, all read one way into the same model.", [GCW]),
+        ("Keep every attempt.", "An alert closed as a false positive keeps its record; an investigation case groups its alerts and locks the "
+         "packet capture that proves what happened to itself; captures and logs are held against a three year retention clock, and a GNSS time "
+         "card keeps sensor, capture and log clocks in agreement, even through a power loss.", [GCW]),
+        ("Draft the next step, never take it.", "Agents on the operator's own hardware draft triage notes, retrieve the incident response playbook "
+         "as one whole passage and assemble the evidence package. Recommendations stop at the case and the playbook: nothing writes to the energy "
+         "management system, a protection relay or the substation data platform.", [GCW]),
+        ("A named person approves each action.", "A named OT security analyst decides every triage, case and risk acceptance, a case can move to "
+         "the vendor incident response retainer, and every decision is kept as the trail an auditor reads.", [GCW]),
+    ],
+    "rent_own": [
+        ("Where the captures and cases live", "In the vendor's cloud",
+         "Inside the utility's own data center: every weight, index, capture and case stays on hardware the operator owns"),
+        ("How the system reaches the network", "Whatever connection the service needs",
+         "Passive copies of the traffic in, one way out of every perimeter, and nothing written into the control path"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the case record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [m for m in CIP["money"] if m[0] == GCW],
+    "cards": {
+        GCW: ("An electric utility with more than 80 substations under NERC CIP",
+              "The device each alert implicates, the detection rule and technique behind it, the packet capture locked to its case and the security logs, from 10 source systems through 2 adapter families",
+              CIP["cards"][GCW][2], CIP["cards"][GCW][3], CIP["cards"][GCW][4], CIP["cards"][GCW][5]),
+    },
+    "costs": {GCW: CIP["costs"][GCW]},
+    "faq": [
+        ("What does OT incident response take?", None),
+        ("Does the system act on the control network during an incident?",
+         "No. In the published design the sensors read passive copies of the control traffic, nothing writes into an electronic security "
+         "perimeter, and recommendations stop at the case and the playbook; a named OT security analyst decides every triage, case and risk acceptance."),
+        ("What does it cost to own?",
+         "In the published design, owning the reasoning node for three years costs about 510,000 US dollars, inside a range of 426,000 to 600,000, "
+         "against about 0.63 million on the deepest rented commitment, about four fifths."),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)

@@ -127,7 +127,7 @@ In short:
 
 The design and its object model are free to reuse under CC BY 4.0.
 
-Related: [critical infrastructure cybersecurity](https://codeatoms.ai/critical-infrastructure-cybersecurity/).
+Related: [critical infrastructure cybersecurity](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response](https://codeatoms.ai/ot-incident-response/).
 
 ## The close
 

@@ -200,7 +200,7 @@ def footer_links(base=""):
                       ("Self-improving systems", f"{b}self-improving-systems/"),  # owned keyword pages (Umar, 13 Nov 2026)
                       ("Air gapped AI", f"{b}air-gapped-ai/"),  # ep71 move, 9 Dec 2026
                       ("Reference architectures", f"{b}#research"), ("Dataset", f"{b}#data"), ("Blog", f"{b}blog/"), ("Memos", f"{b}memos/")]),
-        ("Company", [("About", f"{b}about/"), ("Infinity Founders", f"{b}infinity-founders/"), ("Co-build", f"{b}co-build/"), ("Contact", f"{b}contact/"), ("CodeNinja", PARENT)]),
+        ("Company", [("About", f"{b}about/"), ("Infinity Founders", f"{b}infinity-founders/"), ("Co-build", f"{b}co-build/"), ("Partners", f"{b}partners/"), ("Contact", f"{b}contact/"), ("CodeNinja", PARENT)]),
         ("Follow", list(SOCIAL)),  # Umar, 20 Nov 2026: the site links back to the films and the channels
     ]
     css = ("<style>nav.flinks{flex:1 1 100%;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 28px;margin:40px 0 32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.14);"
