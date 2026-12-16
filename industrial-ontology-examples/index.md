@@ -4,7 +4,27 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 45 published industrial ontology examples, 657 objects and 574 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 46 published industrial ontology examples, 672 objects and 586 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States (discrete manufacturing and automotive, United States)
+
+Design: https://codeatoms.ai/connected-machine-defence-us/ · JSON: https://codeatoms.ai/connected-machine-defence-us/ontology/objects.json
+
+- Plant (site, in The manufacturing execution system at each plant)
+- Connected Machine (asset, in The telematics platform)
+- Telematics Modem (asset, in The telematics platform)
+- Display Kit (asset, in The manufacturing execution system at each plant)
+- Firmware Build (record, in The firmware build and signing server)
+- Production Order (record, in The manufacturing execution system at each plant)
+- Line Station (site, in The manufacturing execution system at each plant)
+- Test Bench (asset, in The manufacturing execution system at each plant)
+- Sales Order (record, in The ERP)
+- Shipment (record, in The ERP)
+- Account (person, in The identity directory)
+- Remote Session (event, in The remote access gateway logs)
+- Machine Command (event, in The telematics platform and command channel)
+- Ticket (record, in The ticketing system)
+- Named Approver (person, in The identity directory)
 
 ## Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States (rail and transportation, United States)
 

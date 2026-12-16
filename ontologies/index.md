@@ -4,20 +4,20 @@ Canonical: https://codeatoms.ai/ontologies/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 45 ontologies of real operations across 12 sectors in the United States (20), Saudi Arabia (13), Pakistan (11), Germany (1): 657 objects and 574 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
+An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 46 ontologies of real operations across 12 sectors in the United States (21), Saudi Arabia (13), Pakistan (11), Germany (1): 672 objects and 586 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
 
 ## What an ontology contains
 
 | Kind | What it is | Objects |
 |---|---|---|
-| record | what the operation writes down: work orders, tickets, findings, calibrations | 183 |
-| asset | equipment and other physical things the operation owns and maintains | 160 |
-| event | something that happens at a time: an alarm, a fault, a mission | 92 |
-| site | a place the operation runs: a station, a field, a centre | 47 |
+| record | what the operation writes down: work orders, tickets, findings, calibrations | 188 |
+| asset | equipment and other physical things the operation owns and maintains | 164 |
+| event | something that happens at a time: an alarm, a fault, a mission | 94 |
+| site | a place the operation runs: a station, a field, a centre | 49 |
 | actor | a role that acts on the operation: a desk, a crew, an officer | 47 |
 | measure | a reading, sample or score taken from the operation | 39 |
 | document | a report, letter or dataset the operation keeps | 35 |
-| person | a named job a person holds: the one who reads, decides or approves | 20 |
+| person | a named job a person holds: the one who reads, decides or approves | 22 |
 | system | a software or control system the model names as an object in its own right | 17 |
 | material | stock that moves through the operation: parts, wafers, containers | 16 |
 
@@ -27,7 +27,7 @@ An ontology is a typed model of a domain: the kinds of things in it, the propert
 |---|---|---|
 | agriculture and earth observation | 58 | [A Self-Improving AI System for Canal Irrigation Water Allocation in Pakistan](https://codeatoms.ai/canal-irrigation-pakistan/), [Baseline](https://codeatoms.ai/vegetation-mapping-lidar-us/), [Fodder Watch](https://codeatoms.ai/restricted-crop-monitoring-saudi-arabia/), [Field Ledger](https://codeatoms.ai/farm-data-dashboard-pakistan/) |
 | aviation and aerospace manufacturing | 45 | [Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States](https://codeatoms.ai/engine-mro-shop-us/), [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/), [Hangar Form Cell](https://codeatoms.ai/dieless-sheet-metal-cell-aerospace-mro-us/) |
-| discrete manufacturing and automotive | 45 | [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/), [Pit Camera Watch](https://codeatoms.ai/test-site-camera-monitoring-us/) |
+| discrete manufacturing and automotive | 60 | [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/), [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/), [Pit Camera Watch](https://codeatoms.ai/test-site-camera-monitoring-us/) |
 | energy and utilities | 114 | [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/), [Sovereign AI Architecture for Distribution Loss and Theft Reduction in Pakistan](https://codeatoms.ai/distribution-loss-theft-pakistan/), [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Sovereign AI Architecture for a Grid Control Room in Saudi Arabia](https://codeatoms.ai/grid-control-room-saudi-arabia/), [Turbine Island Watch](https://codeatoms.ai/steam-turbine-condition-monitoring-pakistan/), [Reliability Atlas](https://codeatoms.ai/plant-reliability-assessment-saudi-arabia/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [Feeder Firewatch](https://codeatoms.ai/wildfire-risk-distribution-us/) |
 | heavy industry and construction | 73 | [Industrial AI Reference Architecture for Fertilizer Plant Reliability in Pakistan](https://codeatoms.ai/fertilizer-plant-reliability-pakistan/), [A Self-Improving AI System for Cement Kiln Control in Saudi Arabia](https://codeatoms.ai/cement-kiln-control-saudi-arabia/), [Structure Phase Watch](https://codeatoms.ai/structure-phase-construction-saudi-arabia/), [Steel Count Ledger](https://codeatoms.ai/steel-production-count-pakistan/), [Factory Fire Watch](https://codeatoms.ai/factory-fire-monitoring-saudi-arabia/) |
 | maritime and ports | 56 | [Industrial Ontology Examples](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/), [Port Drone Watch](https://codeatoms.ai/drone-detection-dispatch-port-germany/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Terminal Pulse](https://codeatoms.ai/truck-turn-container-terminal-us/) |

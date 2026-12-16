@@ -1,0 +1,260 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States",
+  "url": "https://codeatoms.ai/connected-machine-defence-us/",
+  "doi": ""
+ },
+ "sector": "discrete manufacturing and automotive",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: a listed farm equipment maker in the United States building tractors, planters and sprayers at two plants with about 2,400 people, a precision farming unit of about 300 people building guidance displays, steering kits and telematics modems, more than 40,000 connected machines in the field supported through about 190 dealers, an eleven person IT team and no security operations staff, reading ten sources and writing only to the plant shift log, the precision unit support log and the ticketing system",
+ "source": "chapter 5 of the paper (the fifteen objects in 5.1, the human loop and write path in 5.2, the plant record in 5.3), the properties and the twelve labelled typed links of Figure 4, and the anchors of Table 8 with the three rows it left out (machine command, ticket, named approver, from 4.1, 5.1, 5.2 and Figure 4); properties the figure truncates are left out; kinds are assigned from 5.1 (physical world, record of that world, people and their actions); only the plant carries a printed status vocabulary.",
+ "objects": [
+  {
+   "id": "plant",
+   "label": "Plant",
+   "kind": "site",
+   "anchored_in": "The manufacturing execution system at each plant",
+   "properties": [
+    "Plant name",
+    "State",
+    "MES instance",
+    "Plant IT manager",
+    "Plant manager",
+    "Plant shift log"
+   ],
+   "links": [],
+   "status_vocabulary": [
+    "Building",
+    "Line station held"
+   ]
+  },
+  {
+   "id": "connected-machine",
+   "label": "Connected Machine",
+   "kind": "asset",
+   "anchored_in": "The telematics platform",
+   "properties": [
+    "Machine serial",
+    "Model (tractor, planter, sprayer)"
+   ],
+   "links": [
+    {
+     "to": "telematics-modem",
+     "label": "carries"
+    },
+    {
+     "to": "firmware-build",
+     "label": "runs"
+    },
+    {
+     "to": "machine-command",
+     "label": "receives"
+    }
+   ]
+  },
+  {
+   "id": "telematics-modem",
+   "label": "Telematics Modem",
+   "kind": "asset",
+   "anchored_in": "The telematics platform",
+   "properties": [
+    "Modem identifier",
+    "Fitted machine",
+    "Firmware version"
+   ],
+   "links": [
+    {
+     "to": "firmware-build",
+     "label": "runs"
+    }
+   ]
+  },
+  {
+   "id": "display-kit",
+   "label": "Display Kit",
+   "kind": "asset",
+   "anchored_in": "The manufacturing execution system at each plant",
+   "properties": [
+    "Kit serial",
+    "Firmware build",
+    "Test bench"
+   ],
+   "links": [
+    {
+     "to": "firmware-build",
+     "label": "built from"
+    },
+    {
+     "to": "test-bench",
+     "label": "tested on"
+    },
+    {
+     "to": "production-order",
+     "label": "belongs to"
+    }
+   ]
+  },
+  {
+   "id": "firmware-build",
+   "label": "Firmware Build",
+   "kind": "record",
+   "anchored_in": "The firmware build and signing server",
+   "properties": [
+    "Build identifier",
+    "Target device (display, steering kit or modem)"
+   ],
+   "links": []
+  },
+  {
+   "id": "production-order",
+   "label": "Production Order",
+   "kind": "record",
+   "anchored_in": "The manufacturing execution system at each plant",
+   "properties": [
+    "Production order number",
+    "Line station",
+    "Kits built"
+   ],
+   "links": [
+    {
+     "to": "line-station",
+     "label": "occupies"
+    },
+    {
+     "to": "plant",
+     "label": "built at"
+    }
+   ]
+  },
+  {
+   "id": "line-station",
+   "label": "Line Station",
+   "kind": "site",
+   "anchored_in": "The manufacturing execution system at each plant",
+   "properties": [
+    "Station identifier",
+    "Line",
+    "Plant"
+   ],
+   "links": []
+  },
+  {
+   "id": "test-bench",
+   "label": "Test Bench",
+   "kind": "asset",
+   "anchored_in": "The manufacturing execution system at each plant",
+   "properties": [
+    "Bench identifier",
+    "Plant",
+    "Kits tested"
+   ],
+   "links": []
+  },
+  {
+   "id": "sales-order",
+   "label": "Sales Order",
+   "kind": "record",
+   "anchored_in": "The ERP",
+   "properties": [
+    "Order number",
+    "Dealer",
+    "Machines and kits ordered"
+   ],
+   "links": [
+    {
+     "to": "shipment",
+     "label": "ships as"
+    }
+   ]
+  },
+  {
+   "id": "shipment",
+   "label": "Shipment",
+   "kind": "record",
+   "anchored_in": "The ERP",
+   "properties": [
+    "Shipment number",
+    "Sales order",
+    "Ship date"
+   ],
+   "links": [
+    {
+     "to": "sales-order",
+     "label": "fulfills"
+    }
+   ]
+  },
+  {
+   "id": "account",
+   "label": "Account",
+   "kind": "person",
+   "anchored_in": "The identity directory",
+   "properties": [
+    "Login",
+    "Owner (engineer or supplier)",
+    "Supplier flag"
+   ],
+   "links": []
+  },
+  {
+   "id": "remote-session",
+   "label": "Remote Session",
+   "kind": "event",
+   "anchored_in": "The remote access gateway logs",
+   "properties": [
+    "Session identifier",
+    "Account",
+    "Target system (plant system or the signing server)"
+   ],
+   "links": [
+    {
+     "to": "account",
+     "label": "opened by"
+    }
+   ]
+  },
+  {
+   "id": "machine-command",
+   "label": "Machine Command",
+   "kind": "event",
+   "anchored_in": "The telematics platform and command channel",
+   "properties": [
+    "Command identifier",
+    "Machine",
+    "Requested by"
+   ],
+   "links": []
+  },
+  {
+   "id": "ticket",
+   "label": "Ticket",
+   "kind": "record",
+   "anchored_in": "The ticketing system",
+   "properties": [
+    "Ticket number",
+    "Assignee",
+    "Opened by the agent or a person"
+   ],
+   "links": []
+  },
+  {
+   "id": "named-approver",
+   "label": "Named Approver",
+   "kind": "person",
+   "anchored_in": "The identity directory",
+   "properties": [
+    "Named person",
+    "Approval authority",
+    "Approval queue"
+   ],
+   "links": []
+  }
+ ],
+ "write_paths": [
+  "the design never writes to any system of record; the agents may write to the plant shift log, the precision unit support log and the ticketing system, which is how a hold or an alarm reaches the plant's own daily record"
+ ],
+ "human_loop": "three deterministic checks (a thing we know, a move we allow, the named person's yes) hold or pass every outside command at the command channel and the remote access gateway, and no model call sits in that path; every held command, unexpected session and overdue hold lands in an approval queue tied to the identity directory, where a named person dispositions it (the plant IT manager for a supplier session into a plant system or the signing server, the precision unit's engineering lead for a firmware push); the gates run watch-only for ninety days before enforcing, the doors fail to hold, and if the platform is switched off the plants keep building and the machines keep running exactly as today"
+}

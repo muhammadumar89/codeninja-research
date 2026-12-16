@@ -12,7 +12,7 @@ Recommended path: no semiconductor design is published yet, so the first one is 
 
 - Nearest published work: [A Self-Improving AI System for Canal Irrigation Water Allocation in Pakistan](https://codeatoms.ai/canal-irrigation-pakistan/) (agriculture and earth observation, Pakistan)
 - Nearest published work: [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/) (aviation and aerospace manufacturing, Saudi Arabia)
-- Nearest published work: [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/) (discrete manufacturing and automotive, Pakistan)
+- Nearest published work: [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/) (discrete manufacturing and automotive, United States)
 - Nearest published work: [Sovereign AI Architecture for Distribution Loss and Theft Reduction in Pakistan](https://codeatoms.ai/distribution-loss-theft-pakistan/) (energy and utilities, Pakistan)
 - Nearest published work: [Industrial AI Reference Architecture for Fertilizer Plant Reliability in Pakistan](https://codeatoms.ai/fertilizer-plant-reliability-pakistan/) (heavy industry and construction, Pakistan)
 - Nearest published work: [Industrial Ontology Examples: A Port Equipment and Berth Object Model in Saudi Arabia](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/) (maritime and ports, Saudi Arabia)
@@ -51,7 +51,7 @@ That is your rule, not ours. Every published design is sovereign by default: ope
 
 ### Is there already a semiconductor design to read?
 
-Not yet. 45 designs are published across 12 other sectors, and the nearest ones are linked on this page. The first semiconductor design is built with a partner.
+Not yet. 46 designs are published across 12 other sectors, and the nearest ones are linked on this page. The first semiconductor design is built with a partner.
 
 Ask to co-build: https://codeatoms.ai/co-build/semiconductors/#ask
 Every sector: https://codeatoms.ai/co-build/

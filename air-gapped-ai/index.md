@@ -19,6 +19,7 @@ Air gapped AI runs entirely inside the operation's own boundary, with no link to
 
 | Design | Sector | Country | What it does |
 |---|---|---|---|
+| [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/) | discrete manufacturing and automotive | United States | One Living Model of the Machines, Builds, Orders and Accounts a Farm Equipment Maker Already Runs, Defended at the Two Doors Every Outside Command Uses. |
 | [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/) | rail and transportation | United States | A living model, run entirely on a regional freight railroad's own hardware in the United States, that follows every wheel bearing across every wayside detector and gives dispatchers one ranked list of cars to pull before a bearing fails. |
 | [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/) | discrete manufacturing and automotive | Pakistan | A sovereign reference architecture for a vehicle assembly plant in Pakistan. |
 | [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | mining | United States | A sovereign reference architecture for a mining company's high consequence tailings storage facility in the United States. |

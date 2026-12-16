@@ -124,3 +124,5 @@ Source: [AGCO Corporation Form 8K, Item 1.05 Material Cybersecurity Incidents, S
 Reference architecture: [https://codeatoms.ai/ot-security-cip-evidence-us/](https://codeatoms.ai/ot-security-cip-evidence-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+A design for a farm equipment maker in the United States: [Sovereign AI reference architectures for connected machine defense](https://codeatoms.ai/connected-machine-defence-us/).
