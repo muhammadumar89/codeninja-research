@@ -5,7 +5,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 We publish the design. You bring the operation. Together they become an object model your systems can run on.
 
-45 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
+46 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
 
 ## Problems we solve
 
@@ -19,7 +19,7 @@ We publish the design. You bring the operation. Together they become an object m
 - [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
 - [Water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/): what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs.
 - [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
-- [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named analyst deciding, from one worked utility design with costs.
+- [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 
