@@ -42,8 +42,8 @@ INTENT = [
      "passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs",
      ["energy and utilities"], ["ot-security-cip-evidence-us", "ot-vulnerability-utility-us"]),
     ("ot-incident-response", "OT incident response you own",
-     "the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named analyst deciding, from one worked utility design with costs",
-     ["energy and utilities"], ["ot-security-cip-evidence-us"]),
+     "the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs",
+     ["energy and utilities", "discrete manufacturing and automotive"], ["ot-security-cip-evidence-us", "connected-machine-defence-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 
