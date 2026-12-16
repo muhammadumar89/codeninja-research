@@ -11,6 +11,7 @@ Grids and plants run on control systems, maintenance records and field crews tha
 [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
 [Water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/): what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs.
 [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
+[OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named analyst deciding, from one worked utility design with costs.
 
 ## What does a physical AI system for energy and utilities look like?
 

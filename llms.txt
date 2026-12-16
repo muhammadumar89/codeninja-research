@@ -219,6 +219,7 @@
 - [Critical Infrastructure Cybersecurity: Six Designs You Own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): Critical infrastructure cybersecurity for water, power, pipelines, rail, ports and plants: what an owned system checks and who approves. Six US designs. Markdown: https://codeatoms.ai/critical-infrastructure-cybersecurity/index.md
 - [Water Cybersecurity: What an Owned System Watches, With Costs](https://codeatoms.ai/water-cybersecurity/): Water cybersecurity: read the control network through a hardware data diode, hold no credentials in it, and a named operator decides. One US design. Markdown: https://codeatoms.ai/water-cybersecurity/index.md
 - [SCADA Security: Passive Monitoring You Own, With Costs](https://codeatoms.ai/scada-security/): SCADA security for utility control networks: passive copies of traffic, one way out of every perimeter, decisions by name. Two US designs. Markdown: https://codeatoms.ai/scada-security/index.md
+- [OT Incident Response: What an Intruder Touched, With Costs](https://codeatoms.ai/ot-incident-response/): OT incident response on hardware you own: the device an alert implicates, the captured traffic behind it, every attempt kept, a named analyst deciding. Markdown: https://codeatoms.ai/ot-incident-response/index.md
 
 ## Sectors: questions answered
 
