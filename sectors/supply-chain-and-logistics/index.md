@@ -7,6 +7,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 
 [FSMA 204 compliance records you own](https://codeatoms.ai/fsma-204-compliance/): lot tracing records within 24 hours, from one worked cold chain design with costs.
+[Freight exception management you own](https://codeatoms.ai/freight-exception-management/): late, broken down and refused loads joined to their stops, carrier, appointments and past threads, a named coordinator approving every move, from one worked design with costs.
 
 ## What does a physical AI system for supply chain and logistics look like?
 
