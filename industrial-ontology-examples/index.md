@@ -4,7 +4,28 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 46 published industrial ontology examples, 672 objects and 586 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 47 published industrial ontology examples, 688 objects and 598 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States (mining, United States)
+
+Design: https://codeatoms.ai/roof-and-rib-control-us/ · JSON: https://codeatoms.ai/roof-and-rib-control-us/ontology/objects.json
+
+- Section (site, in Mine mapping system)
+- Working Place (site, in Mine mapping system (weekly survey))
+- Roof Hazard (record, in Examination books (paper at the section, scanned daily))
+- Examination (record, in Examination books (paper at the section, scanned daily))
+- Certified Examiner (person, in Examination books)
+- Section Foreman (person, in Shift reports)
+- Mine Foreman (person, in Shift reports (the mine foreman's daily log))
+- Safety Director (person, in Safety office documents)
+- Ground Control Engineer (person, in Mine mapping system)
+- Continuous Miner (asset, in Machine data system)
+- Roof Bolter (asset, in Machine data system)
+- Cut Cycle (event, in Machine data system)
+- Bolting Cycle (event, in Machine data system)
+- Shift Report (record, in Shift reports)
+- Work Order (record, in Maintenance system)
+- Roof Control Plan Provision (record, in Roof control plan documents)
 
 ## Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States (discrete manufacturing and automotive, United States)
 

@@ -1,0 +1,268 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States",
+  "url": "https://codeatoms.ai/roof-and-rib-control-us/",
+  "doi": ""
+ },
+ "sector": "mining",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: an underground bituminous coal mine in the United States with one portal, three continuous miner sections and about 210 people on three shifts, nine certified examiners, a ground control engineer shared with a sister mine and no data staff, reading seven systems of record plus the safety office documents and writing only work orders to the maintenance system and holds and releases to the shift report",
+ "source": "chapter 5 of the paper (the sixteen objects in 5.1, the human loop and write path in 5.2, the section record in 5.3), the properties and the twelve labelled typed links of Figure 4, and the anchors of Table 8 with the four rows it left out (bolting cycle, shift report, work order, roof control plan provision, from 5.1, 6.1 and Figure 4); properties the figure truncates are left out; kinds are assigned from 5.1 (places, records, people, machines and their cycles); only the roof hazard carries a printed status vocabulary.",
+ "objects": [
+  {
+   "id": "section",
+   "label": "Section",
+   "kind": "site",
+   "anchored_in": "Mine mapping system",
+   "properties": [
+    "Section number",
+    "Continuous mining machine",
+    "Roof bolting machine",
+    "Shuttle cars",
+    "Section foreman who is a certified examiner",
+    "Shift assignment"
+   ],
+   "links": [
+    {
+     "to": "section-foreman",
+     "label": "worked by"
+    },
+    {
+     "to": "continuous-miner",
+     "label": "runs"
+    },
+    {
+     "to": "roof-bolter",
+     "label": "runs"
+    }
+   ]
+  },
+  {
+   "id": "working-place",
+   "label": "Working Place",
+   "kind": "site",
+   "anchored_in": "Mine mapping system (weekly survey)",
+   "properties": [
+    "Entry and crosscut",
+    "Section",
+    "Roof and rib conditions noted by the ground control engineer"
+   ],
+   "links": [
+    {
+     "to": "section",
+     "label": "belongs to"
+    },
+    {
+     "to": "ground-control-engineer",
+     "label": "noted by"
+    },
+    {
+     "to": "roof-control-plan-provision",
+     "label": "governed by"
+    }
+   ]
+  },
+  {
+   "id": "roof-hazard",
+   "label": "Roof Hazard",
+   "kind": "record",
+   "anchored_in": "Examination books (paper at the section, scanned daily)",
+   "properties": [
+    "Hazard kind (rock brow, crack, loose rib)",
+    "Working place",
+    "Examiner who found it",
+    "Time found",
+    "Time corrected"
+   ],
+   "links": [
+    {
+     "to": "working-place",
+     "label": "stands in"
+    },
+    {
+     "to": "examination",
+     "label": "found on"
+    }
+   ],
+   "status_vocabulary": [
+    "Open",
+    "Scaled",
+    "Supported",
+    "Dangered off"
+   ]
+  },
+  {
+   "id": "examination",
+   "label": "Examination",
+   "kind": "record",
+   "anchored_in": "Examination books (paper at the section, scanned daily)",
+   "properties": [
+    "Preshift or on-shift",
+    "Section or outby area",
+    "Examiner"
+   ],
+   "links": [
+    {
+     "to": "certified-examiner",
+     "label": "signed by"
+    },
+    {
+     "to": "section",
+     "label": "covers"
+    }
+   ]
+  },
+  {
+   "id": "certified-examiner",
+   "label": "Certified Examiner",
+   "kind": "person",
+   "anchored_in": "Examination books",
+   "properties": [
+    "Name",
+    "Certification",
+    "Sections and outby areas examined"
+   ],
+   "links": []
+  },
+  {
+   "id": "section-foreman",
+   "label": "Section Foreman",
+   "kind": "person",
+   "anchored_in": "Shift reports",
+   "properties": [
+    "Name",
+    "Section",
+    "Certified examiner status"
+   ],
+   "links": []
+  },
+  {
+   "id": "mine-foreman",
+   "label": "Mine Foreman",
+   "kind": "person",
+   "anchored_in": "Shift reports (the mine foreman's daily log)",
+   "properties": [
+    "Name",
+    "Daily log entries",
+    "Morning briefs received"
+   ],
+   "links": []
+  },
+  {
+   "id": "safety-director",
+   "label": "Safety Director",
+   "kind": "person",
+   "anchored_in": "Safety office documents",
+   "properties": [
+    "Name",
+    "Plan provision changes approved"
+   ],
+   "links": []
+  },
+  {
+   "id": "ground-control-engineer",
+   "label": "Ground Control Engineer",
+   "kind": "person",
+   "anchored_in": "Mine mapping system",
+   "properties": [
+    "Name"
+   ],
+   "links": []
+  },
+  {
+   "id": "continuous-miner",
+   "label": "Continuous Miner",
+   "kind": "asset",
+   "anchored_in": "Machine data system",
+   "properties": [
+    "Machine id",
+    "Section",
+    "Cut cycles logged"
+   ],
+   "links": []
+  },
+  {
+   "id": "roof-bolter",
+   "label": "Roof Bolter",
+   "kind": "asset",
+   "anchored_in": "Machine data system",
+   "properties": [
+    "Machine id",
+    "Section",
+    "Bolting cycles logged"
+   ],
+   "links": []
+  },
+  {
+   "id": "cut-cycle",
+   "label": "Cut Cycle",
+   "kind": "event",
+   "anchored_in": "Machine data system",
+   "properties": [
+    "Continuous miner",
+    "Working place",
+    "Start time"
+   ],
+   "links": [
+    {
+     "to": "working-place",
+     "label": "cuts in"
+    }
+   ]
+  },
+  {
+   "id": "bolting-cycle",
+   "label": "Bolting Cycle",
+   "kind": "event",
+   "anchored_in": "Machine data system",
+   "properties": [
+    "Roof bolter",
+    "Working place",
+    "Bolt pattern installed"
+   ],
+   "links": [
+    {
+     "to": "working-place",
+     "label": "bolts in"
+    }
+   ]
+  },
+  {
+   "id": "shift-report",
+   "label": "Shift Report",
+   "kind": "record",
+   "anchored_in": "Shift reports",
+   "properties": [
+    "Shift",
+    "Who was on each section",
+    "Production"
+   ],
+   "links": []
+  },
+  {
+   "id": "work-order",
+   "label": "Work Order",
+   "kind": "record",
+   "anchored_in": "Maintenance system",
+   "properties": [
+    "Machine",
+    "Fault or trigger",
+    "Opened by (agent or person)"
+   ],
+   "links": []
+  },
+  {
+   "id": "roof-control-plan-provision",
+   "label": "Roof Control Plan Provision",
+   "kind": "record",
+   "anchored_in": "Roof control plan documents",
+   "properties": [
+    "Revision"
+   ],
+   "links": []
+  }
+ ]
+}
