@@ -4,17 +4,23 @@
 Built only from published data: dataset/designs.jsonl (through target_pages.designs) for the counts and the three proof designs, whose
 object and model counts and human_loop lines are read from the dataset row, never typed here. Linked from /co-build/ (co_build.py) and
 the Company column of the footer (brand.footer_links).
+ep79 (17 Dec 2026; approved move 02c08691): a security systems integrator track, inserted between the proof table and the ask, for US
+integrators of CCTV, access control and OT security; its three proof pages and their one line descriptions are read from
+intent_registry.py, never typed here. Everything else on the page is byte identical to ep78.
     python tools/partners_page.py
 """
 import datetime
 import re
 from target_pages import designs, write, ld_pair, md_head, md_table, table, E, BASE
+import intent_registry
 
 SLUG = "partners"
 # one worked US design per kind of firm, in the order the lead names them: OT, data, automation
 PROOF = [("OT security and controls firms", "ot-security-cip-evidence-us"),
          ("Data and integration firms", "water-utility-ontology-us"),
          ("Automation and manufacturing systems firms", "factory-ontology-rebuild-depot-us")]
+# security systems integrator track (ep79): the three cyber intent pages it points to, in this order
+SECURITY = ["scada-security", "water-cybersecurity", "ot-incident-response"]
 
 
 def page(ds, today):
@@ -50,6 +56,26 @@ def page(ds, today):
     rows = [[E(k), f'<a href="{d["url"]}">{E(d["short"])}</a>', E(d["sector"][:1].upper() + d["sector"][1:]),
              E(f'{d["n_objects"]} objects, {d["n_models"]} models'), E(hl(d))] for k, d in proof]
     grid = lambda xs: '<ul class="ans">' + "".join(f"<li><b>{E(a)}.</b> {E(b)}</li>" for a, b in xs) + "</ul>"
+    reg = {s: (a, w) for s, a, w, _x, _y in intent_registry.INTENT}
+    sec_pages = [(s, *reg[s]) for s in SECURITY]
+    integ = [("The client site", "The plants, stations, utilities and campuses you already secure, and the client's trust to work inside them."),
+             ("The cameras and controllers", "The CCTV, access control and OT security equipment you installed and maintain, and the records it already keeps."),
+             ("Technicians on site", "People who know where each camera, panel and controller sits and who can work inside the client's boundary."),
+             ("The named approver", "The person at the client who will approve every action the system drafts, named by role before anything is built.")]
+    integ_ours = [("The cyber designs", "Published US designs for SCADA security, water cybersecurity and OT incident response, each with its "
+                                       "sources, models, compute, three year cost and who approves."),
+                  ("Object models", "Every device, alarm, case and approval as typed objects in the hyper-ontology/1 package format, ready to load "
+                                    "into Hyper Ontology over the client's own systems."),
+                  ("Praxis", "The platform every design is reasoned on, so the client's own site is designed the same way, number by number.")]
+    integ_ask = ("Bring one client site, its cameras and controllers, and the person who approves. We start from the nearest published cyber "
+                 "design and build it with your team.")
+    integrators = ('<h2 id="integrators">Security systems integrators</h2>'
+                   + '<p class="ans">A US integrator of CCTV, access control and OT security brings the client site and the equipment on it. '
+                     'CodeNinja Atoms brings the cyber designs, their object models and Praxis.</p>'
+                   + '<h3>What your firm brings</h3>' + grid(integ)
+                   + '<h3>What CodeNinja Atoms brings</h3>' + grid(integ_ours)
+                   + '<h3>Proof</h3><ul class="ans">' + "".join(f'<li><a href="{BASE}/{sl}/">{E(a)}</a>: {E(w)}.</li>' for sl, a, w in sec_pages) + "</ul>"
+                   + f'<p class="ans">{E(integ_ask)} {cta}</p>')
     body = (f'<p class="eyebrow">Consulting partners</p><h1>Consulting partners for physical AI in the United States</h1><p class="lead">{E(answer)}</p>'
             f'<div class="stats"><span><b>{nus}</b>published US designs</span><span><b>{nsec}</b>US sectors</span><span><b>{n}</b>designs in all</span></div>'
             + '<h2 id="you">What your firm brings</h2>' + grid(firm)
@@ -59,6 +85,7 @@ def page(ds, today):
             + '<h2 id="proof">Three worked US designs</h2>'
             + '<p class="ans">One published design for each kind of firm, with the person who approves written into it.</p>'
             + table(["For", "Design", "Sector", "Object model", "Who approves"], rows)
+            + integrators
             + '<h2 id="build">Build this with us</h2>'
             + '<p class="ans">Bring one client operation and its approver. We start from the nearest published design and build it with your team.</p>'
             + f'<p class="ans" style="font-size:20px">{cta}</p>'
@@ -76,6 +103,12 @@ def page(ds, today):
     md += ["## How a co built engagement runs", ""] + [f"{i}. **{a}** {b}" for i, (a, b) in enumerate(steps, 1)] + [""]
     md += ["## Three worked US designs", ""] + md_table(["For", "Design", "Sector", "Object model", "Who approves"],
           [[k, f"[{d['short']}]({d['url']})", d["sector"], f'{d["n_objects"]} objects, {d["n_models"]} models', hl(d)] for k, d in proof]) + [""]
+    md += ["## Security systems integrators", "", "A US integrator of CCTV, access control and OT security brings the client site and the equipment on it. "
+           "CodeNinja Atoms brings the cyber designs, their object models and Praxis.", "",
+           "### What your firm brings", ""] + [f"- **{a}.** {b}" for a, b in integ] + [""]
+    md += ["### What CodeNinja Atoms brings", ""] + [f"- **{a}.** {b}" for a, b in integ_ours] + [""]
+    md += ["### Proof", ""] + [f"- [{a}]({BASE}/{sl}/): {w}." for sl, a, w in sec_pages] + [""]
+    md += [f"{integ_ask} [Build this with us]({BASE}/co-build/)", ""]
     md += ["## Build this with us", "", "Bring one client operation and its approver. We start from the nearest published design and build it with your team.", "",
            f"[Build this with us]({BASE}/co-build/)"]
     visible = re.sub(r"<[^>]+>", " ", body)

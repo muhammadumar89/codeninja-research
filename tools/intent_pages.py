@@ -9,10 +9,13 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /tailings-monitoring/               "tailings monitoring" (US, 10 to 100 a month, low competition, rising year on year; read 14 Dec 2026)
     /pipeline-cybersecurity/            "pipeline cybersecurity" (US, 10 to 100 a month, low competition, stable; read 14 Dec 2026)
     /critical-infrastructure-cybersecurity/  "critical infrastructure cybersecurity" (US, 100 to 1K a month, low competition, +900% three month;
-                                        read 14 Dec 2026; hub over the US cyber Shorts' designs; rail added 15 Dec as the sixth story)
+                                        read 14 Dec 2026; hub over the US cyber Shorts' designs; rail added 15 Dec as the sixth story,
+                                        mining 17 Dec as the seventh)
     /water-cybersecurity/               "water cybersecurity" (US, 10 to 100 a month, low competition, +900% three month and year on year; read 15 Dec 2026)
     /scada-security/                    "scada security" (US, 100 to 1K a month, low competition, +900% year on year; read 15 Dec 2026)
     /ot-incident-response/              "ot incident response" (US, 10 to 100 a month, medium competition, top of page bid $5.62 to $16.51; read 16 Dec 2026, ep78)
+    /freight-exception-management/      "freight exception management" (US, 10 to 100 a month, low competition, rising year on year; read 17 Dec 2026, ep79)
+    /mining-cybersecurity/              "mining cybersecurity" (US, too small to measure on 17 Dec 2026, ep79; built on Umar's approval for the uranium mine Shorts)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -724,23 +727,23 @@ WAT, FAC = "water-utility-ontology-us", "factory-ontology-rebuild-depot-us"
 CICS = {
     "slug": "critical-infrastructure-cybersecurity",
     "query": "critical infrastructure cybersecurity",
-    "title": "Critical Infrastructure Cybersecurity: Six Designs You Own",
+    "title": "Critical Infrastructure Cybersecurity: Seven Designs You Own",
     "h1": "Critical infrastructure cybersecurity you own",
-    "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, rail, ports and plants: what an owned system checks and "
-             "who approves. Six US designs."),
+    "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, rail, ports, plants and mines: what owned AI checks and "
+             "who approves. Seven US designs."),
     "lead": ("Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, "
-             "rail, ports and plants, and having the evidence ready when a regulator or an auditor asks. In the six published designs, an owned system "
+             "rail, ports, plants and mines, and having the evidence ready when a regulator or an auditor asks. In the seven published designs, an owned system "
              "runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, "
              "drafts what a person should check, and a named engineer, controller or manager decides."),
-    "designs": [WAT, OTV, PIG, WAY, PDT, FAC],
+    "designs": [WAT, OTV, PIG, WAY, PDT, FAC, TSF],
     "cost_stat": ("$54K to $477K", "three year compute to own, priced designs"),
     "eyebrow": "Critical infrastructure cybersecurity",
     "how_h2": "How an owned system checks critical infrastructure",
-    "how_intro": "The six published designs share the same six steps, from the systems already running to the decision a named person makes.",
+    "how_intro": "The seven published designs share the same six steps, from the systems already running to the decision a named person makes.",
     "ro_intro": ("A rented tool and an owned system can draw the same device list. They differ in where the operator's records go, how the "
                  "system reaches the network, and how the bill is built."),
-    "designs_intro": ("Six published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
-                      "pipeline, a freight railroad, a port authority and a vehicle rebuild depot. Each is described by class, with its object model, model register "
+    "designs_intro": ("Seven published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
+                      "pipeline, a freight railroad, a port authority, a vehicle rebuild depot and a mine. Each is described by class, with its object model, model register "
                       "and cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it checks",
     "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines sold only by written quotation, or named "
@@ -750,57 +753,68 @@ CICS = {
                    f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a> for water and power, or build it with us for '
                    f'<a href="{BASE}/co-build/{COBUILD["oil and gas"][0]}/">oil and gas</a>, '
                    f'<a href="{BASE}/co-build/{COBUILD["rail and transportation"][0]}/">rail</a>, '
-                   f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">ports</a> or '
-                   f'<a href="{BASE}/co-build/{COBUILD["discrete manufacturing and automotive"][0]}/">manufacturing</a>.</p>'
+                   f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">ports</a>, '
+                   f'<a href="{BASE}/co-build/{COBUILD["discrete manufacturing and automotive"][0]}/">manufacturing</a> or '
+                   f'<a href="{BASE}/co-build/{COBUILD["mining"][0]}/">mining</a>.</p>'
                    f'<p class="ans">Watch each problem: <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity</a>, '
                    f'<a href="{BASE}/blog/ai-for-utility-ot-patch-management/">utility OT patch management</a>, '
                    f'<a href="{BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/">pipeline cybersecurity</a>, '
                    f'<a href="{BASE}/blog/railway-cybersecurity-ot-you-cannot-patch/">railway cybersecurity</a>, '
-                   f'<a href="{BASE}/blog/port-cyber-defense-ai-you-own/">port cyber defense</a> and '
-                   f'<a href="{BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/">factory cybersecurity</a>. '
+                   f'<a href="{BASE}/blog/port-cyber-defense-ai-you-own/">port cyber defense</a>, '
+                   f'<a href="{BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/">factory cybersecurity</a> and '
+                   f'<a href="{BASE}/blog/uranium-mine-cyberattack-backups-not-enough/">a uranium mine cyberattack</a>. '
                    f'Related pages: <a href="{BASE}/nerc-cip-compliance/">NERC CIP compliance evidence you own</a>, '
                    f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>, '
                    f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a>, '
-                   f'<a href="{BASE}/scada-security/">SCADA security you own</a> and '
-                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>.</p>'),
+                   f'<a href="{BASE}/scada-security/">SCADA security you own</a>, '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a> and '
+                   f'<a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a>.</p>'),
     "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
                  f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
                  f"[rail]({BASE}/co-build/{COBUILD['rail and transportation'][0]}/), "
-                 f"[ports]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/) or "
-                 f"[manufacturing]({BASE}/co-build/{COBUILD['discrete manufacturing and automotive'][0]}/).\n\n"
+                 f"[ports]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/), "
+                 f"[manufacturing]({BASE}/co-build/{COBUILD['discrete manufacturing and automotive'][0]}/) or "
+                 f"[mining]({BASE}/co-build/{COBUILD['mining'][0]}/).\n\n"
                  f"Watch each problem: [water utility cybersecurity]({BASE}/blog/water-utility-cybersecurity-ai-coded-malware/), "
                  f"[utility OT patch management]({BASE}/blog/ai-for-utility-ot-patch-management/), "
                  f"[pipeline cybersecurity]({BASE}/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), "
                  f"[railway cybersecurity]({BASE}/blog/railway-cybersecurity-ot-you-cannot-patch/), "
-                 f"[port cyber defense]({BASE}/blog/port-cyber-defense-ai-you-own/) and "
-                 f"[factory cybersecurity]({BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/). "
+                 f"[port cyber defense]({BASE}/blog/port-cyber-defense-ai-you-own/), "
+                 f"[factory cybersecurity]({BASE}/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/) and "
+                 f"[a uranium mine cyberattack]({BASE}/blog/uranium-mine-cyberattack-backups-not-enough/). "
                  f"Related pages: [NERC CIP compliance evidence you own]({BASE}/nerc-cip-compliance/), "
                  f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/), "
                  f"[water cybersecurity you own]({BASE}/water-cybersecurity/), "
-                 f"[SCADA security you own]({BASE}/scada-security/) and "
-                 f"[OT incident response you own]({BASE}/ot-incident-response/)."),
+                 f"[SCADA security you own]({BASE}/scada-security/), "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/) and "
+                 f"[mining cybersecurity you own]({BASE}/mining-cybersecurity/)."),
     "steps": [
         ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
          "twin is a read only projection over the systems of record; the pipeline design never addresses a field device; the rail design reads its 29 "
-         "wayside detectors read only and connects to no vital circuit, no train control path and no positive train control system.", [WAT, FAC, PDT, PIG, WAY]),
+         "wayside detectors read only and connects to no vital circuit, no train control path and no positive train control system; the mine reads eight systems of record and never "
+         "writes into one, and its existing trigger alarm path keeps firing untouched.", [WAT, FAC, PDT, PIG, WAY, TSF]),
         ("Know every device.", "The pipeline design inventories every OT device passively from network taps, with its firmware version, address and "
          "approved logic fingerprint; the utility patch design joins every vendor advisory to the device inventory and its verified configuration "
          "baseline.", [PIG, OTV]),
         ("One way out, one approved way in.", "Telemetry and evidence leave each pipeline station zone through a hardware one way diode, and model "
          "updates arrive only through a separately approved change path; the water utility's diode makes the read a physical property that cannot "
-         "be misconfigured into a write.", [PIG, WAT]),
+         "be misconfigured into a write; the mine takes a hardware data diode if its logger network is segregated and carries every model update "
+         "in through an offline registry.", [PIG, WAT, TSF]),
         ("Run inside the operator's boundary.", "Every model runs as open weights on hardware or virtual machines the operator controls: a utility "
          "server room, a utility data center, a gas control center, the railroad's own data center, the port's own infrastructure inside the "
-         "continental United States, and the depot's server room inside the government boundary.", [WAT, OTV, PIG, WAY, PDT, FAC]),
+         "continental United States, the depot's server room inside the government boundary, and the mine's own site server room, with identity "
+         "served on site.", [WAT, OTV, PIG, WAY, PDT, FAC, TSF]),
         ("Draft the check, with its evidence.", "Agents draft the alarm context pack and the permit report, the apply or mitigate disposition and "
          "its change request, and the evidence package, each citing the records behind it; the rail design ranks trend flags into one queue held "
-         "under an alert budget agreed with the supervisors.", [WAT, OTV, PIG, WAY]),
+         "under an alert budget agreed with the supervisors; the mine's agents draft each pattern, response and regulator submission, and every "
+         "confirmed pattern is kept as memory the next trigger is read against.", [WAT, OTV, PIG, WAY, TSF]),
         ("A named person decides.", "The operator on shift confirms each alarm context pack, the asset owner approves each patch disposition, a "
          "pipeline controller decides every action, a named person on the railroad decides every set out and every slow order while dispatch "
-         "keeps the stop decision, port pilots, planners and engineers decide in their own systems, and the depot's test cell operator signs every "
-         "release.", [WAT, OTV, PIG, WAY, PDT, FAC]),
+         "keeps the stop decision, port pilots, planners and engineers decide in their own systems, the depot's test cell operator signs every "
+         "release, and at the mine the tailings engineer, the responsible tailings facility engineer and the engineer of record approve every "
+         "pattern, response and regulator submission.", [WAT, OTV, PIG, WAY, PDT, FAC, TSF]),
     ],
     "rent_own": [
         ("Where the record lives", "In the vendor's cloud",
@@ -827,6 +841,7 @@ CICS = {
         (FAC, "about 67,000 (62,000 to 70,000)", "about 104,000 for the same card class, US East", "about 276,000",
          "Owning costs a little under two thirds of the same card class commitment (0.64) and about twice the cheapest rental that holds the "
          "model (2.01), so ownership is chosen for the government boundary, not the price"),
+        TAIL["money"][0],
     ],
     "cards": {
         WAT: ("A municipal water utility in the middle of a control system migration",
@@ -865,6 +880,9 @@ CICS = {
               "Fanless DIN rail edge boxes beside each machine group; two 48 GB PCIe cards in the depot's own server room",
               "About 67,000 to own (62,000 to 70,000), against about 104,000 to rent the same card class",
               "The test cell operator signs every release or return, a planner approves every maintenance work order, and no machine, test cell or site control is ever written to"),
+        TSF: ("A mining company running one high consequence tailings storage facility",
+              "Every instrument, reading, trigger and response on one object model of 15 objects, read only from eight systems of record, with the existing alarm path untouched and every update carried in through an offline registry",
+              TAIL["cards"][TSF][2], TAIL["cards"][TSF][3], TAIL["cards"][TSF][4], TAIL["cards"][TSF][5]),
     },
     "costs": {
         WAT: ["A 2U server that supports two GPUs, at its published starting price: 16,475",
@@ -882,18 +900,21 @@ CICS = {
               "Power, 37,843 kWh at the US average industrial or commercial price: 3,697 to 5,499",
               "Total: 62,214 to 69,678, typical 66,847",
               "Edge boxes, sensors, observation cameras, time card, switches and UPS units: by quotation"],
+        TSF: TAIL["costs"][TSF],
     },
     "faq": [
         ("What does critical infrastructure cybersecurity take?", None),
         ("Does an owned AI system write into the control network?",
-         "Not in any of the six published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
+         "Not in any of the seven published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
          "the control network, the pipeline design never addresses a field device, the rail design connects to no vital circuit, train control "
          "path or positive train control system, the depot reads machines through read only subscriptions, the "
-         "port twin never writes back into a system of record, and in the utility patch design no agent applies a patch."),
+         "port twin never writes back into a system of record, in the utility patch design no agent applies a patch, and the mine reads its "
+         "systems of record and never writes into them."),
         ("Who approves what the system drafts?",
          "A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the "
-         "compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the port's pilots, planners and engineers in their own systems, and "
-         "the test cell operator and planner at the depot."),
+         "compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the port's pilots, planners and engineers in their own systems, "
+         "the test cell operator and planner at the depot, and the tailings engineer, the responsible tailings facility engineer and the engineer "
+         "of record at the mine."),
     ],
 }
 
@@ -1180,7 +1201,200 @@ OTIR = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR]
+CEX = "carrier-exceptions-us"
+FREIGHT = {
+    "slug": "freight-exception-management",
+    "query": "freight exception management",
+    "title": "Freight Exception Management: A Desk That Learns, With Costs",
+    "h1": "Freight exception management you own",
+    "desc": ("Freight exception management: every late or broken down load joined to its stops, carrier and past threads, and a named "
+             "coordinator decides. One US design."),
+    "lead": ("Freight exception management means catching a late, broken down or refused load, working out what it does to the next stops, "
+             "and fixing it with the carrier, the appointments and the shipper before the first missed window. In the published design for a US "
+             "third party logistics provider, an owned system joins the shipment, the live tracking, the appointment windows, the carrier's "
+             "scorecard and contract, the claims record and the past threads where the same exception was worked into one argument, on hardware in "
+             "the operator's own facility for about 606,000 US dollars over three years, and a named exception coordinator approves every carrier "
+             "message, appointment change and shipper notice."),
+    "designs": [CEX],
+    "cost_stat": ("About $606K", "three year cost to own both tiers"),
+    "eyebrow": "Freight exception management",
+    "how_h2": "How an owned system works a freight exception",
+    "how_intro": ("Today the exception desk works each exception by hand across the transportation management system, the tracking platform, "
+                  "the scheduling tool and the email and chat threads, and what fixed the same exception last time sits in old threads and in the "
+                  "heads of coordinators who move on. The published design follows six steps, from the systems already running to the decision a "
+                  "named coordinator makes."),
+    "ro_intro": ("A rented tool and an owned system can show the same late load. They differ in where the shippers' freight data and the threads "
+                 "go, who the desk gets better for, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": ("One published design for a third party logistics provider in the United States, described by class, with its object "
+                      "model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it joins",
+    "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names and does not size are "
+                    "named and left out of the totals."),
+    "about": ["carrier exception handling", "third party logistics", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your exception desk, the systems it works in and its threads, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["supply chain and logistics"][0]}/">Build this with us</a>. '
+                   f'Read the full design: <a href="{BASE}/{CEX}/">a self improving AI system for carrier exception handling in the United States</a>. '
+                   f'Freight exception management runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your exception desk, the systems it works in and its threads, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['supply chain and logistics'][0]}/). "
+                 f"Read the full design: [a self improving AI system for carrier exception handling in the United States]({BASE}/{CEX}/). "
+                 f"Freight exception management runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read what the desk already runs.", "Seven read only systems of record and the working threads enter through one integration adapter "
+         "family: the transportation management system, the carrier tracking and visibility platform, the appointment scheduling tool, the "
+         "claims system, the carrier scorecards and contracts, the customer order feeds, and the email and chat threads where exceptions are "
+         "worked. Every record is stamped with its provenance, its ordering and the shipper's data terms.", [CEX]),
+        ("Put the freight on one object model.", "16 typed objects with 13 typed links, from the shipper, order, shipment, stop and appointment "
+         "through the carrier, driver and tracking event to the exception, action, resolution, standing fix, claim and scorecard entry, each "
+         "anchored in the system that owns it.", [CEX]),
+        ("Read the threads no system reads.", "Qwen3.8 27B on one 48 GB card parses years of archived email and chat and the live threads, and "
+         "Qwen3-Embedding 0.6B finds the past exception that matches this one, returning only what the asking coordinator could already open.", [CEX]),
+        ("Draft the recovery.", "When a truck breaks down on a multi stop load at night, GLM 5.3 on the node in the operator's own facility drafts "
+         "the triage, the cascade to the next stops, the carrier swap, the appointment changes and the shipper notice, each citing the records "
+         "behind it.", [CEX]),
+        ("Write one thing, behind an approval.", "The design writes one thing, the approved appointment change request into the scheduling tool, "
+         "and nothing else anywhere. No inference call, retrieval or draft leaves the building; only approved carrier messages and shipper notices "
+         "cross.", [CEX]),
+        ("A named coordinator decides.", "The exception coordinator confirms the triage draft and approves the carrier message, the appointment "
+         "change and the shipper notice, the operations manager approves each standing fix, and the approver is recorded on the action object. "
+         "Every confirmed outcome becomes memory the next exception reads, measured against a baseline recorded before any draft reaches a "
+         "coordinator.", [CEX]),
+    ],
+    "rent_own": [
+        ("Where the freight data lives", "In the vendor's cloud",
+         "In the operator's own facility: shipper and carrier data and the threads never leave its hardware"),
+        ("Who the desk learns for", "The vendor's product, across every customer it serves",
+         "You: every confirmed outcome becomes memory the next exception on your lanes reads"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the memory stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Node, card, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [
+        (CEX, "about 606,000 (577,000 to 665,000)", "about 644,000, US East", "about 1.71 million",
+         "Owning costs about 94 percent of the deepest commitment (0.94) and about a third of on demand (0.35); renting is a price reference "
+         "only, because every rented option would carry shippers' freight data and the threads out of the operator's facility"),
+    ],
+    "cards": {
+        CEX: ("A third party logistics provider tracking tens of thousands of truckload and less than truckload shipments a month across hundreds of contracted carriers",
+              "The shipment and its stops, live tracking, appointment windows, the carrier's scorecard and contract, the claims record and the past threads on the same exception, from seven read only systems of record and the working threads",
+              "GLM 5.3 for triage, recovery and review drafting and the command center; Qwen3.8 27B parsing years of threads and notes; Qwen3-Embedding 0.6B for retrieval; nothing trained into weights",
+              "One node of eight 141 GB HBM cards (1,128 GB) in the operator's own facility, holding 753 GB of FP8 weights; one 48 GB PCIe card for parsing and embedding; no edge tier and no cameras",
+              "About 606,000 to own both tiers (577,000 to 665,000), against about 644,000 to rent",
+              "The exception coordinator confirms every triage and approves every carrier message, appointment change and shipper notice; the operations manager approves each standing fix"),
+    },
+    "costs": {
+        CEX: ["One eight card H200 node, as configured: 407,660",
+              "Node support at 8 to 12 percent a year: 97,838 to 146,758, typical 122,298",
+              "Node power, 630,720 kWh at the US average industrial or commercial price: 60,801 to 91,265",
+              "One 48 GB L40S card: 7,569 to 12,999, typical 10,584",
+              "Card support at 8 to 12 percent a year: 1,817 to 4,680, typical 3,175",
+              "Card power, 14,717 kWh at the same two prices: 1,419 to 2,130",
+              "Total: 577,104 to 665,491, typical 605,937",
+              "Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 643,835; on demand: 1,712,326",
+              "The host server for the card and the servers for the rest of the stack: named in the paper and not sized"],
+    },
+    "faq": [
+        ("What is freight exception management?", None),
+        ("Does the system change records in the transportation management system?",
+         "No. In the published design the seven systems of record and the threads are read only, and the system writes one thing, the approved "
+         "appointment change request into the scheduling tool. The exception coordinator approves every carrier message, appointment change and "
+         "shipper notice before it leaves."),
+        ("What does it cost to own?",
+         "About 606,000 US dollars over three years for the node, the card, support and power (577,000 to 665,000), against about 644,000 on the "
+         "deepest three year rented commitment, about 94 percent, and about 1.71 million on demand. Renting is a price reference only, because "
+         "every rented option would carry shippers' freight data and the threads out of the operator's facility."),
+    ],
+}
+
+MINE = {
+    "slug": "mining-cybersecurity",
+    "query": "mining cybersecurity",
+    "title": "Mining Cybersecurity: An Owned Mine AI That Remembers, With Costs",
+    "h1": "Mining cybersecurity you own",
+    "desc": ("Mining cybersecurity: one object model of the mine on its own hardware, read only, updates carried in, a named engineer "
+             "approving. One US design."),
+    "lead": ("Mining cybersecurity means keeping a mine's instruments, records and decisions in the mine's own hands, because after an "
+             "attack a backup brings the software back, not what the mine learned. In the published design for a US mine, an owned system keeps "
+             "every instrument, reading, trigger and response on one object model on the mine's own hardware, reads eight systems of record without "
+             "ever writing into them, takes every update through an offline registry, keeps every confirmed pattern as memory, and a named engineer "
+             "approves every response."),
+    "designs": [TSF],
+    "cost_stat": ("About $456K", "three year cost to own the node"),
+    "eyebrow": "Mining cybersecurity",
+    "how_h2": "How an owned system keeps a mine's map inside the mine",
+    "how_intro": "The published design follows six steps, from the systems the mine already runs to the change a named engineer approves.",
+    "ro_intro": ("A rented service and an owned system can draw the same trend. They differ in where the mine's map and memory live, how "
+                 "the system reaches the site, and how the bill is built."),
+    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
+    "designs_intro": TAIL["designs_intro"],
+    "cards_head": "What it keeps",
+    "costs_intro": TAIL["costs_intro"],
+    "about": ["mining", "OT security", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/mining/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/uranium-mine-cyberattack-backups-not-enough/">uranium mine cyberattack, why backups are not enough</a>. '
+                   f'Related pages: <a href="{BASE}/tailings-monitoring/">tailings monitoring you own</a>, '
+                   f'<a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a> and '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>. '
+                   f'Mining cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/mining/). "
+                 f"Watch the problem: [uranium mine cyberattack, why backups are not enough]({BASE}/blog/uranium-mine-cyberattack-backups-not-enough/). "
+                 f"Related pages: [tailings monitoring you own]({BASE}/tailings-monitoring/), "
+                 f"[critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/) and "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/). "
+                 f"Mining cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read, never write.", "Eight systems of record are read only through two adapter families that record every source's provenance "
+         "class and read direction: the instrumentation data logger network and its historian, the satellite radar reports, the inspection app, "
+         "the trigger action response plan, the engineer of record's reports and drawings, the deposition and raise plans, the water balance "
+         "model and the regulator's correspondence. The platform never writes into a system of record.", [TSF]),
+        ("One map of the mine, kept inside it.", "15 typed objects with 12 typed links, from the embankment section, raise and instrument through "
+         "the reading, trigger level and trigger to the pattern draft, response draft and regulator submission, so every instrument and every "
+         "reading has one place on one object model. Every model runs on the owner's own hardware on site, and no third party model service is "
+         "called.", [TSF]),
+        ("One way out, credentials kept on site.", "If the site segregates its logger network, a hardware data diode is the drop in that keeps "
+         "it that way, and identity is served on site, so credentials never leave the operation.", [TSF]),
+        ("Updates carried in, never pulled.", "Every artifact and model update arrives through an air gapped registry installed offline, so the "
+         "update path crosses no external boundary; when the update path fails, the running versions continue until an update can be carried in. "
+         "Edge units at the logger network keep screening readings against the local model when the link to the server room fails.", [TSF]),
+        ("Keep the alarm path, remember every pattern.", "The existing trigger action response plan alarm path keeps firing untouched. Every "
+         "confirmed pattern and its outcome is kept as memory the next trigger is read against, so what the engineers learned stays with the "
+         "mine and the next reading that does not fit is read against all of it.", [TSF]),
+        ("A named engineer approves every change.", "The single write path into the systems of record is a named person approving a draft: the "
+         "tailings engineer confirms every pattern draft, the responsible tailings facility engineer approves every response draft, and the "
+         "engineer of record approves every regulator submission.", [TSF]),
+    ],
+    "rent_own": [
+        ("Where the mine's map lives", "In the vendor's cloud",
+         "On the owner's own hardware on site: instrument, survey and inspection data never leave it, and identity is served on site"),
+        ("How the system reaches the site", "Whatever connection the service needs",
+         "Read only toward every system of record, a hardware data diode if the logger network is segregated, and updates carried in through an offline registry"),
+        ("Who the memory belongs to", "The vendor's product, across every customer it serves",
+         "The mine: every confirmed pattern and its outcome is kept on the mine's own hardware"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Node, support and power over three years, priced line by line in the design"),
+    ],
+    "money": TAIL["money"],
+    "cards": {
+        TSF: CICS["cards"][TSF],
+    },
+    "costs": TAIL["costs"],
+    "faq": [
+        ("What does mining cybersecurity take?", None),
+        ("Does an owned AI write into the mine's systems?",
+         "Not in the published design. The platform reads eight systems of record and never writes into them, the existing trigger action "
+         "response plan alarm path keeps firing untouched, and the single write path is a named person approving a draft."),
+        ("Why is a backup not enough?",
+         "A backup brings the software back, not what the mine learned. In the published design every confirmed pattern and its outcome is kept "
+         "as memory on the mine's own hardware, and the next trigger is read against it."),
+        ("What does it cost to own?", TAIL["faq"][1][1]),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)

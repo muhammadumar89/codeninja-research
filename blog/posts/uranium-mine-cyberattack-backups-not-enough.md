@@ -124,7 +124,7 @@ In short:
 
 The design, its object model and its model register are free to reuse under CC BY 4.0.
 
-Related: [tailings monitoring](https://codeatoms.ai/tailings-monitoring/) and [critical infrastructure cybersecurity](https://codeatoms.ai/critical-infrastructure-cybersecurity/).
+Related: [mining cybersecurity](https://codeatoms.ai/mining-cybersecurity/), [tailings monitoring](https://codeatoms.ai/tailings-monitoring/) and [critical infrastructure cybersecurity](https://codeatoms.ai/critical-infrastructure-cybersecurity/).
 
 ## The close
 

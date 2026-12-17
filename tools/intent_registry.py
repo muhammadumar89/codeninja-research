@@ -31,10 +31,10 @@ INTENT = [
      "passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs",
      ["oil and gas"], ["pipeline-integrity-gas-transmission-us"]),
     ("critical-infrastructure-cybersecurity", "Critical infrastructure cybersecurity you own",
-     "what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs",
-     ["energy and utilities", "oil and gas", "rail and transportation", "maritime and ports", "discrete manufacturing and automotive"],
+     "what an owned system checks and who approves, across water, power, pipelines, rail, ports, plants and mines, from seven worked designs with costs",
+     ["energy and utilities", "oil and gas", "rail and transportation", "maritime and ports", "discrete manufacturing and automotive", "mining"],
      ["water-utility-ontology-us", "ot-vulnerability-utility-us", "pipeline-integrity-gas-transmission-us", "wayside-detector-trending-rail-us",
-      "port-digital-twin-us", "factory-ontology-rebuild-depot-us"]),
+      "port-digital-twin-us", "factory-ontology-rebuild-depot-us", "tailings-monitoring-us"]),
     ("water-cybersecurity", "Water cybersecurity you own",
      "what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs",
      ["energy and utilities"], ["water-utility-ontology-us"]),
@@ -44,6 +44,12 @@ INTENT = [
     ("ot-incident-response", "OT incident response you own",
      "the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs",
      ["energy and utilities", "discrete manufacturing and automotive"], ["ot-security-cip-evidence-us", "connected-machine-defence-us"]),
+    ("freight-exception-management", "Freight exception management you own",
+     "late, broken down and refused loads joined to their stops, carrier, appointments and past threads, a named coordinator approving every move, from one worked design with costs",
+     ["supply chain and logistics"], ["carrier-exceptions-us"]),
+    ("mining-cybersecurity", "Mining cybersecurity you own",
+     "every instrument, reading and response on one object model on the mine's own hardware, read only, updates carried in and a named engineer approving, from one worked design with costs",
+     ["mining"], ["tailings-monitoring-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 
