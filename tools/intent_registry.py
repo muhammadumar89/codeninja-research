@@ -48,8 +48,8 @@ INTENT = [
      "late, broken down and refused loads joined to their stops, carrier, appointments and past threads, a named coordinator approving every move, from one worked design with costs",
      ["supply chain and logistics"], ["carrier-exceptions-us"]),
     ("mining-cybersecurity", "Mining cybersecurity you own",
-     "every instrument, reading and response on one object model on the mine's own hardware, read only, updates carried in and a named engineer approving, from one worked design with costs",
-     ["mining"], ["tailings-monitoring-us"]),
+     "every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs",
+     ["mining"], ["tailings-monitoring-us", "in-situ-recovery-uranium-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 

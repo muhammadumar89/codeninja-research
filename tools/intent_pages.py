@@ -1308,6 +1308,7 @@ FREIGHT = {
     ],
 }
 
+ISR = "in-situ-recovery-uranium-us"
 MINE = {
     "slug": "mining-cybersecurity",
     "query": "mining cybersecurity",
@@ -1319,16 +1320,19 @@ MINE = {
              "attack a backup brings the software back, not what the mine learned. In the published design for a US mine, an owned system keeps "
              "every instrument, reading, trigger and response on one object model on the mine's own hardware, reads eight systems of record without "
              "ever writing into them, takes every update through an offline registry, keeps every confirmed pattern as memory, and a named engineer "
-             "approves every response."),
-    "designs": [TSF],
-    "cost_stat": ("About $456K", "three year cost to own the node"),
+             "approves every response. In the published design for a US in situ recovery uranium mine, one living model over eight systems of "
+             "record runs the wellfields and holds every outside command at the two doors the mine already uses until it passes three checks, "
+             "with every attempt written to a record that survives a restore."),
+    "designs": [TSF, ISR],
+    "cost_stat": ("About $74K to $456K", "three year cost to own the GPUs"),
     "eyebrow": "Mining cybersecurity",
     "how_h2": "How an owned system keeps a mine's map inside the mine",
-    "how_intro": "The published design follows six steps, from the systems the mine already runs to the change a named engineer approves.",
+    "how_intro": "The two published designs follow the same six steps, from the systems the mine already runs to the change a named person approves.",
     "ro_intro": ("A rented service and an owned system can draw the same trend. They differ in where the mine's map and memory live, how "
                  "the system reaches the site, and how the bill is built."),
     "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
-    "designs_intro": TAIL["designs_intro"],
+    "designs_intro": ("Two published designs in the United States, one for a tailings storage facility and one for an in situ recovery uranium "
+                      "mine, each described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it keeps",
     "costs_intro": TAIL["costs_intro"],
     "about": ["mining", "OT security", "physical AI"],
@@ -1350,22 +1354,30 @@ MINE = {
         ("Read, never write.", "Eight systems of record are read only through two adapter families that record every source's provenance "
          "class and read direction: the instrumentation data logger network and its historian, the satellite radar reports, the inspection app, "
          "the trigger action response plan, the engineer of record's reports and drawings, the deposition and raise plans, the water balance "
-         "model and the regulator's correspondence. The platform never writes into a system of record.", [TSF]),
+         "model and the regulator's correspondence. The platform never writes into a system of record. The uranium design reads its eight "
+         "systems read only, from the plant and wellfield control system and the historian to the remote access logs nobody read before, and "
+         "never writes toward a controller or a setpoint.", [TSF, ISR]),
         ("One map of the mine, kept inside it.", "15 typed objects with 12 typed links, from the embankment section, raise and instrument through "
          "the reading, trigger level and trigger to the pattern draft, response draft and regulator submission, so every instrument and every "
          "reading has one place on one object model. Every model runs on the owner's own hardware on site, and no third party model service is "
-         "called.", [TSF]),
+         "called. The uranium design keeps 16 typed objects with 14 typed links, from the wellfield, header house and well to the controller, "
+         "remote session and command attempt, on two 80 GB class GPUs in the plant equipment room.", [TSF, ISR]),
         ("One way out, credentials kept on site.", "If the site segregates its logger network, a hardware data diode is the drop in that keeps "
-         "it that way, and identity is served on site, so credentials never leave the operation.", [TSF]),
+         "it that way, and identity is served on site, so credentials never leave the operation. In the uranium design updates arrive one way "
+         "through a hardware data diode and nothing crosses outward.", [TSF, ISR]),
         ("Updates carried in, never pulled.", "Every artifact and model update arrives through an air gapped registry installed offline, so the "
          "update path crosses no external boundary; when the update path fails, the running versions continue until an update can be carried in. "
-         "Edge units at the logger network keep screening readings against the local model when the link to the server room fails.", [TSF]),
+         "Edge units at the logger network keep screening readings against the local model when the link to the server room fails. In the "
+         "uranium design an offline registry holds every image on site, so the system runs on what it has while the update path is mended.", [TSF, ISR]),
         ("Keep the alarm path, remember every pattern.", "The existing trigger action response plan alarm path keeps firing untouched. Every "
          "confirmed pattern and its outcome is kept as memory the next trigger is read against, so what the engineers learned stays with the "
-         "mine and the next reading that does not fit is read against all of it.", [TSF]),
+         "mine and the next reading that does not fit is read against all of it. In the uranium design every command attempt, passed or refused, "
+         "is written to a write-once record that survives a restore and is the first screen after one.", [TSF, ISR]),
         ("A named engineer approves every change.", "The single write path into the systems of record is a named person approving a draft: the "
          "tailings engineer confirms every pattern draft, the responsible tailings facility engineer approves every response draft, and the "
-         "engineer of record approves every regulator submission.", [TSF]),
+         "engineer of record approves every regulator submission. In the uranium design every outside command is held at the two doors the "
+         "mine already uses until it passes three checks, the shift operator approves held commands, and the gate runs watch only for ninety "
+         "days and fails closed with a manual override.", [TSF, ISR]),
     ],
     "rent_own": [
         ("Where the mine's map lives", "In the vendor's cloud",
@@ -1377,11 +1389,26 @@ MINE = {
         ("Cost basis", "Paid for as long as you use it",
          "Node, support and power over three years, priced line by line in the design"),
     ],
-    "money": TAIL["money"],
+    "money": TAIL["money"] + [
+        (ISR, "about 73,800 (70,500 to 78,500)", "about 136,000, US East", "about 361,600",
+         "Owning the two cards costs a little over half of the deepest commitment (0.54) and about a fifth of on demand (0.20); every rented option would put the historian, the access logs and the command record outside the plant network"),
+    ],
     "cards": {
         TSF: CICS["cards"][TSF],
+        ISR: ("An in situ recovery uranium mine with one process plant, five header houses and 58 people",
+              "What normal looked like, which door was used, which command did not fit and who was logged in, from eight systems of record read only, with every outside command held at the two doors until it passes three checks",
+              "gpt-oss-120b as the work surface; Chronos-2 forecasting flow balance and pump drift; nomic-embed-text-v2-moe for retrieval; nothing trained",
+              "One node of two 80 GB HBM class GPUs in the plant equipment room; no edge tier; updates in through a one-way diode",
+              "About 73,800 to own (70,500 to 78,500), against about 136,000 to rent",
+              "The shift operator approves held commands; watch only for ninety days before enforcing; the gate fails closed with a manual override"),
     },
-    "costs": TAIL["costs"],
+    "costs": {**TAIL["costs"],
+              ISR: ["Two H100 80 GB PCIe cards at the published reseller price: 54,591",
+                    "Support at 8 to 12 percent a year: 13,102 to 19,653, typical 16,377",
+                    "Power, 29,434 kWh at the US average industrial or commercial price: 2,837 to 4,259",
+                    "Total: 70,530 to 78,503, typical 73,805",
+                    "Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 135,966; on demand: 361,613",
+                    "The host server, the data diode, the time card grandmaster, the enclosure and UPS: named in the paper and not sized"]},
     "faq": [
         ("What does mining cybersecurity take?", None),
         ("Does an owned AI write into the mine's systems?",
@@ -1390,7 +1417,8 @@ MINE = {
         ("Why is a backup not enough?",
          "A backup brings the software back, not what the mine learned. In the published design every confirmed pattern and its outcome is kept "
          "as memory on the mine's own hardware, and the next trigger is read against it."),
-        ("What does it cost to own?", TAIL["faq"][1][1]),
+        ("What does it cost to own?", TAIL["faq"][1][1] + " For the uranium design, owning the two GPUs costs about 73,800 US dollars "
+         "(70,500 to 78,500) against about 136,000 on the deepest rented commitment, a little over half, and about a fifth of the 361,600 on demand."),
     ],
 }
 

@@ -529,6 +529,11 @@ KINDS = {  # what each object kind is, in one plain line; the counts and example
 }
 
 
+# ep80 (18 Dec 2026): Google US page one for "industrial data ontology" is the standard (posccaesar.org, iso.org); the first screen
+# now names the standard and points to the IDO section, so a searcher who meant ISO 23726-3 sees it without scrolling.
+STD = ("Looking for the standard? Industrial Data Ontology (IDO) is also the name of ISO 23726-3, the OWL 2 upper ontology from the POSC Caesar Association that began as ISO 15926 part 14; it classes objects in general, and the models here name the objects one operation actually runs on.")
+
+
 def industrial_data(ds, today):
     """/industrial-data-ontology/: the term 'industrial data ontology', a stepping stone toward the owned keyword 'ontologies'.
     Built only from dataset/objects.jsonl and designs.jsonl (format hyper-ontology/1); answers what one is from the published models."""
@@ -563,6 +568,7 @@ def industrial_data(ds, today):
         per.append((d, len(mine), sum(len(o.get("links", [])) for o in mine), sum(1 for o in mine if o.get("anchored_in"))))
     body = (f'<p class="eyebrow">Ontologies · Industrial data</p><h1>Industrial data ontology</h1>'
             f'<p class="lead">{E(answer)}</p>'
+            f'<p class="ans">{E(STD)} <a href="#ido">How IDO and these models fit together</a>.</p>'
             f'<div class="stats"><span><b>{n}</b>published ontologies</span><span><b>{no}</b>objects</span><span><b>{npr}</b>properties</span>'
             f'<span><b>{nl}</b>links</span><span><b>{anch}</b>objects anchored in a source system</span></div>'
             f'<p class="ans">All {no} objects are one table, objects.jsonl, in the <a href="https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures">dataset</a>; '
@@ -609,6 +615,7 @@ def industrial_data(ds, today):
           {"@context": "https://schema.org", "@type": "FAQPage", "url": f"{BASE}/{DAT}/", "mainEntity": [
               {"@type": "Question", "name": "What is an industrial data ontology?", "acceptedAnswer": {"@type": "Answer", "text": answer}}]}]
     md = md_head("Industrial data ontology", DAT, answer)
+    md += [STD + " See the section ISO 15926 and the Industrial Data Ontology (IDO) below.", ""]
     md += [f"All {no} objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: {BASE}/developer/reference/hyper-ontology-1/", ""]
     md += ["## What an industrial data ontology holds", ""] + md_table(["Kind", "Objects", "What it is", "Examples from the published models"],
           [[k, c, w, ", ".join(x)] for k, c, w, x in krows]) + [""]
