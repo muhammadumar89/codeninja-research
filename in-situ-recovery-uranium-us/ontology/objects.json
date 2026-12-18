@@ -1,0 +1,270 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States",
+  "url": "https://codeatoms.ai/in-situ-recovery-uranium-us/",
+  "doi": ""
+ },
+ "sector": "mining",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: an in situ recovery uranium mine in the United States with one process plant (elution and precipitation circuit, dryer), five wellfield header houses, several hundred injection and recovery wells and a ring of monitoring wells around each wellfield, 58 people and no security staff, two outside parties (the controls integrator and the parent company's IT contractor), reading eight systems of record and writing only shift log entries, work orders and a write-once record of every command attempt",
+ "source": "chapter 5 of the paper (the sixteen objects in 5.1, the human loop and write path in 5.2, the wellfield record in 5.3), the properties and the fourteen labelled typed links of Figure 4, and the anchors of Table 8 with the four rows it left out (backup, work order, shift log entry, write-once record, from 5.1, 6.1 and Figure 4); three objects the platform scrub labelled 'The site' are named from their properties and 5.1 (Elution Circuit, Dryer, Write-once Record); properties the figure truncates are left out; kinds follow the six kinds of 5.1; only the wellfield carries a printed status vocabulary.",
+ "objects": [
+  {
+   "id": "wellfield",
+   "label": "Wellfield",
+   "kind": "site",
+   "anchored_in": "Wellfield records database (environmental team)",
+   "properties": [
+    "Wellfield name",
+    "Header houses",
+    "Injection and recovery well count",
+    "Bleed setpoint (gpm)",
+    "Flow balance (recovery minus injection)",
+    "Monitoring well ring",
+    "Excursion status"
+   ],
+   "status_vocabulary": [
+    "In balance",
+    "Out of balance"
+   ],
+   "links": [
+    {
+     "to": "header-house",
+     "label": "contains"
+    },
+    {
+     "to": "injection-or-recovery-well",
+     "label": "meters"
+    },
+    {
+     "to": "elution-circuit",
+     "label": "feeds"
+    }
+   ]
+  },
+  {
+   "id": "header-house",
+   "label": "Header House",
+   "kind": "asset",
+   "anchored_in": "Plant and wellfield control system",
+   "properties": [
+    "Header house number",
+    "Wellfield"
+   ],
+   "links": [
+    {
+     "to": "controller",
+     "label": "runs on"
+    },
+    {
+     "to": "injection-or-recovery-well",
+     "label": "gathers"
+    }
+   ]
+  },
+  {
+   "id": "injection-or-recovery-well",
+   "label": "Injection or Recovery Well",
+   "kind": "asset",
+   "anchored_in": "Data historian",
+   "properties": [
+    "Well id"
+   ],
+   "links": []
+  },
+  {
+   "id": "monitoring-well",
+   "label": "Monitoring Well",
+   "kind": "asset",
+   "anchored_in": "Wellfield records database (environmental team)",
+   "properties": [
+    "Monitoring well id",
+    "Wellfield ring"
+   ],
+   "links": [
+    {
+     "to": "wellfield",
+     "label": "rings"
+    }
+   ]
+  },
+  {
+   "id": "elution-circuit",
+   "label": "Elution Circuit",
+   "kind": "asset",
+   "anchored_in": "Plant and wellfield control system",
+   "properties": [
+    "Column pressure drop",
+    "Eluate grade",
+    "Circuit flow"
+   ],
+   "links": []
+  },
+  {
+   "id": "dryer",
+   "label": "Dryer",
+   "kind": "asset",
+   "anchored_in": "Plant and wellfield control system",
+   "properties": [
+    "Dryer temperature",
+    "Temperature setpoint"
+   ],
+   "links": [
+    {
+     "to": "setpoint",
+     "label": "holds"
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "label": "Pump",
+   "kind": "asset",
+   "anchored_in": "Maintenance system",
+   "properties": [
+    "Pump tag",
+    "Service (injection, recovery, plant)"
+   ],
+   "links": [
+    {
+     "to": "header-house",
+     "label": "serves"
+    }
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "Controller",
+   "kind": "asset",
+   "anchored_in": "Asset and account register (spreadsheet)",
+   "properties": [
+    "Controller id"
+   ],
+   "links": [
+    {
+     "to": "backup",
+     "label": "snapshots to"
+    }
+   ]
+  },
+  {
+   "id": "setpoint",
+   "label": "Setpoint",
+   "kind": "measure",
+   "anchored_in": "Plant and wellfield control system",
+   "properties": [
+    "Setpoint tag",
+    "Approved band low",
+    "Approved band high"
+   ],
+   "links": []
+  },
+  {
+   "id": "remote-session",
+   "label": "Remote Session",
+   "kind": "event",
+   "anchored_in": "Firewall and integrator remote desktop tool logs",
+   "properties": [
+    "Account",
+    "Source address"
+   ],
+   "links": [
+    {
+     "to": "person-or-vendor-account",
+     "label": "authenticated as"
+    }
+   ]
+  },
+  {
+   "id": "person-or-vendor-account",
+   "label": "Person or Vendor Account",
+   "kind": "actor",
+   "anchored_in": "Asset and account register (spreadsheet)",
+   "properties": [
+    "Account name"
+   ],
+   "links": []
+  },
+  {
+   "id": "command-attempt",
+   "label": "Command Attempt",
+   "kind": "event",
+   "anchored_in": "Write-once record (new, part of this build)",
+   "properties": [
+    "Who asked",
+    "What was asked for",
+    "Which door"
+   ],
+   "links": [
+    {
+     "to": "remote-session",
+     "label": "issued in"
+    },
+    {
+     "to": "controller",
+     "label": "targets"
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "label": "Backup",
+   "kind": "record",
+   "anchored_in": "Asset and account register (spreadsheet)",
+   "properties": [
+    "System backed up",
+    "Last backup date"
+   ],
+   "links": []
+  },
+  {
+   "id": "work-order",
+   "label": "Work Order",
+   "kind": "record",
+   "anchored_in": "Maintenance system",
+   "properties": [
+    "Work order id",
+    "Asset",
+    "Fault or drift description"
+   ],
+   "links": [
+    {
+     "to": "person-or-vendor-account",
+     "label": "raised by"
+    }
+   ]
+  },
+  {
+   "id": "shift-log-entry",
+   "label": "Shift Log Entry",
+   "kind": "record",
+   "anchored_in": "Operator shift log",
+   "properties": [
+    "Shift",
+    "Operator on duty",
+    "Entry text"
+   ],
+   "links": [
+    {
+     "to": "person-or-vendor-account",
+     "label": "written by"
+    }
+   ]
+  },
+  {
+   "id": "write-once-record",
+   "label": "Write-once Record",
+   "kind": "record",
+   "anchored_in": "Write-once record (new, part of this build)",
+   "properties": [
+    "Capacity",
+    "Retention setting",
+    "Write-once state"
+   ],
+   "links": []
+  }
+ ]
+}

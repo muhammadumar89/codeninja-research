@@ -16,7 +16,7 @@ Recommended path: no mining design is published yet, so the first one is built w
 - Nearest published work: [Sovereign AI Architecture for Distribution Loss and Theft Reduction in Pakistan](https://codeatoms.ai/distribution-loss-theft-pakistan/) (energy and utilities, Pakistan)
 - Nearest published work: [Industrial AI Reference Architecture for Fertilizer Plant Reliability in Pakistan](https://codeatoms.ai/fertilizer-plant-reliability-pakistan/) (heavy industry and construction, Pakistan)
 - Nearest published work: [Industrial Ontology Examples: A Port Equipment and Berth Object Model in Saudi Arabia](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/) (maritime and ports, Saudi Arabia)
-- Nearest published work: [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/) (mining, United States)
+- Nearest published work: [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) (mining, United States)
 - Nearest published work: [Pipeline Integrity Watch: Leak Detection, Fleet Health and Security Directive Evidence for Natural Gas Transmission in the United States](https://codeatoms.ai/pipeline-integrity-gas-transmission-us/) (oil and gas, United States)
 - Nearest published work: [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/) (rail and transportation, United States)
 - Nearest published work: [Physical AI System Design for Wafer Defect Inspection in the United States](https://codeatoms.ai/wafer-defect-inspection-us/) (semiconductors, United States)
@@ -51,7 +51,7 @@ That is your rule, not ours. Every published design is sovereign by default: ope
 
 ### Is there already a mining design to read?
 
-Not yet. 47 designs are published across 12 other sectors, and the nearest ones are linked on this page. The first mining design is built with a partner.
+Not yet. 48 designs are published across 12 other sectors, and the nearest ones are linked on this page. The first mining design is built with a partner.
 
 Ask to co-build: https://codeatoms.ai/co-build/mining/#ask
 Every sector: https://codeatoms.ai/co-build/

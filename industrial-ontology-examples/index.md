@@ -4,7 +4,28 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 47 published industrial ontology examples, 688 objects and 598 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 48 published industrial ontology examples, 704 objects and 612 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States (mining, United States)
+
+Design: https://codeatoms.ai/in-situ-recovery-uranium-us/ · JSON: https://codeatoms.ai/in-situ-recovery-uranium-us/ontology/objects.json
+
+- Wellfield (site, in Wellfield records database (environmental team))
+- Header House (asset, in Plant and wellfield control system)
+- Injection or Recovery Well (asset, in Data historian)
+- Monitoring Well (asset, in Wellfield records database (environmental team))
+- Elution Circuit (asset, in Plant and wellfield control system)
+- Dryer (asset, in Plant and wellfield control system)
+- Pump (asset, in Maintenance system)
+- Controller (asset, in Asset and account register (spreadsheet))
+- Setpoint (measure, in Plant and wellfield control system)
+- Remote Session (event, in Firewall and integrator remote desktop tool logs)
+- Person or Vendor Account (actor, in Asset and account register (spreadsheet))
+- Command Attempt (event, in Write-once record (new, part of this build))
+- Backup (record, in Asset and account register (spreadsheet))
+- Work Order (record, in Maintenance system)
+- Shift Log Entry (record, in Operator shift log)
+- Write-once Record (record, in Write-once record (new, part of this build))
 
 ## Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States (mining, United States)
 
