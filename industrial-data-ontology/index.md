@@ -4,20 +4,22 @@ Canonical: https://codeatoms.ai/industrial-data-ontology/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 47 industrial data ontologies, one per real operation across 12 sectors in the United States (22), Saudi Arabia (13), Pakistan (11), Germany (1): 688 objects, 2314 properties and 598 links, 601 of the 688 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
+An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 48 industrial data ontologies, one per real operation across 12 sectors in the United States (23), Saudi Arabia (13), Pakistan (11), Germany (1): 704 objects, 2354 properties and 612 links, 617 of the 704 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
 
-All 688 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
+Looking for the standard? Industrial Data Ontology (IDO) is also the name of ISO 23726-3, the OWL 2 upper ontology from the POSC Caesar Association that began as ISO 15926 part 14; it classes objects in general, and the models here name the objects one operation actually runs on. See the section ISO 15926 and the Industrial Data Ontology (IDO) below.
+
+All 704 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
 
 ## What an industrial data ontology holds
 
 | Kind | Objects | What it is | Examples from the published models |
 |---|---|---|---|
-| record | 193 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
-| asset | 166 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
-| event | 96 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
-| site | 51 | a place the operation runs: a station, a field, a centre | Compressor Station, Section, Distribution Center |
-| actor | 47 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Mechanical desk controller, Customer |
-| measure | 39 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
+| record | 197 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
+| asset | 173 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
+| event | 98 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
+| site | 52 | a place the operation runs: a station, a field, a centre | Compressor Station, Wellfield, Section |
+| actor | 48 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Mechanical desk controller, Customer |
+| measure | 40 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
 | document | 35 | a report, letter or dataset the operation keeps | QA/QC Accuracy Report, Shift log entry, Agent draft |
 | person | 27 | a named job a person holds: the one who reads, decides or approves | Shift Lead, Instrumentation Technician, Worker |
 | system | 17 | a software or control system the model names as an object in its own right | HVDC Transmission System, Edge Gateway, Data Source Connection |
@@ -28,11 +30,11 @@ All 688 objects as one table: objects.jsonl in https://huggingface.co/datasets/C
 
 | Part | What it is | In the published models |
 |---|---|---|
-| Object | one thing the operation tracks, with a kind | 688 objects across 47 models |
-| Properties | what the operation records about the object | 2314 properties |
-| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 601 of 688 objects name one |
-| Status vocabulary | the fixed values the object's state can take | 166 of 688 objects carry one |
-| Typed links | typed relations to other objects in the same model | 598 links, 574 of them named |
+| Object | one thing the operation tracks, with a kind | 704 objects across 48 models |
+| Properties | what the operation records about the object | 2354 properties |
+| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 617 of 704 objects name one |
+| Status vocabulary | the fixed values the object's state can take | 167 of 704 objects carry one |
+| Typed links | typed relations to other objects in the same model | 612 links, 588 of them named |
 
 ## ISO 15926 and the Industrial Data Ontology (IDO)
 
@@ -42,6 +44,7 @@ Searchers for this term often mean the Industrial Data Ontology (IDO), a W3C OWL
 
 | Design | Sector | Country | Objects | Links | Anchored | JSON | DOI |
 |---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | mining | United States | 16 | 14 | 16 of 16 | https://codeatoms.ai/in-situ-recovery-uranium-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/) | mining | United States | 16 | 12 | 16 of 16 | https://codeatoms.ai/roof-and-rib-control-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/) | discrete manufacturing and automotive | United States | 15 | 12 | 15 of 15 | https://codeatoms.ai/connected-machine-defence-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Wayside Bearing Watch on a Freight Railroad in the United States](https://codeatoms.ai/wayside-bearing-watch-us/) | rail and transportation | United States | 14 | 14 | 14 of 14 | https://codeatoms.ai/wayside-bearing-watch-us/ontology/objects.json |  |

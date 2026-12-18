@@ -121,3 +121,5 @@ Source: [Peninsula Energy, ASX announcement on restoring Lance operations after 
 Reference architecture: [https://codeatoms.ai/tailings-monitoring-us/](https://codeatoms.ai/tailings-monitoring-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+A design for a mine of the same shape, an in situ recovery uranium mine in the United States: [Sovereign AI reference architectures for wellfield control and defense](https://codeatoms.ai/in-situ-recovery-uranium-us/).
