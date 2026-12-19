@@ -9,6 +9,8 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 [Tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/): one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs.
 [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports, plants and mines, from seven worked designs with costs.
 [Mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/): every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs.
+[AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/): an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver.
+[ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 
 ## What does a physical AI system for mining look like?
 

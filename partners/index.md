@@ -15,7 +15,7 @@ A boutique OT, data or automation consulting firm brings the client and its plan
 
 ## What CodeNinja Atoms brings
 
-- **Published designs.** 47 reference architectures, 22 of them in the United States across 11 sectors, each with its sources, models, compute and three year cost, free to reuse under CC BY 4.0.
+- **Published designs.** 48 reference architectures, 23 of them in the United States across 11 sectors, each with its sources, models, compute and three year cost, free to reuse under CC BY 4.0.
 - **Object models.** Every design ships its operation as typed objects and links in the hyper-ontology/1 package format, ready to load into Hyper Ontology over the client's own systems.
 - **Praxis.** The platform every design is reasoned on: sources, object model, open weight models, compute and cost, argued number by number.
 
@@ -60,6 +60,35 @@ A US integrator of CCTV, access control and OT security brings the client site a
 - [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
 
 Bring one client site, its cameras and controllers, and the person who approves. We start from the nearest published cyber design and build it with your team. [Build this with us](https://codeatoms.ai/co-build/)
+
+## Private equity operating partners
+
+Owned AI as portfolio value creation: an operating partner at a private equity firm with US industrial companies brings the portfolio and the first operation, and CodeNinja Atoms brings the published designs, their object models and Praxis. Each company ends up owning its system, its object model and its memory, priced as hardware, support and power over three years.
+
+### What the operating partner brings
+
+- **The portfolio.** The US industrial companies in the fund, from plants and utilities to depots, carriers and mines, and the order they go in.
+- **The first operation.** One operation in one portfolio company, the outcome it is held to, and access to the systems that keep its records.
+- **A named approver per company.** The person at each company who will approve every action the system drafts, named by role before anything is built.
+
+### What CodeNinja Atoms brings
+
+- **Published US designs.** 23 reference architectures in the United States across 11 sectors, each with its sources, models, compute, three year cost and who approves.
+- **One pattern across the portfolio.** The same object model format, hyper-ontology/1, and the same platform, Praxis, for every company, so each build starts from the published designs and the builds before it.
+- **Owned, not rented.** Every design runs on hardware the company controls, on open weight models, so the system and what it learned stay with the company.
+
+### Proof across a US industrial portfolio
+
+One published US design per kind of portfolio company, with its three year cost to own from its own Appendix A.
+
+| Sector | Design | Three year cost to own (USD) | Who approves |
+|---|---|---|---|
+| Energy and utilities | [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) | About 59,000 (57,000 to 61,000) | Agents draft and named staff decide: the engineer confirms each tag mapping the tag mapping agent proposes, the operator on shift confirms each alarm context pack, and the compliance manager approves the monthly permit report draft before any figure leaves the room; a monthly sampled audit of confirmed mappings logs the error rate. |
+| Discrete manufacturing and automotive | [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/) | About 67,000 (62,000 to 70,000) | The test cell operator signs every release or return, a planner approves or declines every maintenance work order, and a planner accepts, modifies or declines every schedule proposal; no machine or site control is ever written to. |
+| Supply chain and logistics | [A Self-Improving AI System for Carrier Exception Handling in the United States](https://codeatoms.ai/carrier-exceptions-us/) | About 606,000 (577,000 to 665,000) | Agents draft and coordinators decide: the triage agent's type, cause, cascade and matching past resolution are confirmed by the exception coordinator; the recovery agent's carrier message, appointment change request and shipper notice are approved by the coordinator; the review agent's recurring exceptions and proposed standing fix are approved by the operations manager; every approver is recorded on the action object, confirmations are tested with known answer probes and a weekly sample, and no agent re tenders a load, changes an appointment or sends a notice on its own. |
+| Mining | [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | About 456,000 (437,000 to 496,000) | Agents draft and engineers decide: the pattern agent's draft is confirmed by the tailings engineer, the response agent's draft is approved by the responsible tailings facility engineer, and the reporting agent's surveillance report and regulator submission are reviewed and approved by the engineer of record; the existing trigger action response plan alarm path keeps firing untouched and no agent changes a threshold, a deposition plan or a submission without a named approval. |
+
+Tell us how many US industrial companies are in your portfolio and which operation goes first, with its approver. We start from the nearest published design, build the first company's system with its team, and carry the pattern to the next. [Build this with us](https://codeatoms.ai/co-build/)
 
 ## Build this with us
 

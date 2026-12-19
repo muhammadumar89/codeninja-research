@@ -3893,6 +3893,8 @@ Learn more at [https://codeatoms.ai](https://codeatoms.ai)
 
 A design for a mine of the same shape, an in situ recovery uranium mine in the United States: [Sovereign AI reference architectures for wellfield control and defense](https://codeatoms.ai/in-situ-recovery-uranium-us/).
 
+The wellfields of a mine like this on one owned model: [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/).
+
 
 ---
 
@@ -4014,6 +4016,8 @@ Source: [The Paintsville Herald, law firm hired to investigate Paintsville Utili
 Reference architecture: [https://codeatoms.ai/water-utility-ontology-us/](https://codeatoms.ai/water-utility-ontology-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+The split between office and plant, in plain terms: [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/), how a one way path and one object model keep the proof that the plant was untouched.
 
 
 ---
@@ -6930,6 +6934,9 @@ We publish the design. You bring the operation. Together they become an object m
 - [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
 - [Freight exception management you own](https://codeatoms.ai/freight-exception-management/): late, broken down and refused loads joined to their stops, carrier, appointments and past threads, a named coordinator approving every move, from one worked design with costs.
 - [Mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/): every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs.
+- [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/): one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from two worked designs with costs.
+- [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/): an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver.
+- [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 
@@ -9210,7 +9217,9 @@ Critical infrastructure cybersecurity means knowing every device and every path 
 
 Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/) for water and power, or build it with us for [oil and gas](https://codeatoms.ai/co-build/oil-and-gas/), [rail](https://codeatoms.ai/co-build/rail-transport/), [ports](https://codeatoms.ai/co-build/maritime-and-ports/), [manufacturing](https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/) or [mining](https://codeatoms.ai/co-build/mining/).
 
-Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/), [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/), [pipeline cybersecurity](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), [railway cybersecurity](https://codeatoms.ai/blog/railway-cybersecurity-ot-you-cannot-patch/), [port cyber defense](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/), [factory cybersecurity](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/) and [a uranium mine cyberattack](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/), [pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/), [water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/), [OT incident response you own](https://codeatoms.ai/ot-incident-response/) and [mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/).
+Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/), [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/), [pipeline cybersecurity](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), [railway cybersecurity](https://codeatoms.ai/blog/railway-cybersecurity-ot-you-cannot-patch/), [port cyber defense](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/), [factory cybersecurity](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/) and [a uranium mine cyberattack](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/), [pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/), [water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/), [OT incident response you own](https://codeatoms.ai/ot-incident-response/), [mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/) and [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/).
+
+For imaging centers and other healthcare operators, watch the problem in [medical imaging cybersecurity](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). The nearest published pattern is the connected machine design, in which a maker names within a day every fielded machine, account and command an intruder touched: [OT incident response you own](https://codeatoms.ai/ot-incident-response/).
 
 ## Questions
 
@@ -9219,6 +9228,100 @@ Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/wate
 **Does an owned AI system write into the control network?** Not in any of the seven published designs. The water utility reads its historian through a hardware data diode and holds no credentials in the control network, the pipeline design never addresses a field device, the rail design connects to no vital circuit, train control path or positive train control system, the depot reads machines through read only subscriptions, the port twin never writes back into a system of record, in the utility patch design no agent applies a patch, and the mine reads its systems of record and never writes into them.
 
 **Who approves what the system drafts?** A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the port's pilots, planners and engineers in their own systems, the test cell operator and planner at the depot, and the tailings engineer, the responsible tailings facility engineer and the engineer of record at the mine.
+
+
+
+---
+
+# AI in mining for US critical minerals
+
+Canonical: https://codeatoms.ai/critical-minerals-ai/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+AI in mining for US critical minerals means joining the records a mine already keeps, examinations, instruments, wellfield flows and access logs, into one object model on hardware the mine owns, so a named foreman, engineer or operator decides with the whole picture in front of them. Three published designs for US mines show it end to end, an underground coal mine, a tailings storage facility and an in situ recovery uranium mine, each with its sources, models, three year cost and named approver.
+
+3 worked designs · 1 sector · 1 country · About $37K to $456K three year cost to own the GPUs
+
+## How AI in mining runs on the mine's own hardware
+
+1. **Read what the mine already keeps.** The coal mine reads its sources in place, the mine monitoring system, the machine data feeds from three continuous miners and three roof bolters, the examination books, the roof control plan, the weekly survey, the maintenance system and the shift reports, with no camera or new sensor underground. The tailings design reads eight systems of record, from the logger network to the regulator's correspondence, and the uranium design reads eight, from the plant and wellfield control system and the historian to the remote access logs nobody read before. Every source is read only. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+2. **One object model per mine.** 16 typed objects at the coal mine, from the working place and examination to the roof hazard, continuous miner and roof bolter; 15 at the tailings facility, from the embankment section and instrument to the trigger and response draft; 16 at the uranium mine, from the wellfield, header house and well to the controller, remote session and command attempt. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+3. **Models on the mine's own hardware.** gpt-oss-120b, an open weight model of United States origin, is the work surface in all three. The coal mine parses its scanned examination books with Granite Docling V2 500M, the tailings facility screens readings with Granite Tiny Time Mixers and trends them with Chronos-2, and the uranium mine forecasts flow balance and pump drift with Chronos-2. Nothing is trained into weights. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+4. **Advise beside the path the mine trusts.** At the coal mine a hold is advisory on the foremen's screens, never in a machine's control path. At the tailings facility the existing trigger alarm path keeps firing untouched. At the uranium mine every outside command is held at the two doors the operation already uses until it passes three checks. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+5. **Remember what the mine learned.** Every confirmed tailings pattern and its outcome is kept as memory the next trigger is read against; every uranium command attempt, passed or refused, is written to a record that survives a restore; at the coal mine a stopped model is itself an alarm. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+6. **A named person decides.** The section foreman releases a hold with a reason, the mine foreman approves a dangered off advance, and a roof control plan provision changes only through the safety director and the district. The tailings engineer, the responsible tailings facility engineer and the engineer of record approve every pattern, response and regulator submission. The shift operator approves held uranium commands and the radiation safety officer owns the excursion watch. ([Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the mine's records live | In the vendor's cloud | On the mine's own hardware, at the mine office, in the plant equipment room or in the site server room; the records never leave it |
+| How the system reaches the machines | Whatever connection the service needs | Read only toward every system of record, never in a machine's control path, never toward a controller or a setpoint |
+| Who the memory belongs to | The vendor's product, across every customer it serves | The mine: every confirmation, release and attempt is kept on its own hardware |
+| Cost basis | Paid for as long as you use it | GPUs, support and power over three years, priced line by line in each design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/) | about 36,900 (35,300 to 39,300) | about 68,000, US East | about 180,800 | Owning the card costs a little over half of the deepest commitment (0.54) and about a fifth of on demand (0.20); the rented instance includes a host server the owned line leaves out |
+| [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | about 456,000 (437,000 to 496,000) | about 544,000, US East | about 1.45 million | Owning costs about five sixths of the deepest commitment (0.84) and a little under a third of on demand (0.32); renting is a price reference only, because every rented option would carry instrument, survey and inspection data off the owner's hardware |
+| [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | about 73,800 (70,500 to 78,500) | about 136,000, US East | about 361,600 | Owning the two cards costs a little over half of the deepest commitment (0.54) and about a fifth of on demand (0.20); every rented option would put the historian, the access logs and the command record outside the plant network |
+
+## Roof and rib control at an underground coal mine
+
+At an underground bituminous coal mine with one portal, three continuous miner sections, about 210 people on three shifts and nine certified examiners, the question before every advance is whether each hazard an examiner found in that working place has been scaled, supported or dangered off, and by whom. The answer sits in the examination books, the machine data feeds, the roof control plan and the weekly survey.
+
+The design joins them into one record and raises an advisory hold on the section and mine foremen's screens the moment a continuous miner begins a cut under an open hazard. The hold rule is a lookup with no model call in its path, holds run in shadow against a false hold budget before anyone trusts them, the paper examination book stays the record, and switched off, the mine runs exactly as it does today.
+
+It answers to the federal examination rules, 30 CFR 75.360 among them, district approval of the roof control plan and state mine safety oversight. Owning the one 80 GB card that runs it costs about 36,900 US dollars over three years, a little over half of the deepest rented commitment.
+
+## Worked designs
+
+| Design | Operation | Country | What it answers | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/) | An underground bituminous coal mine with one portal, three continuous miner sections and about 210 people | United States | Whether every hazard a certified examiner found in a working place has been scaled, supported or dangered off, and by whom, before a machine advances, from sources read in place | gpt-oss-120b as the work surface; Granite Docling V2 500M parsing the scanned books and plan revisions; the hold rule is a lookup with no model call; nothing trained | One 80 GB HBM class GPU on one server at the mine office; a second 80 GB card is the concurrency path; nothing placed underground | About 36,900 to own (35,300 to 39,300), against about 68,000 to rent | The section foreman releases a hold with a reason; the mine foreman approves a dangered off advance; a plan provision changes only through the safety director and the district |
+| [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/) | A mining company running one high consequence tailings storage facility | United States | Piezometers, inclinometers, survey prisms, seepage weirs, pond level, weather, radar surveys and inspection walks, joined into one story per embankment section from eight read only systems of record | gpt-oss-120b for the pattern, response and reporting agents; Granite Tiny Time Mixers screening readings at the edge; Chronos-2 for trend baselines; Nomic Embed Text v2 MoE for cited retrieval; nothing trained into weights | CPU class edge units at the logger network; one node of eight 80 GB GPUs (640 GB, about 10 kW) in the site server room, holding 70.1 GB by the sizing rule | About 456,000 to own (437,000 to 496,000), against about 544,000 to rent | The tailings engineer confirms every pattern, the responsible tailings facility engineer approves every response, and the engineer of record approves every regulator submission |
+| [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | An in situ recovery uranium mine with one process plant, five header houses and 58 people | United States | What normal looked like, which door was used, which command did not fit and who was logged in, from eight systems of record read only, with every outside command held at the two doors until it passes three checks | gpt-oss-120b as the work surface; Chronos-2 forecasting flow balance and pump drift; nomic-embed-text-v2-moe for retrieval; nothing trained | One node of two 80 GB HBM class GPUs in the plant equipment room; no edge tier; updates in through a one way diode | About 73,800 to own (70,500 to 78,500), against about 136,000 to rent | The shift operator approves held commands; watch only for ninety days before enforcing; the gate fails closed with a manual override |
+
+## What it costs
+
+### [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/)
+
+- One H100 80 GB PCIe card at the published reseller price: 27,295
+- Support at 8 to 12 percent a year: 6,551 to 9,826, typical 8,189
+- Power, 14,717 kWh at the US average industrial or commercial price: 1,419 to 2,130
+- Total: 35,265 to 39,251, typical 36,903
+- Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 67,983; on demand: 180,806
+- The host server, the time card grandmaster, the rugged enclosure and UPS, and the examiner entry devices and section screens: named in the paper and not sized
+
+### [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/)
+
+- One eight card HGX H100 server, 80 GB per card, at its configured price: 319,924
+- Support at 8 to 12 percent a year: 76,782 to 115,173, typical 95,977
+- Power, 420,480 kWh at the US average industrial or commercial price: 40,534 to 60,843
+- Total: 437,240 to 495,940, typical 456,435
+- The edge units, the site tier server, the servers for the rest of the stack, any data diode and the room survey: named by class and not sized in the paper
+
+### [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/)
+
+- Two H100 80 GB PCIe cards at the published reseller price: 54,591
+- Support at 8 to 12 percent a year: 13,102 to 19,653, typical 16,377
+- Power, 29,434 kWh at the US average industrial or commercial price: 2,837 to 4,259
+- Total: 70,530 to 78,503, typical 73,805
+- Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 135,966; on demand: 361,613
+- The host server, the data diode, the time card grandmaster, the enclosure and UPS: named in the paper and not sized
+
+## Build this with us
+
+Bring your mine, the records it already keeps and the person who approves, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Related pages: [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/), [mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/) and [tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/). AI in mining runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
+
+## Questions
+
+**What is AI in mining?** AI in mining for US critical minerals means joining the records a mine already keeps, examinations, instruments, wellfield flows and access logs, into one object model on hardware the mine owns, so a named foreman, engineer or operator decides with the whole picture in front of them. Three published designs for US mines show it end to end, an underground coal mine, a tailings storage facility and an in situ recovery uranium mine, each with its sources, models, three year cost and named approver.
+
+**Does mining AI act on the machines?** Not in the published designs. At the coal mine a hold is advisory on the foremen's screens, never in a machine's control path; the tailings design never writes into a system of record and its alarm path keeps firing untouched; the uranium design never writes toward a controller or a setpoint.
+
+**What does it cost to own?** Owning the one GPU at the coal mine costs about 36,900 US dollars over three years against about 68,000 rented on the deepest commitment; the two GPUs at the uranium mine about 73,800 against about 136,000; and the tailings reasoning node about 456,000 against about 544,000. Renting is a price reference only, because every rented option would carry the mine's records off its own hardware.
 
 
 
@@ -17549,6 +17652,146 @@ Design: https://codeatoms.ai/sovereign-hse-pakistan/ · JSON: https://codeatoms.
 
 ---
 
+# ISR uranium mining on AI you own
+
+Canonical: https://codeatoms.ai/isr-uranium-mining/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+ISR uranium mining runs wellfields of injection and recovery wells through header houses and pumps, with a ring of groundwater monitoring wells around each wellfield, and the record of how they run is split across the control system, the historian, the wellfield records database and the shift log. In the published design for a US mine of this kind, an owned system joins eight systems of record into one object model on two GPUs in the plant equipment room, watches flow balance, pump drift and the monitoring well ring, holds every outside command at the two doors until it passes three checks, and the shift operator approves.
+
+1 worked design · 1 sector · 1 country · About $74K three year cost to own the two GPUs
+
+## How the wellfields are watched, on one owned model
+
+1. **Read the eight systems the mine already runs.** The plant and wellfield control system, the header house and plant controllers, the data historian, the wellfield records database, the remote access logs, the maintenance system, the operator shift log and the asset and account register spreadsheet are all read only; no camera and no new sensor is added. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+2. **One object model of the wellfield.** 16 typed objects with 14 typed links, from the wellfield, header house, injection or recovery well, monitoring well, pump, controller and setpoint to the remote session and command attempt, so one query reaches from a refused command back to the excursion status of the monitoring well ring around its wellfield. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+3. **Watch flow balance, pump drift and the ring.** Chronos-2 forecasts flow balance, pump drift and column pressure drop over the historian's minute record with no training run, the shift operator gets a morning brief, and the radiation safety officer owns the excursion watch. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+4. **Hold every outside command at the two doors.** Every outside command is held at the two doors the operation already uses until it passes three checks; the gate runs watch only for ninety days before enforcing and fails closed with a manual override a named person performs at the plant. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+5. **Keep every attempt through a restore.** Every command attempt, passed or refused, is written to a write once record that survives a restore and is the first screen after one. The platform writes only shift log entries, work orders and that record, never toward a controller or a setpoint. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+6. **Named people approve.** The shift operator approves held commands and header house restarts, the plant superintendent and the wellfield manager approve logic downloads and setpoint moves outside their bands, and the general manager approves reopening a closed vendor account. ([Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the wellfield record lives | In the vendor's cloud | On two GPUs in the plant equipment room, inside the plant network, with no internet dependence |
+| How the system reaches the controllers | Whatever connection the service needs | Read only, never toward a controller or a setpoint; updates arrive one way through a hardware data diode |
+| Who the memory belongs to | The vendor's product, across every customer it serves | The mine: every attempt and every approval stays on its own hardware |
+| Cost basis | Paid for as long as you use it | Two cards, support and power over three years, priced line by line in the design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | about 73,800 (70,500 to 78,500) | about 136,000, US East | about 361,600 | Owning the two cards costs a little over half of the deepest commitment (0.54) and about a fifth of on demand (0.20); every rented option would put the historian, the access logs and the command record outside the plant network |
+
+## Worked designs
+
+| Design | Operation | Country | What it watches | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | An in situ recovery uranium mine with one process plant, five header houses and 58 people | United States | What normal looked like, which door was used, which command did not fit and who was logged in, from eight systems of record read only, with every outside command held at the two doors until it passes three checks | gpt-oss-120b as the work surface; Chronos-2 forecasting flow balance and pump drift; nomic-embed-text-v2-moe for retrieval; nothing trained | One node of two 80 GB HBM class GPUs in the plant equipment room; no edge tier; updates in through a one way diode | About 73,800 to own (70,500 to 78,500), against about 136,000 to rent | The shift operator approves held commands; watch only for ninety days before enforcing; the gate fails closed with a manual override |
+
+## What it costs
+
+### [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/)
+
+- Two H100 80 GB PCIe cards at the published reseller price: 54,591
+- Support at 8 to 12 percent a year: 13,102 to 19,653, typical 16,377
+- Power, 29,434 kWh at the US average industrial or commercial price: 2,837 to 4,259
+- Total: 70,530 to 78,503, typical 73,805
+- Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 135,966; on demand: 361,613
+- The host server, the data diode, the time card grandmaster, the enclosure and UPS: named in the paper and not sized
+
+## Build this with us
+
+Bring your wellfields, the systems behind them and the people who approve, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Watch the problem: [uranium mine cyberattack, why backups are not enough](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/) and [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/). ISR uranium mining runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
+
+## Questions
+
+**How is an ISR uranium wellfield watched?** ISR uranium mining runs wellfields of injection and recovery wells through header houses and pumps, with a ring of groundwater monitoring wells around each wellfield, and the record of how they run is split across the control system, the historian, the wellfield records database and the shift log. In the published design for a US mine of this kind, an owned system joins eight systems of record into one object model on two GPUs in the plant equipment room, watches flow balance, pump drift and the monitoring well ring, holds every outside command at the two doors until it passes three checks, and the shift operator approves.
+
+**Does the system write to the wellfield controllers?** No. In the published design the platform never writes toward a controller or a setpoint; it writes only shift log entries, work orders in the maintenance system and the write once record, and every outside command waits at the two doors for three checks.
+
+**What does it cost to own?** About 73,800 US dollars over three years for the two 80 GB cards, support and power (70,500 to 78,500), against about 136,000 on the deepest rented commitment, a little over half, and about 361,600 on demand. The host server is not in the owned line.
+
+
+
+---
+
+# IT OT segmentation you own
+
+Canonical: https://codeatoms.ai/it-ot-segmentation/
+License: CC BY 4.0
+Publisher: CodeNinja Atoms (https://codeatoms.ai)
+
+IT OT segmentation keeps the office network and the plant controls apart, so an outage or an intruder on the office side cannot reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the two published designs, a US water utility and a US electric utility, an owned system reads the control network only one way, holds no credentials and no write path inside it, keeps every alarm, device and alert on one object model as it happens, and a named operator or analyst signs off.
+
+2 worked designs · 1 sector · 1 country · $59K to $510K three year cost to own
+
+## How an owned system keeps the proof that the plant was untouched
+
+1. **Keep the control network segregated.** The water utility keeps its control network segregated from its enterprise systems, the direction state utility regulators have formalized in published cybersecurity baselines. The electric utility writes nothing into an electronic security perimeter, and any future write back is a separate perimeter change request, so the shape of the perimeter stays the operator's decision. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/))
+2. **Cross the boundary once, one way.** The water utility's historian is read only through a mirror in the demilitarized zone behind a hardware data diode, which makes the read a physical property of the link that cannot be misconfigured into a write; a feed held by firewall rules alone was set aside. At the electric utility every flow is a read out of a source, egress from each zone is a constrained broker conduit, and hardware data diodes carry it at the highest impact perimeters. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/))
+3. **Hold no credentials inside.** The platform holds no credentials in the control network and no write path toward any system of record, so segregation is a property of the architecture rather than of a firewall rule. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/))
+4. **Write the proof as it happens.** Every alarm tag is tied to the pump it measures, the station and pressure zone it serves and the open work on it, on one object model of 16 typed objects. At the electric utility every device on the control networks sits in one inventory, an alert closed as a false positive keeps its record, and captures and logs are held against a three year retention clock. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/))
+5. **Fail in plain view.** If the one way link fails, a 15 minute staleness alarm on the historian mirror puts the command center into an explicit degraded mode, and the raw alarm list stands alone throughout. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/))
+6. **A named person signs off.** The operator on shift confirms each alarm context pack and the compliance manager approves the monthly permit report before any figure leaves the room. At the electric utility a named OT security analyst decides every triage, case and risk acceptance. ([Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/))
+
+## Rent or own
+
+|  | Rented SaaS tool | Owned system |
+|---|---|---|
+| Where the proof lives | In the vendor's cloud | Inside the utility's own server room or data center, on hardware it owns |
+| How the system reaches the plant | Whatever connection the service needs | One way out of the control network, through a hardware data diode or a one way conduit, with no credentials and no write path inside |
+| When a better model ships | You wait for the vendor to adopt it | You swap the open weight model; the object model and the record stay |
+| Cost basis | Paid for as long as you use it | Server, support and power over three years, priced line by line in each design |
+
+| Design | Own, three years (USD) | Rent, deepest three year commitment | Rent, on demand | What the arithmetic supports |
+|---|---|---|---|---|
+| [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) | about 59,000 (57,000 to 61,000) | about 104,000 for the same card class, US East | about 276,000 | Owning costs a little under three fifths of the same card class commitment (0.57); one rented 96 GB card of a different class is about 33,000, against which owning costs about 1.8 times as much; renting would carry the utility's records outside its boundary |
+| [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/) | about 510,000 (426,000 to 600,000) | about 0.63 million, US East | about 1.66 million | Owning costs about four fifths of the deepest commitment; every rented option can stay in the United States, so the case is cost, control and a reasoning tier inside the operator's own boundary |
+
+## Worked designs
+
+| Design | Operation | Country | What it keeps | Models | Compute | Three year cost (USD) | Who approves |
+|---|---|---|---|---|---|---|---|
+| [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) | A municipal water utility in the middle of a control system migration | United States | Every alarm tag tied to the pump it measures, the station and pressure zone it serves, the open work and the permit limits on its zone, read through a hardware data diode; a 15 minute staleness alarm on the historian mirror | gpt-oss-120b for the tag mapping, alarm context and compliance drafting agents; Nomic Embed Text v2 MoE for cited retrieval; United States origin weights | One air cooled node of two 48 GB PCIe cards (96 GB) in the utility's own server room; no inference at the stations or wells | About 59,000 to own (57,000 to 61,000), against about 104,000 to rent the same card class | The engineer confirms each tag mapping, the operator on shift confirms each alarm context pack, and the compliance manager approves the monthly permit report draft |
+| [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/) | An electric utility with more than 80 substations under NERC CIP | United States | Every device on the control networks, abnormal behaviour on them, and the CIP evidence an audit asks for, from 10 source systems through 2 adapter families | GLM 5.2 (MIT) for reasoning; Qwen3-Embedding-0.6B (Apache-2.0) for retrieval; detection stays in the procured sensors | One node of eight 141 GB HBM class GPUs in the operator's own data center: 753 GB of FP8 weights, 904 GB with the 1.2 planning factor, against 1,128 GB | About 510,000 to own (426,000 to 600,000), against about 0.63 million to rent | A named OT security analyst decides every triage, case and risk acceptance; agents draft |
+
+## What it costs
+
+### [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/)
+
+- A 2U server that supports two GPUs, at its published starting price: 16,475
+- Two 48 GB L40S cards: 19,764
+- Support at 8 to 12 percent a year: 8,697 to 13,046, typical 10,872
+- Power at the US average commercial price, taken at the 2000 W supply rating as a ceiling: 12,169
+- Total: 57,106 to 61,454, typical 59,280
+- The hardware data diode, the historian mirror, the time card and the condition sensing: named by class and not sized in the paper
+
+### [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/)
+
+- One server of eight 141 GB HBM class cards: 320,000 to 420,000, typical 370,000
+- Support at 8 to 12 percent of hardware value a year: 77,000 to 151,000
+- Power, 294,336 kWh at the US industrial average of 9.77 cents per kWh: 29,000
+- Total: 426,000 to 600,000, typical 510,000
+- The procured monitoring platform, collector servers, cabinets, time cards, switches and data diodes: carried the same in every option
+
+## Build this with us
+
+Bring your control network, the systems behind it and the person who signs off, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch the problem: [a utility office outage and proving the plant was untouched](https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/). Related pages: [water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/), [OT incident response you own](https://codeatoms.ai/ot-incident-response/) and [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/). IT OT segmentation is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
+
+## Questions
+
+**What does IT OT segmentation take?** IT OT segmentation keeps the office network and the plant controls apart, so an outage or an intruder on the office side cannot reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the two published designs, a US water utility and a US electric utility, an owned system reads the control network only one way, holds no credentials and no write path inside it, keeps every alarm, device and alert on one object model as it happens, and a named operator or analyst signs off.
+
+**Can an office network outage reach the plant through the owned system?** Not in the published designs. The water utility's platform reads the control network only through a hardware data diode and holds no credentials and no write path inside it, and the electric utility's design writes nothing into an electronic security perimeter, with any future write back a separate perimeter change request.
+
+**What does it cost to own?** About 59,000 US dollars over three years for the water utility's server, two 48 GB cards, support and power (57,000 to 61,000), against about 104,000 to rent the same card class on the deepest three year commitment, and about 510,000 for the electric utility's reasoning node (426,000 to 600,000), about four fifths of the deepest rented commitment.
+
+
+
+---
+
 # Compression and Reinflation
 
 Why we do not fine tune, and how we build physical AI systems that get better when the next model arrives
@@ -17774,7 +18017,7 @@ Mining cybersecurity means keeping a mine's instruments, records and decisions i
 
 ## Build this with us
 
-Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Watch the problem: [uranium mine cyberattack, why backups are not enough](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/), [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Mining cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
+Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Watch the problem: [uranium mine cyberattack, why backups are not enough](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/), [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/), [tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/), [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Mining cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
 ## Questions
 
@@ -25814,6 +26057,7 @@ Grids and plants run on control systems, maintenance records and field crews tha
 [Water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/): what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs.
 [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
 [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
+[IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/): one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from two worked designs with costs.
 
 ## What does a physical AI system for energy and utilities look like?
 
@@ -25954,6 +26198,8 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 [Tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/): one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs.
 [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports, plants and mines, from seven worked designs with costs.
 [Mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/): every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs.
+[AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/): an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver.
+[ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 
 ## What does a physical AI system for mining look like?
 

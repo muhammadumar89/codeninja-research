@@ -59,7 +59,7 @@ Mining cybersecurity means keeping a mine's instruments, records and decisions i
 
 ## Build this with us
 
-Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Watch the problem: [uranium mine cyberattack, why backups are not enough](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/), [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Mining cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
+Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/mining/). Watch the problem: [uranium mine cyberattack, why backups are not enough](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/), [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/), [tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/), [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Mining cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
 ## Questions
 

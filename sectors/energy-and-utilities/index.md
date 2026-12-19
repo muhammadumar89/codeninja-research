@@ -8,10 +8,11 @@ Grids and plants run on control systems, maintenance records and field crews tha
 
 [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
 [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/): how utility evidence is assembled from systems already running, with two worked designs and costs.
-[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
+[Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports, plants and mines, from seven worked designs with costs.
 [Water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/): what an owned system reads through a hardware data diode, what it refuses and who approves, from one worked water utility design with costs.
 [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
 [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
+[IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/): one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from two worked designs with costs.
 
 ## What does a physical AI system for energy and utilities look like?
 

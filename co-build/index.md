@@ -5,7 +5,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 We publish the design. You bring the operation. Together they become an object model your systems can run on.
 
-47 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
+48 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
 
 ## Problems we solve
 
@@ -21,7 +21,10 @@ We publish the design. You bring the operation. Together they become an object m
 - [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
 - [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
 - [Freight exception management you own](https://codeatoms.ai/freight-exception-management/): late, broken down and refused loads joined to their stops, carrier, appointments and past threads, a named coordinator approving every move, from one worked design with costs.
-- [Mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/): every instrument, reading and response on one object model on the mine's own hardware, read only, updates carried in and a named engineer approving, from one worked design with costs.
+- [Mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/): every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs.
+- [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/): one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from two worked designs with costs.
+- [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/): an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver.
+- [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 

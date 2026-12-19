@@ -116,3 +116,5 @@ Source: [The Paintsville Herald, law firm hired to investigate Paintsville Utili
 Reference architecture: [https://codeatoms.ai/water-utility-ontology-us/](https://codeatoms.ai/water-utility-ontology-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+The split between office and plant, in plain terms: [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/), how a one way path and one object model keep the proof that the plant was untouched.
