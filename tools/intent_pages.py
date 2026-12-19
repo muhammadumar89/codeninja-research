@@ -16,6 +16,11 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /ot-incident-response/              "ot incident response" (US, 10 to 100 a month, medium competition, top of page bid $5.62 to $16.51; read 16 Dec 2026, ep78)
     /freight-exception-management/      "freight exception management" (US, 10 to 100 a month, low competition, rising year on year; read 17 Dec 2026, ep79)
     /mining-cybersecurity/              "mining cybersecurity" (US, too small to measure on 17 Dec 2026, ep79; built on Umar's approval for the uranium mine Shorts)
+    /it-ot-segmentation/                "it ot segmentation" (US, 10 to 100 a month, medium competition; "ot network segmentation" 10 to 100, bid $5.54 to $18.75;
+                                        read 19 Dec 2026, ep81; for the Kentucky water utility outage Short)
+    /critical-minerals-ai/              "ai in mining" (US, 100 to 1K a month, low) and "critical minerals ai" (10 to 100, low, rising from zero year on year);
+                                        read 19 Dec 2026, ep81; hub over the three US mining designs, roof and rib control told in full here
+    /isr-uranium-mining/                "isr uranium mining" (US, 10 to 100 a month, low competition; read 19 Dec 2026, ep81); the design page holds "in situ recovery uranium"
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -767,8 +772,13 @@ CICS = {
                    f'<a href="{BASE}/pipeline-cybersecurity/">pipeline cybersecurity you own</a>, '
                    f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a>, '
                    f'<a href="{BASE}/scada-security/">SCADA security you own</a>, '
-                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a> and '
-                   f'<a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a>.</p>'),
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>, '
+                   f'<a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a> and '
+                   f'<a href="{BASE}/it-ot-segmentation/">IT OT segmentation you own</a>.</p>'
+                   f'<p class="ans">For imaging centers and other healthcare operators, watch the problem in '
+                   f'<a href="{BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/">medical imaging cybersecurity</a>. The nearest published pattern '
+                   f'is the connected machine design, in which a maker names within a day every fielded machine, account and command an intruder touched: '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>.</p>'),
     "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
                  f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
@@ -787,8 +797,13 @@ CICS = {
                  f"[pipeline cybersecurity you own]({BASE}/pipeline-cybersecurity/), "
                  f"[water cybersecurity you own]({BASE}/water-cybersecurity/), "
                  f"[SCADA security you own]({BASE}/scada-security/), "
-                 f"[OT incident response you own]({BASE}/ot-incident-response/) and "
-                 f"[mining cybersecurity you own]({BASE}/mining-cybersecurity/)."),
+                 f"[OT incident response you own]({BASE}/ot-incident-response/), "
+                 f"[mining cybersecurity you own]({BASE}/mining-cybersecurity/) and "
+                 f"[IT OT segmentation you own]({BASE}/it-ot-segmentation/).\n\n"
+                 f"For imaging centers and other healthcare operators, watch the problem in "
+                 f"[medical imaging cybersecurity]({BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). The nearest published pattern "
+                 f"is the connected machine design, in which a maker names within a day every fielded machine, account and command an intruder touched: "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/)."),
     "steps": [
         ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
@@ -1339,14 +1354,18 @@ MINE = {
     "build_html": (f'<p class="ans">Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: '
                    f'<a href="{BASE}/co-build/mining/">Build this with us</a>. '
                    f'Watch the problem: <a href="{BASE}/blog/uranium-mine-cyberattack-backups-not-enough/">uranium mine cyberattack, why backups are not enough</a>. '
-                   f'Related pages: <a href="{BASE}/tailings-monitoring/">tailings monitoring you own</a>, '
+                   f'Related pages: <a href="{BASE}/isr-uranium-mining/">ISR uranium mining on AI you own</a>, '
+                   f'<a href="{BASE}/critical-minerals-ai/">AI in mining for US critical minerals</a>, '
+                   f'<a href="{BASE}/tailings-monitoring/">tailings monitoring you own</a>, '
                    f'<a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a> and '
                    f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>. '
                    f'Mining cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
     "build_md": (f"Bring your instruments, control systems and the records behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/mining/). "
                  f"Watch the problem: [uranium mine cyberattack, why backups are not enough]({BASE}/blog/uranium-mine-cyberattack-backups-not-enough/). "
-                 f"Related pages: [tailings monitoring you own]({BASE}/tailings-monitoring/), "
+                 f"Related pages: [ISR uranium mining on AI you own]({BASE}/isr-uranium-mining/), "
+                 f"[AI in mining for US critical minerals]({BASE}/critical-minerals-ai/), "
+                 f"[tailings monitoring you own]({BASE}/tailings-monitoring/), "
                  f"[critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/) and "
                  f"[OT incident response you own]({BASE}/ot-incident-response/). "
                  f"Mining cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."),
@@ -1422,7 +1441,299 @@ MINE = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE]
+# ep81 (19 Dec 2026), three approved moves: /it-ot-segmentation/ from the water utility and OT security designs, /critical-minerals-ai/
+# hub over the three US mining designs (roof and rib control gets its fuller story here), /isr-uranium-mining/ from the uranium design.
+ITOT = {
+    "slug": "it-ot-segmentation",
+    "query": "it ot segmentation",
+    "title": "IT OT Segmentation: Proving the Plant Was Untouched, With Costs",
+    "h1": "IT OT segmentation you own",
+    "desc": ("IT OT segmentation that proves the plant was untouched: one way out of the control network, one object model, a named "
+             "operator signing off. Two US designs."),
+    "lead": ("IT OT segmentation keeps the office network and the plant controls apart, so an outage or an intruder on the office side cannot "
+             "reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the two published designs, "
+             "a US water utility and a US electric utility, an owned system reads the control network only one way, holds no credentials and no "
+             "write path inside it, keeps every alarm, device and alert on one object model as it happens, and a named operator or analyst signs off."),
+    "designs": [WAT, GCW],
+    "cost_stat": ("$59K to $510K", "three year cost to own"),
+    "eyebrow": "IT OT segmentation",
+    "how_h2": "How an owned system keeps the proof that the plant was untouched",
+    "how_intro": ("When the office network goes down, the records that would prove the plant was untouched sit in separate systems and are lined "
+                  "up by hand after the fact. The two published designs keep that proof written as it happens, in six steps."),
+    "ro_intro": ("A rented tool and an owned system can draw the same network map. They differ in where the proof lives, how the system "
+                 "reaches the control network, and how the bill is built."),
+    "money_intro": "The designs price both sides for three years, from public prices, dated and cited in each paper's Appendix A.",
+    "designs_intro": ("Two published designs in the United States, a municipal water utility and an electric utility with more than 80 "
+                      "substations, each described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it keeps",
+    "costs_intro": CICS["costs_intro"],
+    "about": ["OT network segmentation", "OT security", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your control network, the systems behind it and the person who signs off, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/water-utility-cyber-outage-proving-plant-untouched/">a utility office outage and proving the plant was untouched</a>. '
+                   f'Related pages: <a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a>, '
+                   f'<a href="{BASE}/scada-security/">SCADA security you own</a>, '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a> and '
+                   f'<a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a>. '
+                   f'IT OT segmentation is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your control network, the systems behind it and the person who signs off, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
+                 f"Watch the problem: [a utility office outage and proving the plant was untouched]({BASE}/blog/water-utility-cyber-outage-proving-plant-untouched/). "
+                 f"Related pages: [water cybersecurity you own]({BASE}/water-cybersecurity/), "
+                 f"[SCADA security you own]({BASE}/scada-security/), "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/) and "
+                 f"[critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/). "
+                 f"IT OT segmentation is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Keep the control network segregated.", "The water utility keeps its control network segregated from its enterprise systems, the "
+         "direction state utility regulators have formalized in published cybersecurity baselines. The electric utility writes nothing into an "
+         "electronic security perimeter, and any future write back is a separate perimeter change request, so the shape of the perimeter stays "
+         "the operator's decision.", [WAT, GCW]),
+        ("Cross the boundary once, one way.", "The water utility's historian is read only through a mirror in the demilitarized zone behind a "
+         "hardware data diode, which makes the read a physical property of the link that cannot be misconfigured into a write; a feed held by "
+         "firewall rules alone was set aside. At the electric utility every flow is a read out of a source, egress from each zone is a constrained "
+         "broker conduit, and hardware data diodes carry it at the highest impact perimeters.", [WAT, GCW]),
+        ("Hold no credentials inside.", "The platform holds no credentials in the control network and no write path toward any system of record, "
+         "so segregation is a property of the architecture rather than of a firewall rule.", [WAT]),
+        ("Write the proof as it happens.", "Every alarm tag is tied to the pump it measures, the station and pressure zone it serves and the open "
+         "work on it, on one object model of 16 typed objects. At the electric utility every device on the control networks sits in one inventory, "
+         "an alert closed as a false positive keeps its record, and captures and logs are held against a three year retention clock.", [WAT, GCW]),
+        ("Fail in plain view.", "If the one way link fails, a 15 minute staleness alarm on the historian mirror puts the command center into an "
+         "explicit degraded mode, and the raw alarm list stands alone throughout.", [WAT]),
+        ("A named person signs off.", "The operator on shift confirms each alarm context pack and the compliance manager approves the monthly "
+         "permit report before any figure leaves the room. At the electric utility a named OT security analyst decides every triage, case and "
+         "risk acceptance.", [WAT, GCW]),
+    ],
+    "rent_own": [
+        ("Where the proof lives", "In the vendor's cloud",
+         "Inside the utility's own server room or data center, on hardware it owns"),
+        ("How the system reaches the plant", "Whatever connection the service needs",
+         "One way out of the control network, through a hardware data diode or a one way conduit, with no credentials and no write path inside"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Server, support and power over three years, priced line by line in each design"),
+    ],
+    "money": [CICS["money"][0]] + [m for m in CIP["money"] if m[0] == GCW],
+    "cards": {WAT: CICS["cards"][WAT], GCW: CIP["cards"][GCW]},
+    "costs": {WAT: CICS["costs"][WAT], GCW: CIP["costs"][GCW]},
+    "faq": [
+        ("What does IT OT segmentation take?", None),
+        ("Can an office network outage reach the plant through the owned system?",
+         "Not in the published designs. The water utility's platform reads the control network only through a hardware data diode and holds no "
+         "credentials and no write path inside it, and the electric utility's design writes nothing into an electronic security perimeter, with "
+         "any future write back a separate perimeter change request."),
+        ("What does it cost to own?",
+         "About 59,000 US dollars over three years for the water utility's server, two 48 GB cards, support and power (57,000 to 61,000), against "
+         "about 104,000 to rent the same card class on the deepest three year commitment, and about 510,000 for the electric utility's reasoning "
+         "node (426,000 to 600,000), about four fifths of the deepest rented commitment."),
+    ],
+}
+
+ROOF = "roof-and-rib-control-us"
+ISR_CARD = tuple(x.replace("one-way", "one way") for x in MINE["cards"][ISR])  # house prose on the two new mining pages
+CMAI = {
+    "slug": "critical-minerals-ai",
+    "query": "ai in mining",
+    "title": "AI in Mining for US Critical Minerals: Three Designs You Own",
+    "h1": "AI in mining for US critical minerals",
+    "desc": ("AI in mining for US critical minerals: an underground coal mine, a tailings facility and a uranium mine on owned hardware, "
+             "with costs and approvers."),
+    "lead": ("AI in mining for US critical minerals means joining the records a mine already keeps, examinations, instruments, wellfield flows "
+             "and access logs, into one object model on hardware the mine owns, so a named foreman, engineer or operator decides with the whole "
+             "picture in front of them. Three published designs for US mines show it end to end, an underground coal mine, a tailings storage "
+             "facility and an in situ recovery uranium mine, each with its sources, models, three year cost and named approver."),
+    "designs": [ROOF, TSF, ISR],
+    "cost_stat": ("About $37K to $456K", "three year cost to own the GPUs"),
+    "eyebrow": "AI in mining",
+    "how_h2": "How AI in mining runs on the mine's own hardware",
+    "how_intro": "The three published designs follow the same six steps, from the records the mine already keeps to the decision a named person makes.",
+    "ro_intro": ("A rented service and an owned system can draw the same trend. They differ in where the mine's records and memory live, how "
+                 "the system reaches the machines, and how the bill is built."),
+    "designs_intro": ("Three published designs for mines in the United States, an underground coal mine, a tailings storage facility and an "
+                      "in situ recovery uranium mine, each described by class, with its object model, model register and cost appendix free "
+                      "to reuse under CC BY 4.0."),
+    "cards_head": "What it answers",
+    "costs_intro": CICS["costs_intro"],
+    "about": ["critical minerals", "mining", "physical AI"],
+    "extra": ("roof-and-rib-control", "Roof and rib control at an underground coal mine", [
+        "At an underground bituminous coal mine with one portal, three continuous miner sections, about 210 people on three shifts and nine "
+        "certified examiners, the question before every advance is whether each hazard an examiner found in that working place has been scaled, "
+        "supported or dangered off, and by whom. The answer sits in the examination books, the machine data feeds, the roof control plan and the "
+        "weekly survey.",
+        "The design joins them into one record and raises an advisory hold on the section and mine foremen's screens the moment a continuous "
+        "miner begins a cut under an open hazard. The hold rule is a lookup with no model call in its path, holds run in shadow against a false "
+        "hold budget before anyone trusts them, the paper examination book stays the record, and switched off, the mine runs exactly as it does today.",
+        "It answers to the federal examination rules, 30 CFR 75.360 among them, district approval of the roof control plan and state mine safety "
+        "oversight. Owning the one 80 GB card that runs it costs about 36,900 US dollars over three years, a little over half of the deepest rented "
+        "commitment."]),
+    "build_html": (f'<p class="ans">Bring your mine, the records it already keeps and the person who approves, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/mining/">Build this with us</a>. '
+                   f'Related pages: <a href="{BASE}/isr-uranium-mining/">ISR uranium mining on AI you own</a>, '
+                   f'<a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a> and '
+                   f'<a href="{BASE}/tailings-monitoring/">tailings monitoring you own</a>. '
+                   f'AI in mining runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your mine, the records it already keeps and the person who approves, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/mining/). "
+                 f"Related pages: [ISR uranium mining on AI you own]({BASE}/isr-uranium-mining/), "
+                 f"[mining cybersecurity you own]({BASE}/mining-cybersecurity/) and "
+                 f"[tailings monitoring you own]({BASE}/tailings-monitoring/). "
+                 f"AI in mining runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read what the mine already keeps.", "The coal mine reads its sources in place, the mine monitoring system, the machine data feeds from "
+         "three continuous miners and three roof bolters, the examination books, the roof control plan, the weekly survey, the maintenance system "
+         "and the shift reports, with no camera or new sensor underground. The tailings design reads eight systems of record, from the logger "
+         "network to the regulator's correspondence, and the uranium design reads eight, from the plant and wellfield control system and the "
+         "historian to the remote access logs nobody read before. Every source is read only.", [ROOF, TSF, ISR]),
+        ("One object model per mine.", "16 typed objects at the coal mine, from the working place and examination to the roof hazard, continuous "
+         "miner and roof bolter; 15 at the tailings facility, from the embankment section and instrument to the trigger and response draft; 16 at "
+         "the uranium mine, from the wellfield, header house and well to the controller, remote session and command attempt.", [ROOF, TSF, ISR]),
+        ("Models on the mine's own hardware.", "gpt-oss-120b, an open weight model of United States origin, is the work surface in all three. The "
+         "coal mine parses its scanned examination books with Granite Docling V2 500M, the tailings facility screens readings with Granite Tiny Time "
+         "Mixers and trends them with Chronos-2, and the uranium mine forecasts flow balance and pump drift with Chronos-2. Nothing is trained into "
+         "weights.", [ROOF, TSF, ISR]),
+        ("Advise beside the path the mine trusts.", "At the coal mine a hold is advisory on the foremen's screens, never in a machine's control "
+         "path. At the tailings facility the existing trigger alarm path keeps firing untouched. At the uranium mine every outside command is held "
+         "at the two doors the operation already uses until it passes three checks.", [ROOF, TSF, ISR]),
+        ("Remember what the mine learned.", "Every confirmed tailings pattern and its outcome is kept as memory the next trigger is read against; "
+         "every uranium command attempt, passed or refused, is written to a record that survives a restore; at the coal mine a stopped model is "
+         "itself an alarm.", [ROOF, TSF, ISR]),
+        ("A named person decides.", "The section foreman releases a hold with a reason, the mine foreman approves a dangered off advance, and a "
+         "roof control plan provision changes only through the safety director and the district. The tailings engineer, the responsible tailings "
+         "facility engineer and the engineer of record approve every pattern, response and regulator submission. The shift operator approves held "
+         "uranium commands and the radiation safety officer owns the excursion watch.", [ROOF, TSF, ISR]),
+    ],
+    "rent_own": [
+        ("Where the mine's records live", "In the vendor's cloud",
+         "On the mine's own hardware, at the mine office, in the plant equipment room or in the site server room; the records never leave it"),
+        ("How the system reaches the machines", "Whatever connection the service needs",
+         "Read only toward every system of record, never in a machine's control path, never toward a controller or a setpoint"),
+        ("Who the memory belongs to", "The vendor's product, across every customer it serves",
+         "The mine: every confirmation, release and attempt is kept on its own hardware"),
+        ("Cost basis", "Paid for as long as you use it",
+         "GPUs, support and power over three years, priced line by line in each design"),
+    ],
+    "money": [
+        (ROOF, "about 36,900 (35,300 to 39,300)", "about 68,000, US East", "about 180,800",
+         "Owning the card costs a little over half of the deepest commitment (0.54) and about a fifth of on demand (0.20); the rented instance includes a host server the owned line leaves out"),
+    ] + TAIL["money"] + [m for m in MINE["money"] if m[0] == ISR],
+    "cards": {
+        ROOF: ("An underground bituminous coal mine with one portal, three continuous miner sections and about 210 people",
+               "Whether every hazard a certified examiner found in a working place has been scaled, supported or dangered off, and by whom, before a machine advances, from sources read in place",
+               "gpt-oss-120b as the work surface; Granite Docling V2 500M parsing the scanned books and plan revisions; the hold rule is a lookup with no model call; nothing trained",
+               "One 80 GB HBM class GPU on one server at the mine office; a second 80 GB card is the concurrency path; nothing placed underground",
+               "About 36,900 to own (35,300 to 39,300), against about 68,000 to rent",
+               "The section foreman releases a hold with a reason; the mine foreman approves a dangered off advance; a plan provision changes only through the safety director and the district"),
+        TSF: TAIL["cards"][TSF],
+        ISR: ISR_CARD,
+    },
+    "costs": {
+        ROOF: ["One H100 80 GB PCIe card at the published reseller price: 27,295",
+               "Support at 8 to 12 percent a year: 6,551 to 9,826, typical 8,189",
+               "Power, 14,717 kWh at the US average industrial or commercial price: 1,419 to 2,130",
+               "Total: 35,265 to 39,251, typical 36,903",
+               "Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 67,983; on demand: 180,806",
+               "The host server, the time card grandmaster, the rugged enclosure and UPS, and the examiner entry devices and section screens: named in the paper and not sized"],
+        TSF: TAIL["costs"][TSF],
+        ISR: MINE["costs"][ISR],
+    },
+    "faq": [
+        ("What is AI in mining?", None),
+        ("Does mining AI act on the machines?",
+         "Not in the published designs. At the coal mine a hold is advisory on the foremen's screens, never in a machine's control path; the "
+         "tailings design never writes into a system of record and its alarm path keeps firing untouched; the uranium design never writes toward "
+         "a controller or a setpoint."),
+        ("What does it cost to own?",
+         "Owning the one GPU at the coal mine costs about 36,900 US dollars over three years against about 68,000 rented on the deepest "
+         "commitment; the two GPUs at the uranium mine about 73,800 against about 136,000; and the tailings reasoning node about 456,000 against "
+         "about 544,000. Renting is a price reference only, because every rented option would carry the mine's records off its own hardware."),
+    ],
+}
+
+ISRP = {
+    "slug": "isr-uranium-mining",
+    "query": "isr uranium mining",
+    "title": "ISR Uranium Mining: Wellfields on One Owned Model, With Costs",
+    "h1": "ISR uranium mining on AI you own",
+    "desc": ("ISR uranium mining: injection and recovery wells, header houses and pumps on one owned object model, read only, a named "
+             "operator approving. One US design."),
+    "lead": ("ISR uranium mining runs wellfields of injection and recovery wells through header houses and pumps, with a ring of groundwater "
+             "monitoring wells around each wellfield, and the record of how they run is split across the control system, the historian, the "
+             "wellfield records database and the shift log. In the published design for a US mine of this kind, an owned system joins eight "
+             "systems of record into one object model on two GPUs in the plant equipment room, watches flow balance, pump drift and the monitoring "
+             "well ring, holds every outside command at the two doors until it passes three checks, and the shift operator approves."),
+    "designs": [ISR],
+    "cost_stat": ("About $74K", "three year cost to own the two GPUs"),
+    "eyebrow": "ISR uranium mining",
+    "how_h2": "How the wellfields are watched, on one owned model",
+    "how_intro": ("Today the control system holds the tags, alarms and setpoints, the historian the minute by minute flows and pressures, the "
+                  "wellfield records database the monitoring well sampling and excursion status, and the shift log what the operators noticed, "
+                  "each apart. The published design puts them on one model in six steps."),
+    "ro_intro": ("A rented service and an owned system can draw the same flow balance. They differ in where the wellfield record lives, how "
+                 "the system reaches the controllers, and how the bill is built."),
+    "money_intro": TAIL["money_intro"],
+    "designs_intro": ("One published design for an in situ recovery uranium mine in the United States, described by class, with its object "
+                      "model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": TAIL["costs_intro"],
+    "about": ["in situ recovery", "uranium mining", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your wellfields, the systems behind them and the people who approve, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/mining/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/uranium-mine-cyberattack-backups-not-enough/">uranium mine cyberattack, why backups are not enough</a>. '
+                   f'Related pages: <a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a> and '
+                   f'<a href="{BASE}/critical-minerals-ai/">AI in mining for US critical minerals</a>. '
+                   f'ISR uranium mining runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your wellfields, the systems behind them and the people who approve, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/mining/). "
+                 f"Watch the problem: [uranium mine cyberattack, why backups are not enough]({BASE}/blog/uranium-mine-cyberattack-backups-not-enough/). "
+                 f"Related pages: [mining cybersecurity you own]({BASE}/mining-cybersecurity/) and "
+                 f"[AI in mining for US critical minerals]({BASE}/critical-minerals-ai/). "
+                 f"ISR uranium mining runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read the eight systems the mine already runs.", "The plant and wellfield control system, the header house and plant controllers, the "
+         "data historian, the wellfield records database, the remote access logs, the maintenance system, the operator shift log and the asset "
+         "and account register spreadsheet are all read only; no camera and no new sensor is added.", [ISR]),
+        ("One object model of the wellfield.", "16 typed objects with 14 typed links, from the wellfield, header house, injection or recovery "
+         "well, monitoring well, pump, controller and setpoint to the remote session and command attempt, so one query reaches from a refused "
+         "command back to the excursion status of the monitoring well ring around its wellfield.", [ISR]),
+        ("Watch flow balance, pump drift and the ring.", "Chronos-2 forecasts flow balance, pump drift and column pressure drop over the "
+         "historian's minute record with no training run, the shift operator gets a morning brief, and the radiation safety officer owns the "
+         "excursion watch.", [ISR]),
+        ("Hold every outside command at the two doors.", "Every outside command is held at the two doors the operation already uses until it "
+         "passes three checks; the gate runs watch only for ninety days before enforcing and fails closed with a manual override a named person "
+         "performs at the plant.", [ISR]),
+        ("Keep every attempt through a restore.", "Every command attempt, passed or refused, is written to a write once record that survives a "
+         "restore and is the first screen after one. The platform writes only shift log entries, work orders and that record, never toward a "
+         "controller or a setpoint.", [ISR]),
+        ("Named people approve.", "The shift operator approves held commands and header house restarts, the plant superintendent and the "
+         "wellfield manager approve logic downloads and setpoint moves outside their bands, and the general manager approves reopening a closed "
+         "vendor account.", [ISR]),
+    ],
+    "rent_own": [
+        ("Where the wellfield record lives", "In the vendor's cloud",
+         "On two GPUs in the plant equipment room, inside the plant network, with no internet dependence"),
+        ("How the system reaches the controllers", "Whatever connection the service needs",
+         "Read only, never toward a controller or a setpoint; updates arrive one way through a hardware data diode"),
+        ("Who the memory belongs to", "The vendor's product, across every customer it serves",
+         "The mine: every attempt and every approval stays on its own hardware"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Two cards, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [m for m in MINE["money"] if m[0] == ISR],
+    "cards": {ISR: ISR_CARD},
+    "costs": {ISR: MINE["costs"][ISR]},
+    "faq": [
+        ("How is an ISR uranium wellfield watched?", None),
+        ("Does the system write to the wellfield controllers?",
+         "No. In the published design the platform never writes toward a controller or a setpoint; it writes only shift log entries, work "
+         "orders in the maintenance system and the write once record, and every outside command waits at the two doors for three checks."),
+        ("What does it cost to own?",
+         "About 73,800 US dollars over three years for the two 80 GB cards, support and power (70,500 to 78,500), against about 136,000 on the "
+         "deepest rented commitment, a little over half, and about 361,600 on demand. The host server is not in the owned line."),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
@@ -1486,6 +1797,9 @@ def build(spec, by, today):
         cob.append(f'<a href="{BASE}/co-build/{p}/">{E(w)}</a>')
     faq = [(q, ans or lead) for q, ans in spec["faq"]]
     how_h2 = g("how_h2", "How predictive maintenance software works")
+    ex = spec.get("extra")  # optional (id, h2, paragraphs) section before Worked designs (ep81); absent on every earlier spec
+    extra_html = (f'<h2 id="{ex[0]}">{E(ex[1])}</h2>' + "".join(f'<p class="ans">{E(x)}</p>' for x in ex[2])) if ex else ""
+    extra_md = ([f"## {ex[1]}", ""] + [x for p in ex[2] for x in (p, "")]) if ex else []
     build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
                    f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
                    f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')
@@ -1496,6 +1810,7 @@ def build(spec, by, today):
             + f'<p class="ans">{gE("ro_intro", "A rented tool and an owned system can watch the same bearing. They differ in where the readings go, who the model gets better for, and how the bill is built.")}</p>'
             + ro
             + f'<p class="ans">{gE("money_intro", "The designs price both sides for three years, from public prices, dated and cited in each paper\'s Appendix A.")}</p>' + money
+            + extra_html
             + '<h2 id="designs">Worked designs</h2>'
             + '<p class="ans">' + gE("designs_intro", f'{len(ds)} published designs across {len(secs)} sectors in {len(countries)} countries. Each is one real operation, described by class, '
               'with its object model, model register and cost appendix free to reuse under CC BY 4.0.') + '</p>' + cards
@@ -1520,6 +1835,7 @@ def build(spec, by, today):
     md += ["## Rent or own", ""] + md_table(["", "Rented SaaS tool", "Owned system"], [list(r) for r in spec["rent_own"]]) + [""]
     md += md_table(["Design", "Own, three years (USD)", "Rent, deepest three year commitment", "Rent, on demand", "What the arithmetic supports"],
                    [[f"[{short(by[f])}]({by[f]['url']})", o, r, od, w] for f, o, r, od, w in spec["money"]]) + [""]
+    md += extra_md
     md += ["## Worked designs", ""] + md_table(["Design", "Operation", "Country", ch, "Models", "Compute", "Three year cost (USD)", "Who approves"],
                                                 [[f"[{short(by[f])}]({by[f]['url']})", c[0], by[f]["country"], *c[1:]] for f in spec["designs"] for c in [spec["cards"][f]]]) + [""]
     md += ["## What it costs", ""]

@@ -50,6 +50,15 @@ INTENT = [
     ("mining-cybersecurity", "Mining cybersecurity you own",
      "every instrument, reading, command and response on one object model on the mine's own hardware, read only, updates carried in and a named person approving, from two worked designs, a tailings facility and an in situ recovery uranium mine, with costs",
      ["mining"], ["tailings-monitoring-us", "in-situ-recovery-uranium-us"]),
+    ("it-ot-segmentation", "IT OT segmentation you own",
+     "one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from two worked designs with costs",
+     ["energy and utilities"], ["water-utility-ontology-us", "ot-security-cip-evidence-us"]),
+    ("critical-minerals-ai", "AI in mining for US critical minerals",
+     "an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver",
+     ["mining"], ["roof-and-rib-control-us", "tailings-monitoring-us", "in-situ-recovery-uranium-us"]),
+    ("isr-uranium-mining", "ISR uranium mining on AI you own",
+     "injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs",
+     ["mining"], ["in-situ-recovery-uranium-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 

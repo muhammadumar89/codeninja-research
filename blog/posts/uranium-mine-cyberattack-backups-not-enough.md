@@ -143,3 +143,5 @@ Reference architecture: [https://codeatoms.ai/tailings-monitoring-us/](https://c
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
 
 A design for a mine of the same shape, an in situ recovery uranium mine in the United States: [Sovereign AI reference architectures for wellfield control and defense](https://codeatoms.ai/in-situ-recovery-uranium-us/).
+
+The wellfields of a mine like this on one owned model: [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/).

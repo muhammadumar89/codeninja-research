@@ -7,6 +7,9 @@ the Company column of the footer (brand.footer_links).
 ep79 (17 Dec 2026; approved move 02c08691): a security systems integrator track, inserted between the proof table and the ask, for US
 integrators of CCTV, access control and OT security; its three proof pages and their one line descriptions are read from
 intent_registry.py, never typed here. Everything else on the page is byte identical to ep78.
+ep81 (19 Dec 2026; approved move): a private equity operating partner track after the integrator track: owned AI as portfolio value
+creation across a US industrial portfolio; its four proof designs' three year owned cost and approver are read from the dataset row
+(costs, human_loop), never typed here. Everything above it is byte identical to ep80.
     python tools/partners_page.py
 """
 import datetime
@@ -21,6 +24,15 @@ PROOF = [("OT security and controls firms", "ot-security-cip-evidence-us"),
          ("Automation and manufacturing systems firms", "factory-ontology-rebuild-depot-us")]
 # security systems integrator track (ep79): the three cyber intent pages it points to, in this order
 SECURITY = ["scada-security", "water-cybersecurity", "ot-incident-response"]
+# private equity operating partner track (ep81): one published US design per kind of portfolio company, in this order
+PE_PROOF = ["water-utility-ontology-us", "factory-ontology-rebuild-depot-us", "carrier-exceptions-us", "tailings-monitoring-us"]
+
+
+def owned_cost(d):
+    """The design's own three year owned line from Appendix A, as 'About typical (low to high)'."""
+    v = next(c["three_year_usd"] for c in d["costs"] if c["line"].startswith("Owned"))
+    m = re.match(r"(.+), typical (.+)", v)
+    return f"About {m.group(2)} ({m.group(1)})" if m else v
 
 
 def page(ds, today):
@@ -76,6 +88,31 @@ def page(ds, today):
                    + '<h3>What CodeNinja Atoms brings</h3>' + grid(integ_ours)
                    + '<h3>Proof</h3><ul class="ans">' + "".join(f'<li><a href="{BASE}/{sl}/">{E(a)}</a>: {E(w)}.</li>' for sl, a, w in sec_pages) + "</ul>"
                    + f'<p class="ans">{E(integ_ask)} {cta}</p>')
+    pe_lead = ("Owned AI as portfolio value creation: an operating partner at a private equity firm with US industrial companies brings the "
+               "portfolio and the first operation, and CodeNinja Atoms brings the published designs, their object models and Praxis. Each "
+               "company ends up owning its system, its object model and its memory, priced as hardware, support and power over three years.")
+    pe_firm = [("The portfolio", "The US industrial companies in the fund, from plants and utilities to depots, carriers and mines, and the order they go in."),
+               ("The first operation", "One operation in one portfolio company, the outcome it is held to, and access to the systems that keep its records."),
+               ("A named approver per company", "The person at each company who will approve every action the system drafts, named by role before anything is built.")]
+    pe_ours = [("Published US designs", f"{nus} reference architectures in the United States across {nsec} sectors, each with its sources, models, "
+                                        "compute, three year cost and who approves."),
+               ("One pattern across the portfolio", "The same object model format, hyper-ontology/1, and the same platform, Praxis, for every "
+                                                    "company, so each build starts from the published designs and the builds before it."),
+               ("Owned, not rented", "Every design runs on hardware the company controls, on open weight models, so the system and what it "
+                                     "learned stay with the company.")]
+    pe_rows = [(by[s]["sector"][:1].upper() + by[s]["sector"][1:], by[s], owned_cost(by[s]), hl(by[s])) for s in PE_PROOF]
+    assert all(d["country"] == "United States" for _s, d, _c, _h in pe_rows)
+    pe_ask = ("Tell us how many US industrial companies are in your portfolio and which operation goes first, with its approver. We start "
+              "from the nearest published design, build the first company's system with its team, and carry the pattern to the next.")
+    private_equity = ('<h2 id="private-equity">Private equity operating partners</h2>'
+                      + f'<p class="ans">{E(pe_lead)}</p>'
+                      + '<h3>What the operating partner brings</h3>' + grid(pe_firm)
+                      + '<h3>What CodeNinja Atoms brings</h3>' + grid(pe_ours)
+                      + '<h3>Proof across a US industrial portfolio</h3>'
+                      + '<p class="ans">One published US design per kind of portfolio company, with its three year cost to own from its own Appendix A.</p>'
+                      + table(["Sector", "Design", "Three year cost to own (USD)", "Who approves"],
+                              [[E(sec), f'<a href="{d["url"]}">{E(d["short"])}</a>', E(c), E(h)] for sec, d, c, h in pe_rows])
+                      + f'<p class="ans">{E(pe_ask)} {cta}</p>')
     body = (f'<p class="eyebrow">Consulting partners</p><h1>Consulting partners for physical AI in the United States</h1><p class="lead">{E(answer)}</p>'
             f'<div class="stats"><span><b>{nus}</b>published US designs</span><span><b>{nsec}</b>US sectors</span><span><b>{n}</b>designs in all</span></div>'
             + '<h2 id="you">What your firm brings</h2>' + grid(firm)
@@ -86,6 +123,7 @@ def page(ds, today):
             + '<p class="ans">One published design for each kind of firm, with the person who approves written into it.</p>'
             + table(["For", "Design", "Sector", "Object model", "Who approves"], rows)
             + integrators
+            + private_equity
             + '<h2 id="build">Build this with us</h2>'
             + '<p class="ans">Bring one client operation and its approver. We start from the nearest published design and build it with your team.</p>'
             + f'<p class="ans" style="font-size:20px">{cta}</p>'
@@ -109,6 +147,11 @@ def page(ds, today):
     md += ["### What CodeNinja Atoms brings", ""] + [f"- **{a}.** {b}" for a, b in integ_ours] + [""]
     md += ["### Proof", ""] + [f"- [{a}]({BASE}/{sl}/): {w}." for sl, a, w in sec_pages] + [""]
     md += [f"{integ_ask} [Build this with us]({BASE}/co-build/)", ""]
+    md += ["## Private equity operating partners", "", pe_lead, "", "### What the operating partner brings", ""] + [f"- **{a}.** {b}" for a, b in pe_firm] + [""]
+    md += ["### What CodeNinja Atoms brings", ""] + [f"- **{a}.** {b}" for a, b in pe_ours] + [""]
+    md += ["### Proof across a US industrial portfolio", "", "One published US design per kind of portfolio company, with its three year cost to own from its own Appendix A.", ""]
+    md += md_table(["Sector", "Design", "Three year cost to own (USD)", "Who approves"], [[sec, f"[{d['short']}]({d['url']})", c, h] for sec, d, c, h in pe_rows]) + [""]
+    md += [f"{pe_ask} [Build this with us]({BASE}/co-build/)", ""]
     md += ["## Build this with us", "", "Bring one client operation and its approver. We start from the nearest published design and build it with your team.", "",
            f"[Build this with us]({BASE}/co-build/)"]
     visible = re.sub(r"<[^>]+>", " ", body)
