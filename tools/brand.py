@@ -250,6 +250,12 @@ def access_block(note="Having trouble?", subject="Praxis"):
             f'<p class="fallback">{note} <a href="{CONTACT}">Contact us</a>.</p></div>')
 
 
+# A second hidden field on every form (rd_moves c3c1afa8, ep82): kept off screen by .hp (never display:none, which some
+# bots skip). A person never fills it; when it comes back filled, post_script sends nothing, fires no generate_lead event,
+# and shows the same thanks a person would see, so the bot learns nothing.
+HONEYPOT = '<input class="hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">'
+
+
 def post_script(form_id, fields_js, sent=None):
     """Submit a form.access to CONTACT_API and answer on the page. fields_js is a JS object literal over `f`
     (the form) giving name, email, company, role and message. The hidden `website` field and the time on the
@@ -260,6 +266,7 @@ def post_script(form_id, fields_js, sent=None):
         "<p>A person reads every request and replies by email to '+d.email.replace(/[<>&\"]/g,'')+'.</p></div>'")
     return f"""<script>(function(){{var f=document.getElementById('{form_id}');if(!f)return;var t0=Date.now(),s=f.querySelector('.status'),b=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(e){{e.preventDefault();var d={fields_js};d.website=f.website?f.website.value:'';d.elapsed=Date.now()-t0;d.page=location.href;
+if(f.company_site&&f.company_site.value){{f.outerHTML={sent_js};return}}
 b.disabled=true;b.textContent='Sending';s.textContent='';
 fetch('{CONTACT_API}',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{
 if(j.ok){{try{{if(window.gtag)gtag('event','generate_lead',{{form_id:'{form_id}',page_path:location.pathname}})}}catch(x){{}}f.outerHTML={sent_js};return}}

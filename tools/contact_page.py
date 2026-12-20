@@ -28,6 +28,7 @@ def form():
 <label>Your role<input name="role" autocomplete="organization-title" placeholder="For example: CIO, VP operations"></label>
 <label class="full">What would you like to talk about?<textarea name="message" required placeholder="One operation and what you want from it. For example: years of maintenance and sensor data across three plants, and we would rather not fine tune a model on it."></textarea></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+""" + brand.HONEYPOT + """
 <p class="status" role="status" aria-live="polite"></p>
 <button type="submit" data-label="Send">Send</button>
 <p class="note">Goes straight to the CodeNinja team. Nothing is published, and we only use your details to reply.</p>

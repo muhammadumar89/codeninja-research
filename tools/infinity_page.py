@@ -333,6 +333,7 @@ def apply_page():
 <label class="full"><span class="req">Why you, and why this industry?</span><textarea name="why" required maxlength="1000"></textarea><span class="count" data-for="why">0 / 1000</span></label>
 <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted by CodeNinja Atoms about Infinity Founders.</span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+{brand.HONEYPOT}
 <p class="status" role="status" aria-live="polite"></p>
 <button type="submit" data-label="Send">Send</button>
 <p class="note">Goes straight to the Infinity Founders team. Nothing is published, and we only use your details to reply.</p>

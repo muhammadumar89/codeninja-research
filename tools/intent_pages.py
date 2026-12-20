@@ -365,6 +365,19 @@ PORT = {
     "costs_intro": ("The design's Appendix A, in US dollars. It buys no hardware, so it prints no total; these are the lines that would change "
                     "the answer."),
     "about": ["maritime ports", "industrial data ontology"],
+    # ep82 (rd_moves a7488db3): Umar's line "swap the model, keep the memory of every shift", only as far as the design
+    # supports it: object model, adapters, weights and decision record transfer at closeout; events are timestamped and never
+    # edited on a replayable backbone; one off the shelf embedding model is the swappable part.
+    "extra": ("memory", "Swap the model, keep the memory of every shift", [
+        "The object model is the port's own. The thirteen typed objects with their links, status vocabularies and provenance, the adapters, "
+        "the model weights and the decision record all transfer to the port at closeout, and the port runs the twin on its own after the "
+        "support period.",
+        "The memory is the record. Every vessel movement, truck movement and port community system message lands as a timestamped fact that "
+        "is never edited, on a backbone the port owns where any record can be replayed. Each decision carries the identity of the person who "
+        "made it, so the trail of who decided what on which evidence, shift after shift, stays with the port.",
+        "The model is the part that can change. The design runs one open embedding model, used off the shelf with no fine tune. When a better "
+        "one ships, the port swaps it in over the same object model and the same record, so nothing the port has learned about its berths, "
+        "channel and documents is lost in the change."]),
     "build_html": (f'<p class="ans">Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: '
                    f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
                    f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'),
