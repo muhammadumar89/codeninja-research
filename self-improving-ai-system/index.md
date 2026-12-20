@@ -4,7 +4,7 @@ Canonical: https://codeatoms.ai/self-improving-ai-system/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-A self-improving AI system is a system whose output is measured on fresh tasks each loop and whose context, not its weights, is improved between loops. CodeNinja's Praxis is run as one: each RSI loop (recursive self improvement loop) measures Praxis against frontier AI on its own on the Physical AI Design Index (PADI), and the 48 designs published here are its output. Latest measured RSI loop, RSI Loop 21: Praxis platform 54.4% against frontier AI 37.7% of checks passed.
+A self-improving AI system is a system whose output is measured on fresh tasks each loop and whose context, not its weights, is improved between loops. CodeNinja's Praxis is run as one: each RSI loop (recursive self improvement loop) measures Praxis against frontier AI on its own on the Physical AI Design Index (PADI), and the 49 designs published here are its output. Latest measured RSI loop, RSI Loop 21: Praxis platform 54.4% against frontier AI 37.7% of checks passed.
 
 ## How a self-improving AI system works
 
@@ -35,6 +35,7 @@ How PADI scores, and its limitations: https://codeatoms.ai/padi/
 
 | Design | Sector | Country | Published |
 |---|---|---|---|
+| [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) | energy and utilities | United States | 2026-12-19 |
 | [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | mining | United States | 2026-12-17 |
 | [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/) | mining | United States | 2026-12-16 |
 | [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/) | discrete manufacturing and automotive | United States | 2026-12-15 |

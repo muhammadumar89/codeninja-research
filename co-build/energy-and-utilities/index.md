@@ -18,6 +18,7 @@ Recommended path: start from the nearest published energy and utilities design; 
 - [Grid Context Watch: One system of context for OT Security and NERC CIP Evidence](https://codeatoms.ai/ot-security-cip-evidence-us/) (United States): 14 objects, 2 models, DOI https://doi.org/10.5281/zenodo.23157957
 - [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/) (United States): 16 objects, 2 models, DOI https://doi.org/10.5281/zenodo.23889772
 - [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/) (United States): 16 objects, 2 models, DOI https://doi.org/10.5281/zenodo.24048567
+- [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) (United States): 16 objects, 2 models
 - Praxis, the platform every design is made on: https://codeatoms.ai/praxis/
 - Hyper Ontology, which stands an object model up over the operator's own systems: https://codeatoms.ai/hyper-ontology/
 
@@ -47,7 +48,7 @@ That is your rule, not ours. Every published design is sovereign by default: ope
 
 ### Is there already a energy and utilities design to read?
 
-Yes. 8 published energy and utilities reference architectures in Pakistan, Saudi Arabia and the United States, each with a DOI, an object model and a cost appendix.
+Yes. 9 published energy and utilities reference architectures in Pakistan, Saudi Arabia and the United States, each with a DOI, an object model and a cost appendix.
 
 Ask to co-build: https://codeatoms.ai/co-build/energy-and-utilities/#ask
 Every sector: https://codeatoms.ai/co-build/

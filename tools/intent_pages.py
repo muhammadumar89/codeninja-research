@@ -946,28 +946,48 @@ CICS = {
     ],
 }
 
+# ep82 (20 Dec 2026): the water, wastewater and gas control defence design joins /water-cybersecurity/ and /it-ot-segmentation/.
+WGC = "water-gas-control-defence-us"
+WGC_CARD = ("A municipal utility running water, wastewater and gas from one office, with about sixty people and no security staff",
+            "Every crossing of the office to plant line and every command at the three doors, held until it is a known thing, an allowed move and a yes from a named person, from eleven systems read only plus passive taps; the board's plain report within one hour of an office outage",
+            "gpt-oss-120b as the work surface for the briefs, approval chains and held command review; Nomic Embed Text v2 MoE for retrieval; United States origin weights, nothing trained",
+            "One 80 GB HBM class GPU on the live server at the water plant and a second server as the warm spare; no edge tier; evidence out one way through a hardware data diode",
+            "About 73,800 to own (70,500 to 78,500), against about 136,000 to rent",
+            "Operators on duty approve held commands, two instrument technicians own the platform, and the board receives the report; switched off, every plant runs as it does today")
+WGC_COSTS = ["Two H100 80 GB PCIe cards, one per server, at the published reseller price: 54,591",
+             "Support at 8 to 12 percent a year: 13,102 to 19,653, typical 16,377",
+             "Power, 29,434 kWh at the US average industrial or commercial price: 2,837 to 4,259",
+             "Total: 70,530 to 78,503, typical 73,805",
+             "Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 135,966 for two instances, 67,983 for the live one alone; on demand: 361,613",
+             "The two host servers, the data diode, the time card grandmaster, the OT firewall, the passive sensors and the UPS: named in the paper and not sized"]
+WGC_MONEY = (WGC, "about 73,800 (70,500 to 78,500)", "about 136,000, US East", "about 361,600",
+             "Owning the two cards costs a little over half of the deepest commitment for two GPUs (0.54) and about a fifth of on demand (0.20); renting only the live GPU (about 68,000) costs about the same as owning both; every rented option would put the record of every crossing and command outside the plant")
+
 WATER = {
     "slug": "water-cybersecurity",
     "query": "water cybersecurity",
     "title": "Water Cybersecurity: What an Owned System Watches, With Costs",
     "h1": "Water cybersecurity you own",
     "desc": ("Water cybersecurity: read the control network through a hardware data diode, hold no credentials in it, and a named operator "
-             "decides. One US design."),
+             "decides. Two US designs."),
     "lead": ("Water cybersecurity means keeping a utility's control network segregated, so nothing reached through the enterprise side can send "
              "it a command, while every alarm still ties to the pump, station and pressure zone behind it. In the published design an owned "
              "system reads the control network only through a hardware data diode, holds no credentials in it and no write path toward any "
              "system of record, runs on two 48 GB cards in the utility's own server room for about 59,000 US dollars over three years, and a "
-             "named operator, engineer or compliance manager decides."),
-    "designs": [WAT],
-    "cost_stat": ("About $59K", "three year cost to own the server"),
+             "named operator, engineer or compliance manager decides. In the second, for a utility running water, wastewater and gas, every "
+             "command at the three doors into the plant is held until a named person says yes, on one 80 GB class GPU with a warm spare at the "
+             "water plant for about 73,800 US dollars."),
+    "designs": [WAT, WGC],
+    "cost_stat": ("$59K to $74K", "three year cost to own"),
     "eyebrow": "Water cybersecurity",
     "how_h2": "How an owned system watches a water utility's control network",
-    "how_intro": "The published design follows six steps, from the one way read out of the control network to the decision a named person makes.",
+    "how_intro": "The two published designs follow six steps, from the one way read out of the control network to the decision a named person makes.",
     "ro_intro": ("A rented tool and an owned system can show the same alarm list. They differ in where the utility's records go, how the "
                  "system reaches the control network, and how the bill is built."),
-    "money_intro": "The design prices both sides for three years, from public prices, dated and cited in its Appendix A.",
-    "designs_intro": ("One published design for a municipal water utility in the United States in the middle of a control system migration, "
-                      "described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "money_intro": "The designs price both sides for three years, from public prices, dated and cited in each paper's Appendix A.",
+    "designs_intro": ("Two published designs for municipal utilities in the United States, one water utility in the middle of a control system "
+                      "migration and one running water, wastewater and gas, each described by class, with its object model, model register and "
+                      "cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it watches",
     "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names by class and does not "
                     "size are named and left out of the totals."),
@@ -985,11 +1005,14 @@ WATER = {
     "steps": [
         ("Read the control network one way.", "The historian is read only through a mirror in the demilitarized zone behind a hardware data "
          "diode, which makes the read a physical property of the link that cannot be misconfigured into a write. Only telemetry crosses: tag "
-         "values, alarms and event history.", [WAT]),
+         "values, alarms and event history. In the water, wastewater and gas design evidence leaves the plant one way over a hardware data diode "
+         "with no return path.", [WAT, WGC]),
         ("Refuse every write.", "The platform holds no credentials in the control network and no write path toward any system of record; its "
          "single write path ends at a confirmation record in memory. A demilitarized zone feed held by firewall rules alone was set aside, and so "
          "was writing work orders back into the maintenance system: no agent sends a control command or changes a work order or a permit report "
-         "without a named approval.", [WAT]),
+         "without a named approval. The water, wastewater and gas design never sits in the control loop and writes only shift log entries and "
+         "work orders; every command at the remote access connection, the engineering workstation and the cellular modems is held until it is "
+         "a known thing, an allowed move and a yes from a named person.", [WAT, WGC]),
         ("Tie every alarm to its asset.", "Six read only sources, the historian, the maintenance system, the GIS, the laboratory system, the "
          "permit records and the condition sensing, bind into 16 typed objects and 14 typed links, so each alarm tag leads to the pump it measures, "
          "the station and pressure zone it serves, the open work on it and the permit limits on its zone.", [WAT]),
@@ -999,7 +1022,9 @@ WATER = {
          "explicit degraded mode, and the raw alarm list stands alone throughout. Updates arrive as artifacts brought inside the boundary through "
          "an offline registry, never as live pulls from outside it.", [WAT]),
         ("A named person decides.", "Agents draft and named staff decide: the engineer confirms each tag mapping, the operator on shift confirms "
-         "each alarm context pack, and the compliance manager approves the monthly permit report draft before any figure leaves the room.", [WAT]),
+         "each alarm context pack, and the compliance manager approves the monthly permit report draft before any figure leaves the room. In the "
+         "water, wastewater and gas design operators on duty approve held commands, and the board receives a plain report on every crossing and "
+         "command within one hour of an office outage.", [WAT, WGC]),
     ],
     "rent_own": [
         ("Where the record lives", "In the vendor's cloud",
@@ -1009,21 +1034,23 @@ WATER = {
         ("When a better model ships", "You wait for the vendor to adopt it",
          "You swap the open weight model through the offline registry; the object model and the memory stay"),
         ("Cost basis", "Paid for as long as you use it",
-         "Server, two cards, support and power over three years, priced line by line in the design"),
+         "Servers, cards, support and power over three years, priced line by line in each design"),
     ],
-    "money": [CICS["money"][0]],
-    "cards": {WAT: CICS["cards"][WAT]},
-    "costs": {WAT: CICS["costs"][WAT]},
+    "money": [CICS["money"][0], WGC_MONEY],
+    "cards": {WAT: CICS["cards"][WAT], WGC: WGC_CARD},
+    "costs": {WAT: CICS["costs"][WAT], WGC: WGC_COSTS},
     "faq": [
         ("What does water cybersecurity take?", None),
         ("Can an owned AI system send a command into a water utility's control network?",
-         "Not in the published design. The historian is read through a hardware data diode, the platform holds no credentials in the control "
+         "Not in the published designs. The historian is read through a hardware data diode, the platform holds no credentials in the control "
          "network and no write path toward any system of record, and no agent sends a control command or changes a work order or a permit "
-         "report without a named approval."),
+         "report without a named approval. The water, wastewater and gas design never sits in the control loop and holds every command at the "
+         "doors for a named person's yes."),
         ("What does it cost to own?",
          "About 59,000 US dollars over three years for the server, two 48 GB cards, support and power (57,000 to 61,000), against about 104,000 "
-         "to rent the same card class on the deepest three year commitment. Renting is a price reference only, because every rented option would "
-         "carry the utility's records outside its boundary."),
+         "to rent the same card class on the deepest three year commitment. For the water, wastewater and gas design, owning the two 80 GB cards "
+         "costs about 73,800 (70,500 to 78,500) against about 136,000 to rent two on the deepest commitment. Renting is a price reference only, "
+         "because every rented option would carry the utility's records outside its boundary."),
     ],
 }
 
@@ -1461,23 +1488,23 @@ ITOT = {
     "query": "it ot segmentation",
     "title": "IT OT Segmentation: Proving the Plant Was Untouched, With Costs",
     "h1": "IT OT segmentation you own",
-    "desc": ("IT OT segmentation that proves the plant was untouched: one way out of the control network, one object model, a named "
-             "operator signing off. Two US designs."),
+    "desc": ("IT OT segmentation proving the plant was untouched: one way out of the control network, one object model, a named "
+             "operator signing off. Three US designs."),
     "lead": ("IT OT segmentation keeps the office network and the plant controls apart, so an outage or an intruder on the office side cannot "
-             "reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the two published designs, "
-             "a US water utility and a US electric utility, an owned system reads the control network only one way, holds no credentials and no "
+             "reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the three published designs, "
+             "two US water utilities (one also running wastewater and gas) and a US electric utility, an owned system reads the control network only one way, holds no credentials and no "
              "write path inside it, keeps every alarm, device and alert on one object model as it happens, and a named operator or analyst signs off."),
-    "designs": [WAT, GCW],
+    "designs": [WAT, GCW, WGC],
     "cost_stat": ("$59K to $510K", "three year cost to own"),
     "eyebrow": "IT OT segmentation",
     "how_h2": "How an owned system keeps the proof that the plant was untouched",
     "how_intro": ("When the office network goes down, the records that would prove the plant was untouched sit in separate systems and are lined "
-                  "up by hand after the fact. The two published designs keep that proof written as it happens, in six steps."),
+                  "up by hand after the fact. The three published designs keep that proof written as it happens, in six steps."),
     "ro_intro": ("A rented tool and an owned system can draw the same network map. They differ in where the proof lives, how the system "
                  "reaches the control network, and how the bill is built."),
     "money_intro": "The designs price both sides for three years, from public prices, dated and cited in each paper's Appendix A.",
-    "designs_intro": ("Two published designs in the United States, a municipal water utility and an electric utility with more than 80 "
-                      "substations, each described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "designs_intro": ("Three published designs in the United States, a municipal water utility, a municipal utility running water, "
+                      "wastewater and gas, and an electric utility with more than 80 substations, each described by class, with its object model, model register and cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it keeps",
     "costs_intro": CICS["costs_intro"],
     "about": ["OT network segmentation", "OT security", "industrial AI"],
@@ -1510,12 +1537,15 @@ ITOT = {
          "so segregation is a property of the architecture rather than of a firewall rule.", [WAT]),
         ("Write the proof as it happens.", "Every alarm tag is tied to the pump it measures, the station and pressure zone it serves and the open "
          "work on it, on one object model of 16 typed objects. At the electric utility every device on the control networks sits in one inventory, "
-         "an alert closed as a false positive keeps its record, and captures and logs are held against a three year retention clock.", [WAT, GCW]),
+         "an alert closed as a false positive keeps its record, and captures and logs are held against a three year retention clock. The water, "
+         "wastewater and gas design keeps every crossing of the office to plant line, every command at the three doors and every approval on a "
+         "record at the plant that survives an office outage, and produces the board's plain report within one hour.", [WAT, GCW, WGC]),
         ("Fail in plain view.", "If the one way link fails, a 15 minute staleness alarm on the historian mirror puts the command center into an "
-         "explicit degraded mode, and the raw alarm list stands alone throughout.", [WAT]),
+         "explicit degraded mode, and the raw alarm list stands alone throughout. The water, wastewater and gas design alarms on its own silent "
+         "stop, and switched off, every plant runs as it does today.", [WAT, WGC]),
         ("A named person signs off.", "The operator on shift confirms each alarm context pack and the compliance manager approves the monthly "
          "permit report before any figure leaves the room. At the electric utility a named OT security analyst decides every triage, case and "
-         "risk acceptance.", [WAT, GCW]),
+         "risk acceptance. At the water, wastewater and gas utility operators on duty approve every held command at the doors.", [WAT, GCW, WGC]),
     ],
     "rent_own": [
         ("Where the proof lives", "In the vendor's cloud",
@@ -1527,19 +1557,21 @@ ITOT = {
         ("Cost basis", "Paid for as long as you use it",
          "Server, support and power over three years, priced line by line in each design"),
     ],
-    "money": [CICS["money"][0]] + [m for m in CIP["money"] if m[0] == GCW],
-    "cards": {WAT: CICS["cards"][WAT], GCW: CIP["cards"][GCW]},
-    "costs": {WAT: CICS["costs"][WAT], GCW: CIP["costs"][GCW]},
+    "money": [CICS["money"][0]] + [m for m in CIP["money"] if m[0] == GCW] + [WGC_MONEY],
+    "cards": {WAT: CICS["cards"][WAT], GCW: CIP["cards"][GCW], WGC: WGC_CARD},
+    "costs": {WAT: CICS["costs"][WAT], GCW: CIP["costs"][GCW], WGC: WGC_COSTS},
     "faq": [
         ("What does IT OT segmentation take?", None),
         ("Can an office network outage reach the plant through the owned system?",
          "Not in the published designs. The water utility's platform reads the control network only through a hardware data diode and holds no "
          "credentials and no write path inside it, and the electric utility's design writes nothing into an electronic security perimeter, with "
-         "any future write back a separate perimeter change request."),
+         "any future write back a separate perimeter change request. The water, wastewater and gas design never sits in the control loop and "
+         "writes only shift log entries and work orders."),
         ("What does it cost to own?",
          "About 59,000 US dollars over three years for the water utility's server, two 48 GB cards, support and power (57,000 to 61,000), against "
          "about 104,000 to rent the same card class on the deepest three year commitment, and about 510,000 for the electric utility's reasoning "
-         "node (426,000 to 600,000), about four fifths of the deepest rented commitment."),
+         "node (426,000 to 600,000), about four fifths of the deepest rented commitment; the water, wastewater and gas design's two 80 GB cards "
+         "cost about 73,800 (70,500 to 78,500), a little over half of renting two on the deepest commitment."),
     ],
 }
 

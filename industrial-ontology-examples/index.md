@@ -4,7 +4,28 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 48 published industrial ontology examples, 704 objects and 612 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 49 published industrial ontology examples, 720 objects and 624 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States (energy and utilities, United States)
+
+Design: https://codeatoms.ai/water-gas-control-defence-us/ · JSON: https://codeatoms.ai/water-gas-control-defence-us/ontology/objects.json
+
+- Water Plant (site, in Water plant control system)
+- Wastewater Plant (site, in Wastewater plant control system)
+- Finished Water Storage Tank (asset, in Water plant control system)
+- Booster Pump Station (asset, in Water plant control system)
+- Wastewater Station (asset, in Wastewater plant control system)
+- Plant Controller (asset, in Asset and account register)
+- City Gate Regulator Station (asset, in Gas pressure monitoring system)
+- District Regulator Station (asset, in Gas pressure monitoring system)
+- Operator on Duty (actor, in Operator shift logs)
+- Remote Session (event, in Remote access logs)
+- Command at the Door (event, in record)
+- Approval (record, in record)
+- Work Order (record, in Work order system)
+- Shift Log (record, in Operator shift logs)
+- Asset and Account Register (record, in Asset and account register)
+- Board Report (document, in record)
 
 ## Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States (mining, United States)
 

@@ -1,0 +1,1 @@
+Figure 6. Where each tier runs, what runs there, and what crosses the boundary: telemetry and sessions inward, evidence outward one way.
