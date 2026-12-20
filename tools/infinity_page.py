@@ -340,7 +340,7 @@ def apply_page():
 </form>"""
     # The Lambda takes name, email, company, role and message; every other answer rides in the message, one per line.
     fields = ("{kind:'infinity-founders',name:f.fullname.value,email:f.email.value,company:f.rolecompany.value,role:f.industry.value+' · '+f.region.value,"
-              "message:['Infinity Founders: talk to us',','LinkedIn: '+f.linkedin.value,'Country and city: '+f.location.value,'Current role and company: '+f.rolecompany.value,"
+              "message:['Infinity Founders: talk to us','','LinkedIn: '+f.linkedin.value,'Country and city: '+f.location.value,'Current role and company: '+f.rolecompany.value,"
               "'Industry: '+f.industry.value,'Region to serve: '+f.region.value,'Background: '+v('background'),'First customer in mind: '+(v('customer')||'not answered'),"
               "(f.customerdesc.value&&v('customer')==='Yes'?'First customer: '+f.customerdesc.value:null),'Building full time: '+(v('fulltime')||'not answered'),'Needs investment: '+(v('investment')||'not answered'),"
               "'','Why you, and why this industry?',f.why.value,'','Consent to be contacted: yes'].filter(function(x){return x!==null}).join('\\n')}")
