@@ -30,6 +30,14 @@ A port digital twin binds the port's operational systems, live sensor feeds and 
 |---|---|---|---|---|
 | [Port Twin](https://codeatoms.ai/port-digital-twin-us/) | no hardware line: the twin runs on virtual machines the port already operates | not priced: nothing is rented | not priced | If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000 |
 
+## Swap the model, keep the memory of every shift
+
+The object model is the port's own. The thirteen typed objects with their links, status vocabularies and provenance, the adapters, the model weights and the decision record all transfer to the port at closeout, and the port runs the twin on its own after the support period.
+
+The memory is the record. Every vessel movement, truck movement and port community system message lands as a timestamped fact that is never edited, on a backbone the port owns where any record can be replayed. Each decision carries the identity of the person who made it, so the trail of who decided what on which evidence, shift after shift, stays with the port.
+
+The model is the part that can change. The design runs one open embedding model, used off the shelf with no fine tune. When a better one ships, the port swaps it in over the same object model and the same record, so nothing the port has learned about its berths, channel and documents is lost in the change.
+
 ## Worked designs
 
 | Design | Operation | Country | What it joins | Models | Compute | Three year cost (USD) | Who approves |

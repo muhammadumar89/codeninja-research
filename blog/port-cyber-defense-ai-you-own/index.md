@@ -91,6 +91,7 @@ And a better model ships every few months.
 An AI you rent learns for its vendor. One you own learns for you.
 
 If the AI is yours, you swap the model and keep every lesson it learned about your port.
+How the object model and the record of every shift stay with the port while the model changes: [a port digital twin you own](https://codeatoms.ai/port-digital-twin/#memory).
 
 ## The reference architecture
 
