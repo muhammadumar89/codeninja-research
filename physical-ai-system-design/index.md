@@ -21,7 +21,7 @@ Physical AI system design is the engineering of a system that senses a physical 
 | Decision | What the published designs do |
 |---|---|
 | 1. Sensing and sources | What the system reads: the operator's existing systems of record, read only, plus the cameras, detectors and instruments the operation needs. 48 of 49 designs name their sources on the first page of the paper; every design names them in the body. |
-| 2. Where inference runs | 6 of 49 designs state an edge or boundary tier in their At a glance table. By compute pattern: 28 frontier reasoning node, 8 one inference card, 13 no new compute; in every design inference stays in the operator's country. |
+| 2. Where inference runs | 6 of 49 designs state an edge or boundary tier in their At a glance table. By compute pattern: frontier reasoning node (28), 80 GB GPU server (8), one inference card (7), no new compute (6); in every design inference stays in the operator's country. |
 | 3. The object model | 720 typed objects and 624 typed links across the 49 designs, each published as hyper-ontology/1 JSON. |
 | 4. Open-weight model choice | 143 model choices in all, each with its licence and the reason it was picked; no closed model in any serving path. |
 | 5. Sizing from the weights | 49 of 49 designs state their compute and 49 of 49 their three-year cost on the first page, sized from the models' own weights, from no new hardware to an eight-GPU node. |
@@ -34,8 +34,9 @@ Hardware is chosen after the models and sized from their weights. The 49 designs
 | Compute pattern | What it is | Designs |
 |---|---|---|
 | Frontier reasoning node | eight 141 GB HBM-class GPUs holding an open-weight frontier model at FP8, owned or hosted in the country | 28 |
-| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 8 |
-| No new compute | the design runs on servers or software the operator already owns; nothing to buy | 13 |
+| 80 GB GPU server | 80 GB HBM-class GPUs, from one card on a site server to an eight-card node, holding an open-weight model at INT4; owned at the site or in the country | 8 |
+| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 7 |
+| No new compute | the design runs on servers or software the operator already owns; nothing to buy | 6 |
 
 ## Worked examples of physical AI system design
 

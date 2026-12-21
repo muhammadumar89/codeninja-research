@@ -397,7 +397,7 @@ def physical(ds, today):
         ("1. Sensing and sources", f"What the system reads: the operator's existing systems of record, read only, plus the cameras, detectors and instruments the operation needs. "
                                    f"{src} of {n} designs name their sources on the first page of the paper; every design names them in the body."),
         ("2. Where inference runs", f"{len(edge)} of {n} designs state an edge or boundary tier in their At a glance table. By compute pattern: "
-                                    + ", ".join(f"{v} {k.lower()}" for k, v in pats.items()) + f"; in every design inference stays in the operator's country."),
+                                    + ", ".join(f"{k[:1].lower() + k[1:]} ({v})" for k, v in pats.items()) + f"; in every design inference stays in the operator's country."),
         ("3. The object model", f"{objs} typed objects and {links_} typed links across the {n} designs, each published as hyper-ontology/1 JSON."),
         ("4. Open-weight model choice", f"{models} model choices in all, each with its licence and the reason it was picked; no closed model in any serving path."),
         ("5. Sizing from the weights", f"{sized} of {n} designs state their compute and {costed} of {n} their three-year cost on the first page, sized from the models' own weights, "

@@ -34,5 +34,6 @@ Physical AI is AI that senses the physical world, reasons about it and acts in i
 | Pattern | What runs where | Designs |
 |---|---|---|
 | Frontier reasoning node | eight 141 GB HBM-class GPUs holding an open-weight frontier model at FP8, owned or hosted in the country | 28 |
-| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 8 |
-| No new compute | the design runs on servers or software the operator already owns; nothing to buy | 13 |
+| 80 GB GPU server | 80 GB HBM-class GPUs, from one card on a site server to an eight-card node, holding an open-weight model at INT4; owned at the site or in the country | 8 |
+| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 7 |
+| No new compute | the design runs on servers or software the operator already owns; nothing to buy | 6 |
