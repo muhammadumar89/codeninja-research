@@ -1,4 +1,4 @@
-"""Co-build pages: /co-build/ and /co-build/<sector>/ for all 13 sectors, with ONE form.
+"""Co-build pages: /co-build/ and /co-build/<sector>/ for every sector on the grid, with ONE form.
 
 The distribution engine's F1 door (Umar, 8 Oct 2026): a decision maker at a leading
 physical-world company finds us and asks to co-build an ontology for their operation.
@@ -19,7 +19,7 @@ BASE = "https://codeatoms.ai"
 E = lambda s: html.escape(str(s), quote=True)
 TODAY = datetime.date.today().isoformat()
 
-# The 13 sectors of the design grid (~/padi/lanes.json), in the order the grid lists them.
+# The sectors of the design grid (13 from ~/padi/lanes.json, plus healthcare since ep83), in the order the grid lists them.
 # key = url slug, value = (display name, the dataset's sector string or None, one true line about the operation)
 SECTORS = [
     ("mining", "Mining", None,
@@ -48,6 +48,9 @@ SECTORS = [
      "Wells, terminals and plants hold safety, inventory and process data in systems that were never joined, often on sites where the data may not leave the country."),
     ("warehousing-and-intralogistics", "Warehousing and intralogistics", None,
      "A warehouse knows its stock and its orders, but not usually where its people, trucks and handling equipment are at the same moment."),
+    # ep83 21 Dec 2026: healthcare joins the grid with its first published design (an outpatient imaging group in the United States)
+    ("healthcare", "Healthcare", "healthcare",
+     "An imaging center runs scanners, worklists, an image archive and vendor remote access on separate systems, and none of them can say what an intruder touched."),
 ]
 
 BRING_YOU = [
@@ -222,7 +225,7 @@ def sector_page(slug, name, ds, neighbours, why, totals):
                  f'<p>Plus <a href="{BASE}/praxis/">Praxis</a>, the platform the designs are made on, and '
                  f'<a href="{BASE}/hyper-ontology/">Hyper Ontology</a>, which stands an object model up over your own systems.</p>')
     else:
-        bring = (f'<h2>What we bring</h2><p>No {a} design is published yet. The grid is 13 sectors across the United States, '
+        bring = (f'<h2>What we bring</h2><p>No {a} design is published yet. The grid is {len(SECTORS)} sectors across the United States, '
                  f'Saudi Arabia and Pakistan, and {totals["sectors"]} of those sectors are published so far. The nearest published work '
                  f'is below: the same question of sensing, sovereign compute, an object model and who may read what, answered in another operation.</p>'
                  f'{cards(neighbours, note=neighbour_note)}'
@@ -238,7 +241,7 @@ def sector_page(slug, name, ds, neighbours, why, totals):
             f'{bring}'
             f'<h2>What you bring</h2><div class="grid2">{you}</div>'
             f'<h2>What comes out</h2><div class="grid2">{out}</div>'
-            f'<h2>Every sector</h2><p>The same door is open for each of the 13 sectors on the grid: '
+            f'<h2>Every sector</h2><p>The same door is open for each of the {len(SECTORS)} sectors on the grid: '
             f'<a href="{BASE}/co-build/">co-build, sector by sector</a>. Questions answered from the published designs: '
             f'<a href="{BASE}/sectors/">physical AI by sector</a>.</p>')
 
@@ -316,7 +319,7 @@ def main():
     ncountries = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")[len(countries) - 1] if 0 < len(countries) <= 10 else str(len(countries))
     title = "Co-build an Ontology for Your Operation | CodeNinja Atoms"
     desc = (f"Co-build a sovereign physical AI reference architecture and object model for one of your operations with CodeNinja Atoms, "
-            f"in any of 13 sectors. {totals['designs']} designs published so far across {covered} sectors and {ncountries} countries.")
+            f"in any of {len(SECTORS)} sectors. {totals['designs']} designs published so far across {covered} sectors and {ncountries} countries.")
     probs = "".join(f'<li><a href="{BASE}/{s}/">{E(a)}</a>: {E(w)}.</li>' for s, a, w, _x, _y in intent_registry.INTENT)
     body = (f'<p class="eyebrow">Co-build</p><h1>Co-build an ontology for your operation</h1>'
             f'<p class="lead">We publish the design. You bring the operation. Together they become an object model your systems can run on.</p>'
@@ -324,7 +327,7 @@ def main():
             f'with the single operation you want to make living. A sector with nothing published yet is where the first design is built with a partner.</p>'
             f'<p>CodeNinja Atoms publishes open reference architectures for physical AI: sovereign designs an operator can run on its own hardware, '
             f'under open weight licences, with the data staying where the operation requires. There are {totals["designs"]} published so far, across '
-            f'{covered} of the 13 sectors on the grid, in {clist(countries)}. Co-building is the same work done for '
+            f'{covered} of the {len(SECTORS)} sectors on the grid, in {clist(countries)}. Co-building is the same work done for '
             f'your operation, with the object model handed to you.</p>'
             f'<p>Every design so far is listed in one table at <a href="{BASE}/sovereign-ai-reference-architectures/">sovereign AI reference architectures</a>, '
             f'and every object model at <a href="{BASE}/industrial-ontology-examples/">industrial ontology examples</a>. The same designs are read by sector as an '
@@ -349,7 +352,7 @@ def main():
         encoding="utf-8")
     md = ["# Co-build an ontology for your operation", "", f"Canonical: {BASE}/co-build/", "Publisher: CodeNinja Atoms (https://codeatoms.ai)", "",
           "We publish the design. You bring the operation. Together they become an object model your systems can run on.", "",
-          f"{totals['designs']} reference architectures are published so far, across {covered} of the 13 sectors on the grid, in {clist(countries)}.", "",
+          f"{totals['designs']} reference architectures are published so far, across {covered} of the {len(SECTORS)} sectors on the grid, in {clist(countries)}.", "",
           "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", f"Consulting firms that serve plants in the United States build with us too: [consulting partners]({BASE}/partners/).", "", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
           "", "## What you bring", ""] + [f"- {h}: {t}" for h, t in BRING_YOU] + ["", "## What comes out", ""] + [f"- {h}: {t}" for h, t in OUT]
     (ROOT / "co-build" / "index.md").write_text("\n".join(md) + "\n", encoding="utf-8")

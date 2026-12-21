@@ -62,6 +62,9 @@ INTENT = [
     ("intermodal-dwell-time", "Intermodal dwell time at the port, on a twin you own",
      "rail dwell against truck dwell at a US port complex, and the vessel calls, terminal assignments and gate times that explain each wait on one owned object model, from one worked design",
      ["maritime and ports"], ["port-digital-twin-us"]),
+    ("medical-device-cybersecurity", "Medical device cybersecurity you own",
+     "scanners, the image archive, worklists and scanner makers' remote sessions on one owned model, fault or attack in five minutes and a named person approving every change, from one worked imaging group design with costs",
+     ["healthcare"], ["hospital-imaging-defence-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 

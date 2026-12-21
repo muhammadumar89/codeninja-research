@@ -37,7 +37,8 @@ COBUILD = {"rail and transportation": ("rail-transport", "rail"), "energy and ut
            "heavy industry and construction": ("heavy-industry-and-construction", "heavy industry"),
            "supply chain and logistics": ("supply-chain-and-logistics", "supply chain"), "maritime and ports": ("maritime-and-ports", "ports"),
            "mining": ("mining", "mining"), "oil and gas": ("oil-and-gas", "oil and gas"),
-           "discrete manufacturing and automotive": ("discrete-manufacturing-and-automotive", "manufacturing")}
+           "discrete manufacturing and automotive": ("discrete-manufacturing-and-automotive", "manufacturing"),
+           "healthcare": ("healthcare", "healthcare")}
 
 PMS = {
     "slug": "predictive-maintenance-software",
@@ -793,9 +794,10 @@ CICS = {
                    f'<a href="{BASE}/mining-cybersecurity/">mining cybersecurity you own</a> and '
                    f'<a href="{BASE}/it-ot-segmentation/">IT OT segmentation you own</a>.</p>'
                    f'<p class="ans">For imaging centers and other healthcare operators, watch the problem in '
-                   f'<a href="{BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/">medical imaging cybersecurity</a>. The nearest published pattern '
-                   f'is the connected machine design, in which a maker names within a day every fielded machine, account and command an intruder touched: '
-                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>.</p>'),
+                   f'<a href="{BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/">medical imaging cybersecurity</a>, read the published design for an '
+                   f'outpatient imaging group, which keeps every center reading through an intrusion and tells a fault from an attack in five minutes: '
+                   f'<a href="{BASE}/medical-device-cybersecurity/">medical device cybersecurity you own</a>, and '
+                   f'<a href="{BASE}/co-build/healthcare/">build it with us for healthcare</a>.</p>'),
     "build_md": (f"Bring your control networks and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/) for water and power, or build it with us for "
                  f"[oil and gas]({BASE}/co-build/{COBUILD['oil and gas'][0]}/), "
@@ -818,9 +820,10 @@ CICS = {
                  f"[mining cybersecurity you own]({BASE}/mining-cybersecurity/) and "
                  f"[IT OT segmentation you own]({BASE}/it-ot-segmentation/).\n\n"
                  f"For imaging centers and other healthcare operators, watch the problem in "
-                 f"[medical imaging cybersecurity]({BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). The nearest published pattern "
-                 f"is the connected machine design, in which a maker names within a day every fielded machine, account and command an intruder touched: "
-                 f"[OT incident response you own]({BASE}/ot-incident-response/)."),
+                 f"[medical imaging cybersecurity]({BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/), read the published design for an "
+                 f"outpatient imaging group, which keeps every center reading through an intrusion and tells a fault from an attack in five minutes: "
+                 f"[medical device cybersecurity you own]({BASE}/medical-device-cybersecurity/), and "
+                 f"[build it with us for healthcare]({BASE}/co-build/healthcare/)."),
     "steps": [
         ("Read what already runs, without writing into the process.", "The water utility reads its historian only through a mirror behind a hardware "
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
@@ -1887,7 +1890,110 @@ DWELL = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL]
+# ep83 (rd_moves 1b756754, the US medical imaging design): "medical device cybersecurity" (Keyword Planner 100 to 1K a month, US, low
+# competition). Built from hospital-imaging-defence-us only: the design covers the scanners, the picture archiving and communication
+# system, the modality worklist and the scanner makers' remote service sessions from the provider's side, so the page says provider side
+# and never premarket or manufacturer. Revert: drop MDC, its INTENT entry and its registry line.
+HID = "hospital-imaging-defence-us"
+MDC = {
+    "slug": "medical-device-cybersecurity",
+    "query": "medical device cybersecurity",
+    "title": "Medical Device Cybersecurity: Imaging Scanners on AI You Own",
+    "h1": "Medical device cybersecurity you own",
+    "desc": ("Medical device cybersecurity for an imaging group: scanners, PACS and vendor sessions on one owned model, fault or attack in five "
+             "minutes. One US design."),
+    "lead": ("Medical device cybersecurity at a provider means knowing, under pressure, which scanners, worklists and studies an intruder touched, "
+             "which centers can keep scanning safely, and whether a scanner that stops sending images is a fault or an attack. In the published design "
+             "for a US outpatient imaging group, an owned system joins the nine systems the group already runs into one object model on its own server, "
+             "reads scanner service logs and archive arrival feeds one way through a hardware data diode, answers fault or attack within five minutes, "
+             "and holds every change to a scanner, a worklist, the interface server or an account until a named person says yes."),
+    "designs": [HID],
+    "cost_stat": ("About $54K", "three year cost to own the four GPUs"),
+    "eyebrow": "Medical device cybersecurity",
+    "how_h2": "How an owned system defends the scanners",
+    "how_intro": ("Today the radiology information system holds the orders, the archive the images, the worklist server the queue for each scanner, "
+                  "the interface server the doors to hospitals and referring practices, and each scanner maker its own remote service session, each apart. "
+                  "The published design puts them on one model in six steps."),
+    "ro_intro": ("A rented monitoring service and an owned system can raise the same alert. They differ in where the records that carry patient "
+                 "identifiers go, how the system reaches the scanning network, and how the bill is built."),
+    "money_intro": TAIL["money_intro"],
+    "designs_intro": ("One published design for a physician owned outpatient imaging group in the United States, described by class, with its object "
+                      "model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it answers",
+    "costs_intro": CIP["costs_intro"],
+    "about": ["medical device cybersecurity", "medical imaging", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your scanners, your PACS and the systems behind them, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/healthcare/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/">medical imaging cybersecurity when AI driven intrusions reach the imaging center</a>. '
+                   f'Related pages: <a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a> and '
+                   f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a>. '
+                   f'Medical device cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your scanners, your PACS and the systems behind them, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/healthcare/). "
+                 f"Watch the problem: [medical imaging cybersecurity when AI driven intrusions reach the imaging center]({BASE}/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). "
+                 f"Related pages: [critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/) and "
+                 f"[OT incident response you own]({BASE}/ot-incident-response/). "
+                 f"Medical device cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        ("Read the nine systems the group already runs.", "The radiology information system, the picture archiving and communication system, the "
+         "modality worklist server, the interface server, each scanner's own service logs, the remote service gateway, the firewall and directory, the "
+         "reading tool vendor's cloud service and the spreadsheet register are all read through one integration adapter family; none is replaced and "
+         "no camera or sensor is added.", [HID]),
+        ("Keep the scanning path untouched.", "Scanner service logs and archive arrival feeds leave the scanning network one way through a hardware "
+         "data diode, so the platform cannot sit in the image path and a fault in it cannot stop an exam.", [HID]),
+        ("One object model of the estate.", "15 typed objects, from the imaging center, scanner and reading workstation through the order, study, "
+         "report and worklist entry to the account, login, remote service session, software version register entry, interface exchange record and "
+         "door request, so one query walks from a door, through an account, to a study.", [HID]),
+        ("Tell a fault from an attack in five minutes.", "A deterministic correlation over the scanner service log, worklist freshness and image "
+         "arrival answers whether a silent scanner is a fault or an attack, and gpt-oss-120b writes the plain narrative for the lead technologist.", [HID]),
+        ("Hold every change at the doors.", "Every request that would change a scanner, a worklist, the interface server or an account is held "
+         "until it is a known thing, an allowed move and a yes from a named person; the doors run watch only first, and enforcement at the firewall, "
+         "the directory and the remote service gateway opens only on measured agreement and false hold rates.", [HID]),
+        ("Report what crossed within the hour.", "Interface, gateway and login records replicate into the platform's own store, so the medical "
+         "director and the compliance officer get a plain report of what crossed a cut door within one hour, even while that door is cut off.", [HID]),
+    ],
+    "rent_own": [
+        ("Where the records with patient identifiers live", "In the vendor's cloud",
+         "On the operator's own server in its main center machine room, inside its network"),
+        ("How the system reaches the scanners", "Whatever connection the service needs",
+         "Read only, with scanner logs and arrival feeds one way through a hardware data diode; never in the image path"),
+        ("Who the memory belongs to", "The vendor's product, across every customer it serves",
+         "The imaging group: every triage call, held request and approval stays on its own hardware"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Four cards, support and power over three years, priced line by line in the design"),
+    ],
+    "money": [
+        (HID, "about 53,700 (48,800 to 59,400)", "about 103,700, US East", "about 275,700",
+         "Owning the four cards costs about half of the deepest commitment (0.52) and about a fifth of on demand (0.19); every rented option would put records that carry patient identifiers outside the operator's network"),
+    ],
+    "cards": {
+        HID: ("A physician owned outpatient imaging group with about a dozen centers, more than a thousand exams a day and a six-person IT team",
+              "Which scanners, worklists and studies a reached door touched, which centers can keep scanning, and whether a silent scanner is a fault or an attack within five minutes, from nine systems read only",
+              "gpt-oss-120b as the work surface; nomic-embed-text-v2-moe for retrieval; United States origin weights, nothing trained",
+              "One server with four 48 GB class GPUs (192 GB) in the main center machine room; no compute at the centers; scanner logs out one way through a hardware data diode",
+              "About 53,700 to own (48,800 to 59,400), against about 103,700 to rent",
+              "Center managers and lead technologists approve every held change; the medical director and the compliance officer get the one-hour report; watch only before enforcing"),
+    },
+    "costs": {
+        HID: ["Four NVIDIA L40S 48 GB PCIe cards at the published reseller price: 34,780 to 37,400",
+              "Support at 8 to 12 percent a year: 8,347 to 13,464, typical 10,434",
+              "Power, 58,867 kWh at the US average industrial or commercial price: 5,675 to 8,518",
+              "Host server, the hardware data diode and the rest of the stack: named in the design, not sized, left out of the totals"],
+    },
+    "faq": [
+        ("What is medical device cybersecurity for an imaging center?", None),
+        ("Does the system sit in the image path or write to the scanners?",
+         "No. In the published design scanner service logs and archive arrival feeds leave the scanning network one way through a hardware data "
+         "diode, every source is read only, and the one write path is direct enforcement at the firewall, the directory and the remote service "
+         "gateway after the watch period, for changes a named person approved."),
+        ("What does it cost to own?",
+         "About 53,700 US dollars over three years for the four 48 GB cards, support and power (48,800 to 59,400), against about 103,700 on the "
+         "deepest rented commitment, about half, and about 275,700 on demand. The host server is not in the owned line."),
+    ],
+}
+
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
