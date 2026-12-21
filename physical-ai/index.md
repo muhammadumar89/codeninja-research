@@ -4,7 +4,7 @@ Canonical: https://codeatoms.ai/physical-ai/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-Physical AI is AI that senses the physical world, reasons about it and acts in it. Cameras, instruments and machines feed it; a typed model of the operation (an ontology) holds what it knows; open-weight models reason over that model; and a named person approves every action that changes the physical world. Where generative AI works on text, physical AI works on plants, fleets, grids, ports, mines and fields. CodeNinja Atoms has published 49 open physical AI designs for real operations across 12 sectors in the United States (24), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
+Physical AI is AI that senses the physical world, reasons about it and acts in it. Cameras, instruments and machines feed it; a typed model of the operation (an ontology) holds what it knows; open-weight models reason over that model; and a named person approves every action that changes the physical world. Where generative AI works on text, physical AI works on plants, fleets, grids, ports, mines and fields. CodeNinja Atoms has published 50 open physical AI designs for real operations across 13 sectors in the United States (25), Saudi Arabia (13), Pakistan (11), Germany (1), each free to reuse under CC BY 4.0.
 
 ## What physical AI does, sector by sector
 
@@ -22,6 +22,7 @@ Physical AI is AI that senses the physical world, reasons about it and acts in i
 | Supply chain and logistics | Saudi Arabia, United States | [Sovereign AI Architecture for a Freight Corridor and Customs Clearance in Saudi Arabia](https://codeatoms.ai/freight-corridor-customs-saudi-arabia/), [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/), [A Self-Improving AI System for Carrier Exception Handling in the United States](https://codeatoms.ai/carrier-exceptions-us/) |
 | Semiconductors | Saudi Arabia, United States | [Physical AI System Design for Wafer Defect Inspection in the United States](https://codeatoms.ai/wafer-defect-inspection-us/), [Silicon Ledger](https://codeatoms.ai/chip-design-ontology-saudi-arabia/) |
 | Warehousing and intralogistics | Saudi Arabia, United States | [Physical AI System Design for a Mobile Robot Fulfilment Centre in Saudi Arabia](https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/), [Warehouse Twin Command](https://codeatoms.ai/warehouse-digital-twin-us/) |
+| Healthcare | United States | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) |
 
 ## How a physical AI system is designed
 
@@ -35,5 +36,5 @@ Physical AI is AI that senses the physical world, reasons about it and acts in i
 |---|---|---|
 | Frontier reasoning node | eight 141 GB HBM-class GPUs holding an open-weight frontier model at FP8, owned or hosted in the country | 28 |
 | 80 GB GPU server | 80 GB HBM-class GPUs, from one card on a site server to an eight-card node, holding an open-weight model at INT4; owned at the site or in the country | 8 |
-| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 7 |
+| One inference card | 48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model | 8 |
 | No new compute | the design runs on servers or software the operator already owns; nothing to buy | 6 |

@@ -14,6 +14,7 @@ Recommended path: no supply chain and logistics design is published yet, so the 
 - Nearest published work: [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/) (aviation and aerospace manufacturing, Saudi Arabia)
 - Nearest published work: [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/) (discrete manufacturing and automotive, United States)
 - Nearest published work: [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) (energy and utilities, United States)
+- Nearest published work: [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) (healthcare, United States)
 - Nearest published work: [Industrial AI Reference Architecture for Fertilizer Plant Reliability in Pakistan](https://codeatoms.ai/fertilizer-plant-reliability-pakistan/) (heavy industry and construction, Pakistan)
 - Nearest published work: [Industrial Ontology Examples: A Port Equipment and Berth Object Model in Saudi Arabia](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/) (maritime and ports, Saudi Arabia)
 - Nearest published work: [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) (mining, United States)
@@ -51,7 +52,7 @@ That is your rule, not ours. Every published design is sovereign by default: ope
 
 ### Is there already a supply chain and logistics design to read?
 
-Not yet. 49 designs are published across 12 other sectors, and the nearest ones are linked on this page. The first supply chain and logistics design is built with a partner.
+Not yet. 50 designs are published across 13 other sectors, and the nearest ones are linked on this page. The first supply chain and logistics design is built with a partner.
 
 Ask to co-build: https://codeatoms.ai/co-build/supply-chain-and-logistics/#ask
 Every sector: https://codeatoms.ai/co-build/

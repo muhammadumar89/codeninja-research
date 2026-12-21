@@ -21,7 +21,7 @@
  "youtube_id": "wO5eoYgcbUo",
  "video_url": "https://www.youtube.com/shorts/wO5eoYgcbUo",
  "source_url": "https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm",
- "design_url": "https://codeatoms.ai/connected-machine-defence-us/",
+ "design_url": "https://codeatoms.ai/hospital-imaging-defence-us/",
  "cluster": "ot security",
  "owned_keyword": "physical AI"
 }
@@ -133,8 +133,10 @@ That is what [physical AI](https://codeatoms.ai/physical-ai/) is for.
 
 Source: [RadNet, Inc. Form 8K, Item 8.01 Other Events, SEC, 11 December 2026](https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm)
 
-Reference architecture: [https://codeatoms.ai/connected-machine-defence-us/](https://codeatoms.ai/connected-machine-defence-us/)
+Reference architecture: [https://codeatoms.ai/hospital-imaging-defence-us/](https://codeatoms.ai/hospital-imaging-defence-us/)
 
 Learn more at [https://codeatoms.ai](https://codeatoms.ai)
+
+A design for an outpatient imaging group in the United States: [Sovereign AI reference architectures for hospital imaging continuity and defense](https://codeatoms.ai/hospital-imaging-defence-us/).
 
 A design for a farm equipment maker in the United States: [Sovereign AI reference architectures for connected machine defense](https://codeatoms.ai/connected-machine-defence-us/).

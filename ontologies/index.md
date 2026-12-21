@@ -4,19 +4,19 @@ Canonical: https://codeatoms.ai/ontologies/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 49 ontologies of real operations across 12 sectors in the United States (24), Saudi Arabia (13), Pakistan (11), Germany (1): 720 objects and 624 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
+An ontology is a typed model of a domain: the kinds of things in it, the properties each one has, and the named links between them. Ontologies let people and AI agents work from one shared model instead of many tables. In an industrial operation, an ontology names each asset, record, event, site and person the operation holds, anchors each one in the system that stores its data, and joins them by typed links. CodeNinja Atoms has published 50 ontologies of real operations across 13 sectors in the United States (25), Saudi Arabia (13), Pakistan (11), Germany (1): 735 objects and 635 links, each downloadable as hyper-ontology/1 JSON under CC BY 4.0.
 
 ## What an ontology contains
 
 | Kind | What it is | Objects |
 |---|---|---|
-| record | what the operation writes down: work orders, tickets, findings, calibrations | 201 |
-| asset | equipment and other physical things the operation owns and maintains | 179 |
-| event | something that happens at a time: an alarm, a fault, a mission | 100 |
-| site | a place the operation runs: a station, a field, a centre | 54 |
-| actor | a role that acts on the operation: a desk, a crew, an officer | 49 |
+| record | what the operation writes down: work orders, tickets, findings, calibrations | 207 |
+| asset | equipment and other physical things the operation owns and maintains | 181 |
+| event | something that happens at a time: an alarm, a fault, a mission | 103 |
+| site | a place the operation runs: a station, a field, a centre | 55 |
+| actor | a role that acts on the operation: a desk, a crew, an officer | 50 |
 | measure | a reading, sample or score taken from the operation | 40 |
-| document | a report, letter or dataset the operation keeps | 36 |
+| document | a report, letter or dataset the operation keeps | 38 |
 | person | a named job a person holds: the one who reads, decides or approves | 27 |
 | system | a software or control system the model names as an object in its own right | 17 |
 | material | stock that moves through the operation: parts, wafers, containers | 16 |
@@ -29,6 +29,7 @@ An ontology is a typed model of a domain: the kinds of things in it, the propert
 | aviation and aerospace manufacturing | 45 | [Industrial AI Reference Architecture for an Engine MRO Shop Floor in the United States](https://codeatoms.ai/engine-mro-shop-us/), [Physical AI System Design for Composite Part Inspection in an Aviation MRO in Saudi Arabia](https://codeatoms.ai/composite-part-inspection-mro-saudi-arabia/), [Hangar Form Cell](https://codeatoms.ai/dieless-sheet-metal-cell-aerospace-mro-us/) |
 | discrete manufacturing and automotive | 60 | [Sovereign AI Reference Architectures for Connected Machine Defense at a Farm Equipment Maker in the United States](https://codeatoms.ai/connected-machine-defence-us/), [Physical AI System Design for Weld and Assembly Quality in a Vehicle Plant in Pakistan](https://codeatoms.ai/weld-assembly-quality-vehicle-plant-pakistan/), [Depot Operating Object Model](https://codeatoms.ai/factory-ontology-rebuild-depot-us/), [Pit Camera Watch](https://codeatoms.ai/test-site-camera-monitoring-us/) |
 | energy and utilities | 130 | [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/), [A Self-Improving AI System for OT Vulnerability Management at a Utility in the United States](https://codeatoms.ai/ot-vulnerability-utility-us/), [Sovereign AI Architecture for Distribution Loss and Theft Reduction in Pakistan](https://codeatoms.ai/distribution-loss-theft-pakistan/), [Industrial Data Ontology for a Water Utility in the United States](https://codeatoms.ai/water-utility-ontology-us/), [Sovereign AI Architecture for a Grid Control Room in Saudi Arabia](https://codeatoms.ai/grid-control-room-saudi-arabia/), [Turbine Island Watch](https://codeatoms.ai/steam-turbine-condition-monitoring-pakistan/), [Reliability Atlas](https://codeatoms.ai/plant-reliability-assessment-saudi-arabia/), [Grid Context Watch](https://codeatoms.ai/ot-security-cip-evidence-us/), [Feeder Firewatch](https://codeatoms.ai/wildfire-risk-distribution-us/) |
+| healthcare | 15 | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) |
 | heavy industry and construction | 73 | [Industrial AI Reference Architecture for Fertilizer Plant Reliability in Pakistan](https://codeatoms.ai/fertilizer-plant-reliability-pakistan/), [A Self-Improving AI System for Cement Kiln Control in Saudi Arabia](https://codeatoms.ai/cement-kiln-control-saudi-arabia/), [Structure Phase Watch](https://codeatoms.ai/structure-phase-construction-saudi-arabia/), [Steel Count Ledger](https://codeatoms.ai/steel-production-count-pakistan/), [Factory Fire Watch](https://codeatoms.ai/factory-fire-monitoring-saudi-arabia/) |
 | maritime and ports | 56 | [Industrial Ontology Examples](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/), [Port Drone Watch](https://codeatoms.ai/drone-detection-dispatch-port-germany/), [Port Twin](https://codeatoms.ai/port-digital-twin-us/), [Terminal Pulse](https://codeatoms.ai/truck-turn-container-terminal-us/) |
 | mining | 78 | [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/), [Sovereign AI Reference Architectures for Roof and Rib Control at an Underground Coal Mine in the United States](https://codeatoms.ai/roof-and-rib-control-us/), [Industrial AI Reference Architecture for Tailings Storage Facility Monitoring in the United States](https://codeatoms.ai/tailings-monitoring-us/), [Sovereign AI Reference Architectures for a Remote Mine on a Satellite Link in Pakistan](https://codeatoms.ai/remote-mine-satellite-pakistan/), [Industrial AI for an Open Pit Mine Haul Fleet in Saudi Arabia](https://codeatoms.ai/open-pit-mine-haul-fleet-saudi-arabia/) |

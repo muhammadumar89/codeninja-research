@@ -4,7 +4,7 @@ Canonical: https://codeatoms.ai/industrial-ai/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-Industrial AI is AI put to work inside industrial operations: plants, grids, mines, pipelines, rail, ports and factories. It reads the operation's own systems of record and sensors, joins them in one object model, reasons over that model with open-weight models running on the operator's hardware, and puts each decision in front of the person who owns it. CodeNinja Atoms has published 49 industrial AI designs, one per real operation, across 12 sectors in the United States (24), Saudi Arabia (13), Pakistan (11), Germany (1), with 720 typed objects between them.
+Industrial AI is AI put to work inside industrial operations: plants, grids, mines, pipelines, rail, ports and factories. It reads the operation's own systems of record and sensors, joins them in one object model, reasons over that model with open-weight models running on the operator's hardware, and puts each decision in front of the person who owns it. CodeNinja Atoms has published 50 industrial AI designs, one per real operation, across 13 sectors in the United States (25), Saudi Arabia (13), Pakistan (11), Germany (1), with 735 typed objects between them.
 
 ## Industrial AI use cases by sector
 
@@ -22,6 +22,7 @@ Industrial AI is AI put to work inside industrial operations: plants, grids, min
 | Supply chain and logistics | Saudi Arabia, United States | [Sovereign AI Architecture for a Freight Corridor and Customs Clearance in Saudi Arabia](https://codeatoms.ai/freight-corridor-customs-saudi-arabia/), [Industrial Data Ontology for a Cold Chain From Plant to Store in the United States](https://codeatoms.ai/cold-chain-ontology-us/), [A Self-Improving AI System for Carrier Exception Handling in the United States](https://codeatoms.ai/carrier-exceptions-us/) |
 | Semiconductors | Saudi Arabia, United States | [Physical AI System Design for Wafer Defect Inspection in the United States](https://codeatoms.ai/wafer-defect-inspection-us/), [Silicon Ledger](https://codeatoms.ai/chip-design-ontology-saudi-arabia/) |
 | Warehousing and intralogistics | Saudi Arabia, United States | [Physical AI System Design for a Mobile Robot Fulfilment Centre in Saudi Arabia](https://codeatoms.ai/mobile-robot-fulfilment-centre-saudi-arabia/), [Warehouse Twin Command](https://codeatoms.ai/warehouse-digital-twin-us/) |
+| Healthcare | United States | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) |
 
 ## How industrial AI differs from general purpose AI
 
@@ -34,7 +35,7 @@ Industrial AI is AI put to work inside industrial operations: plants, grids, min
 
 ## The architecture of industrial AI
 
-Every published design follows the same seven layers, bottom up. Across the 49 designs the object model layer holds 720 objects and 624 typed links, the inference layer names 143 open-weight model choices, and 46 of 49 designs name the person who approves each action. The sovereign boundary is what makes it sovereign: every layer runs on hardware the operator owns or controls, in its own country, with no third-party AI service in the serving path.
+Every published design follows the same seven layers, bottom up. Across the 50 designs the object model layer holds 735 objects and 635 typed links, the inference layer names 145 open-weight model choices, and 47 of 50 designs name the person who approves each action. The sovereign boundary is what makes it sovereign: every layer runs on hardware the operator owns or controls, in its own country, with no third-party AI service in the serving path.
 
 | Layer | What it holds |
 |---|---|

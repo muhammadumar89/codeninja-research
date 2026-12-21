@@ -5,7 +5,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 We publish the design. You bring the operation. Together they become an object model your systems can run on.
 
-49 reference architectures are published so far, across 12 of the 13 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
+50 reference architectures are published so far, across 13 of the 14 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
 
 ## Problems we solve
 
@@ -26,6 +26,7 @@ We publish the design. You bring the operation. Together they become an object m
 - [AI in mining for US critical minerals](https://codeatoms.ai/critical-minerals-ai/): an underground coal mine, a tailings facility and an in situ recovery uranium mine on owned hardware, each with its sources, models, three year cost and named approver.
 - [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 - [Intermodal dwell time at the port, on a twin you own](https://codeatoms.ai/intermodal-dwell-time/): rail dwell against truck dwell at a US port complex, and the vessel calls, terminal assignments and gate times that explain each wait on one owned object model, from one worked design.
+- [Medical device cybersecurity you own](https://codeatoms.ai/medical-device-cybersecurity/): scanners, the image archive, worklists and scanner makers' remote sessions on one owned model, fault or attack in five minutes and a named person approving every change, from one worked imaging group design with costs.
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 
@@ -44,6 +45,7 @@ Consulting firms that serve plants in the United States build with us too: [cons
 - [Agriculture and earth observation](https://codeatoms.ai/co-build/agriculture-and-earth-observation/): 4 published designs
 - [Oil and gas](https://codeatoms.ai/co-build/oil-and-gas/): 4 published designs
 - [Warehousing and intralogistics](https://codeatoms.ai/co-build/warehousing-and-intralogistics/): first design open
+- [Healthcare](https://codeatoms.ai/co-build/healthcare/): 1 published designs
 
 ## What you bring
 

@@ -4,7 +4,27 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 49 published industrial ontology examples, 720 objects and 624 links in all, one per real operation across 12 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 50 published industrial ontology examples, 735 objects and 635 links in all, one per real operation across 13 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States (healthcare, United States)
+
+Design: https://codeatoms.ai/hospital-imaging-defence-us/ · JSON: https://codeatoms.ai/hospital-imaging-defence-us/ontology/objects.json
+
+- Imaging Center (site, in Radiology information system)
+- Scanner (asset, in Spreadsheet register)
+- Reading Workstation (asset, in Spreadsheet register)
+- Order (record, in Radiology information system)
+- Study (record, in Picture archiving and communication system)
+- Report (record, in Radiology information system)
+- Worklist Entry (record, in Modality worklist server)
+- Staff or Vendor Account (actor, in Directory)
+- Login Event (event, in Directory)
+- Remote Service Session (event, in Remote service gateway)
+- Software Version Register Entry (record, in Spreadsheet register)
+- Interface Exchange Record (record, in Interface server)
+- Door Request (event, in record)
+- Morning Brief (document, in record)
+- One-Hour Intrusion Report (document, in record)
 
 ## Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States (energy and utilities, United States)
 

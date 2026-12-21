@@ -51,6 +51,8 @@
 
 ## Papers
 
+- [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/): Imaging Continuity Guard: for a physician owned outpatient imaging group in the United States, the design keeps about a dozen imaging centers reading scans while an intrusion is contained, and tells the named people within minutes whether a silent scanner is a fault or an attack.
+  - [Object model as JSON](https://codeatoms.ai/hospital-imaging-defence-us/ontology/objects.json)
 - [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/): One Living Picture of the Operation: one plant-side system on hardware the utility owns at the water plant reads the existing systems of all three services, gives every shift a brief, watches levels, residuals, run times and pressures against their bands, and holds every command at the three doors until it passes three checks.
   - [Object model as JSON](https://codeatoms.ai/water-gas-control-defence-us/ontology/objects.json)
 - [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/): The Living Model: one living model over the eight existing systems of record of a United States in situ recovery uranium operation gives the shift operator a morning brief, watches the flow balance and the monitoring well ring, and holds every outside command at the two doors the operation already uses until it passes three checks, all on the operator's own plant hardware.
@@ -209,6 +211,7 @@
 - [Co-build: defense and intelligence](https://codeatoms.ai/co-build/defense-and-intelligence/)
 - [Co-build: discrete manufacturing and automotive](https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/)
 - [Co-build: energy and utilities](https://codeatoms.ai/co-build/energy-and-utilities/)
+- [Co-build: healthcare](https://codeatoms.ai/co-build/healthcare/)
 - [Co-build: heavy industry and construction](https://codeatoms.ai/co-build/heavy-industry-and-construction/)
 - [Co-build: maritime and ports](https://codeatoms.ai/co-build/maritime-and-ports/)
 - [Co-build: mining](https://codeatoms.ai/co-build/mining/)
@@ -237,6 +240,7 @@
 - [AI in Mining for US Critical Minerals: Three Designs You Own](https://codeatoms.ai/critical-minerals-ai/): AI in mining for US critical minerals: an underground coal mine, a tailings facility and a uranium mine on owned hardware, with costs and approvers. Markdown: https://codeatoms.ai/critical-minerals-ai/index.md
 - [ISR Uranium Mining: Wellfields on One Owned Model, With Costs](https://codeatoms.ai/isr-uranium-mining/): ISR uranium mining: injection and recovery wells, header houses and pumps on one owned object model, read only, a named operator approving. One US design. Markdown: https://codeatoms.ai/isr-uranium-mining/index.md
 - [Intermodal Dwell Time: Rail and Truck at the Port, on a Twin](https://codeatoms.ai/intermodal-dwell-time/): Intermodal dwell time: rail dwell ran 7.19 days against 3.18 for truck at San Pedro Bay in September 2026. Count it on a port twin you own. Markdown: https://codeatoms.ai/intermodal-dwell-time/index.md
+- [Medical Device Cybersecurity: Imaging Scanners on AI You Own](https://codeatoms.ai/medical-device-cybersecurity/): Medical device cybersecurity for an imaging group: scanners, PACS and vendor sessions on one owned model, fault or attack in five minutes. One US design. Markdown: https://codeatoms.ai/medical-device-cybersecurity/index.md
 
 ## Sectors: questions answered
 
@@ -244,6 +248,7 @@
 - [Physical AI for aviation and aerospace manufacturing](https://codeatoms.ai/sectors/aviation-and-aerospace-manufacturing/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/aviation-and-aerospace-manufacturing/index.md
 - [Physical AI for discrete manufacturing and automotive](https://codeatoms.ai/sectors/discrete-manufacturing-and-automotive/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/discrete-manufacturing-and-automotive/index.md
 - [Physical AI for energy and utilities](https://codeatoms.ai/sectors/energy-and-utilities/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/energy-and-utilities/index.md
+- [Physical AI for healthcare](https://codeatoms.ai/sectors/healthcare/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/healthcare/index.md
 - [Physical AI for heavy industry and construction](https://codeatoms.ai/sectors/heavy-industry-and-construction/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/heavy-industry-and-construction/index.md
 - [Physical AI for maritime and ports](https://codeatoms.ai/sectors/maritime-and-ports/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/maritime-and-ports/index.md
 - [Physical AI for mining](https://codeatoms.ai/sectors/mining/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/mining/index.md

@@ -1,0 +1,1 @@
+The layered stack: 9 sources, 1 adapter family, 15 objects, 6 services and 6 surfaces.

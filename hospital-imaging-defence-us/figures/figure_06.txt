@@ -1,0 +1,1 @@
+Where the one tier runs, what runs there, and what crosses the boundary: service logs and arrival feeds one way in, replicated records in, nothing out.

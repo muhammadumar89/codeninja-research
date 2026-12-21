@@ -1,0 +1,275 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States",
+  "url": "https://codeatoms.ai/hospital-imaging-defence-us/",
+  "doi": ""
+ },
+ "sector": "healthcare",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: a physician owned outpatient imaging group in the United States with about a dozen centers across MRI, CT, X-ray, ultrasound and mammography, more than a thousand exams a day, several hundred people, a six-person IT team and no security operations staff, reading nine existing systems one way and writing back only approved door changes at the firewall, the directory and the remote service gateway",
+ "source": "chapter 5 of the paper (the fifteen objects in 5.1, the human loop in 5.2, the imaging center record in 5.3), the properties and the labelled typed links of Figure 4, and the anchors of Table 8 with the three rows it left out (door request, morning brief, one-hour intrusion report, from 5.1 and Figure 4); the object the platform scrub labelled 'The center' is named Imaging Center; status vocabularies are from 5.2 and 5.3; properties the figure truncates are left out",
+ "objects": [
+  {
+   "id": "imaging-center",
+   "label": "Imaging Center",
+   "kind": "site",
+   "anchored_in": "Radiology information system",
+   "properties": [
+    "Center number",
+    "Manager",
+    "Lead technologist",
+    "Modalities on site",
+    "Daily exam capacity",
+    "Safe-to-scan state during a cut-off"
+   ],
+   "status_vocabulary": [
+    "Open and scanning",
+    "Open for urgent exams only",
+    "Cut off from the archive",
+    "Closed for the day"
+   ],
+   "links": []
+  },
+  {
+   "id": "scanner",
+   "label": "Scanner",
+   "kind": "asset",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Modality (MRI, CT, X-ray, ultrasound, mammography)"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "study",
+     "label": "acquires"
+    }
+   ]
+  },
+  {
+   "id": "reading-workstation",
+   "label": "Reading Workstation",
+   "kind": "asset",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Center or home"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "order",
+   "label": "Order",
+   "kind": "record",
+   "anchored_in": "Radiology information system",
+   "properties": [
+    "Referring practice",
+    "Exam requested",
+    "Center"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "report",
+     "label": "reports into"
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "label": "Study",
+   "kind": "record",
+   "anchored_in": "Picture archiving and communication system",
+   "properties": [
+    "Accession number",
+    "Modality",
+    "Center"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "report",
+   "label": "Report",
+   "kind": "record",
+   "anchored_in": "Radiology information system",
+   "properties": [
+    "Study",
+    "Reading radiologist",
+    "Read on site or from home"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "study",
+     "label": "reads"
+    },
+    {
+     "to": "reading-workstation",
+     "label": "drafted on"
+    },
+    {
+     "to": "interface-exchange-record",
+     "label": "sent through"
+    }
+   ]
+  },
+  {
+   "id": "worklist-entry",
+   "label": "Worklist Entry",
+   "kind": "record",
+   "anchored_in": "Modality worklist server",
+   "properties": [
+    "Scanner",
+    "Patient and exam next",
+    "Last update time"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "scanner",
+     "label": "schedules"
+    }
+   ]
+  },
+  {
+   "id": "staff-or-vendor-account",
+   "label": "Staff or Vendor Account",
+   "kind": "actor",
+   "anchored_in": "Directory",
+   "properties": [
+    "Holder",
+    "Staff or vendor"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "login-event",
+     "label": "last logged"
+    }
+   ]
+  },
+  {
+   "id": "login-event",
+   "label": "Login Event",
+   "kind": "event",
+   "anchored_in": "Directory",
+   "properties": [
+    "Account",
+    "System reached",
+    "Time"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "remote-service-session",
+   "label": "Remote Service Session",
+   "kind": "event",
+   "anchored_in": "Remote service gateway",
+   "properties": [
+    "Scanner maker's engineer"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "scanner",
+     "label": "reaches"
+    }
+   ]
+  },
+  {
+   "id": "software-version-register-entry",
+   "label": "Software Version Register Entry",
+   "kind": "record",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Device",
+    "Current version"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "interface-exchange-record",
+   "label": "Interface Exchange Record",
+   "kind": "record",
+   "anchored_in": "Interface server",
+   "properties": [
+    "Connection",
+    "Account used"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "order",
+     "label": "touches"
+    }
+   ]
+  },
+  {
+   "id": "door-request",
+   "label": "Door Request",
+   "kind": "event",
+   "anchored_in": "record",
+   "properties": [
+    "Requester",
+    "Target system",
+    "Requested change",
+    "Known thing",
+    "Allowed move",
+    "Named person's yes"
+   ],
+   "status_vocabulary": [
+    "Recorded only (watch period)",
+    "Held for a named person",
+    "Approved",
+    "Refused"
+   ],
+   "links": [
+    {
+     "to": "staff-or-vendor-account",
+     "label": "gates"
+    }
+   ]
+  },
+  {
+   "id": "morning-brief",
+   "label": "Morning Brief",
+   "kind": "document",
+   "anchored_in": "record",
+   "properties": [
+    "Center",
+    "Date",
+    "Scanners up, down or in service"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "one-hour-intrusion-report",
+   "label": "One-Hour Intrusion Report",
+   "kind": "document",
+   "anchored_in": "record",
+   "properties": [
+    "Which door was cut"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "report",
+     "label": "recounts"
+    }
+   ]
+  }
+ ],
+ "write_paths": [
+  "the integration adapter tier, read only against all nine systems of record",
+  "scanner service logs and archive arrival feeds, one way through a hardware data diode",
+  "direct API enforcement into the firewall, the directory and the remote service gateway, only after the watch period's gate is passed and each change is approved"
+ ],
+ "human_loop": "every request that would change a scanner, a worklist, the interface server or an account is held until it is a known thing, an allowed move and a yes from a named person; center managers and lead technologists approve at the doors, and the medical director and the compliance officer receive the one-hour report"
+}
