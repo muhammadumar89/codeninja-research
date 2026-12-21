@@ -85,9 +85,13 @@ def write(path, title, desc, body, ld, md):
     (out / "index.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+NUMW = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+
 PATTERNS = [  # (pattern, what it is, test on the design's own At a glance compute text); first match wins
     ("Frontier reasoning node", "eight 141 GB HBM-class GPUs holding an open-weight frontier model at FP8, owned or hosted in the country",
      lambda c: "141 GB" in c),
+    ("80 GB GPU server", "80 GB HBM-class GPUs, from one card on a site server to an eight-card node, holding an open-weight model at INT4; owned at the site or in the country",
+     lambda c: "80 GB" in c),  # ep83 21 Dec 2026: 80 GB designs (ISR uranium, water and gas, roof and rib, ...) fell through to 'No new compute' though they buy GPUs
     ("One inference card", "48 GB PCIe inference cards, from one card to one eight-card server, at the site or in the country; no frontier model",
      lambda c: "48 GB" in c or "L40S" in c),
     ("No new compute", "the design runs on servers or software the operator already owns; nothing to buy",
@@ -161,7 +165,7 @@ def sovereign(ds, today):
             f'<span><b>{sum(d["n_objects"] for d in ds)}</b>ontology objects</span></div>'
             f'<p class="ans">Cite the collection: <a href="https://doi.org/{SOV_DOI}">{SOV_DOI}</a> (Zenodo, CC BY 4.0, the table below as CSV).</p>'
             + '<h2 id="patterns">Sovereign AI reference architecture patterns</h2>'
-            + '<p class="ans">Three deployment patterns cover all ' + str(len(ds)) + ' published designs, grouped by rule from each design\'s own compute figure. Start from the one that matches the hardware your operation can own.</p>'
+            + '<p class="ans">' + NUMW[len(patterns(ds))] + ' deployment patterns cover all ' + str(len(ds)) + ' published designs, grouped by rule from each design\'s own compute figure. Start from the one that matches the hardware your operation can own.</p>'
             + table(["Pattern", "What runs where", "Designs"], [[f"<strong>{E(a)}</strong> ({len(g)})", E(b), ", ".join(link(d) for d in g)] for a, b, g in patterns(ds)])
             + '<h2 id="layers">The layers of a sovereign AI reference architecture</h2>'
             + f'<p class="ans">{E(layers(ds)[0])}</p>'
@@ -327,7 +331,7 @@ def industrial(ds, today):
             + f'<p class="ans">One design per real operation. Start from your own sector; the nearest design is the one to read first.</p>'
             + table(["Sector", "Designs", "Countries"], bysec)
             + '<h2 id="patterns">Industrial AI reference architecture patterns</h2>'
-            + f'<p class="ans">Three deployment patterns cover all {n} published designs, grouped by rule from each design\'s own compute figure. Pick the one that matches the hardware your operation can own.</p>'
+            + f'<p class="ans">{NUMW[len(pats)]} deployment patterns cover all {n} published designs, grouped by rule from each design\'s own compute figure. Pick the one that matches the hardware your operation can own.</p>'
             + table(["Pattern", "What runs where", "Designs"], [[f"<strong>{E(a)}</strong> ({len(g)})", E(b), ", ".join(link(d) for d in g)] for a, b, g in pats])
             + '<h2 id="layers">The layers of an industrial AI reference architecture</h2>'
             + f'<p class="ans">{E(lead_l)}</p>' + table(["Layer", "What it holds"], rows_l)
@@ -644,6 +648,7 @@ ARC_LAYERS = [  # the same seven layers as LAYERS, bottom up, in this page's own
 ]
 ARC_PATTERNS = {  # one line per deployment pattern in patterns(), in this page's own words
     "Frontier reasoning node": "Eight 141 GB GPUs run a frontier open weights model at FP8, on a node the operator owns or one hosted in its country.",
+    "80 GB GPU server": "80 GB GPUs, from one card on a site server up to a node of eight, run an open weights model at INT4, owned at the site or in the country.",
     "One inference card": "One 48 GB inference card, up to one server of eight, at the site or in the country. No frontier model is needed.",
     "No new compute": "The design runs on servers and software the operator already has. Nothing new is bought.",
 }
