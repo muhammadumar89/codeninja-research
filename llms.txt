@@ -236,6 +236,7 @@
 - [IT OT Segmentation: Proving the Plant Was Untouched, With Costs](https://codeatoms.ai/it-ot-segmentation/): IT OT segmentation proving the plant was untouched: one way out of the control network, one object model, a named operator signing off. Three US designs. Markdown: https://codeatoms.ai/it-ot-segmentation/index.md
 - [AI in Mining for US Critical Minerals: Three Designs You Own](https://codeatoms.ai/critical-minerals-ai/): AI in mining for US critical minerals: an underground coal mine, a tailings facility and a uranium mine on owned hardware, with costs and approvers. Markdown: https://codeatoms.ai/critical-minerals-ai/index.md
 - [ISR Uranium Mining: Wellfields on One Owned Model, With Costs](https://codeatoms.ai/isr-uranium-mining/): ISR uranium mining: injection and recovery wells, header houses and pumps on one owned object model, read only, a named operator approving. One US design. Markdown: https://codeatoms.ai/isr-uranium-mining/index.md
+- [Intermodal Dwell Time: Rail and Truck at the Port, on a Twin](https://codeatoms.ai/intermodal-dwell-time/): Intermodal dwell time: rail dwell ran 7.19 days against 3.18 for truck at San Pedro Bay in September 2026. Count it on a port twin you own. Markdown: https://codeatoms.ai/intermodal-dwell-time/index.md
 
 ## Sectors: questions answered
 

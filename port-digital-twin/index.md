@@ -54,7 +54,7 @@ The model is the part that can change. The design runs one open embedding model,
 
 ## Build this with us
 
-Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: [Build this with us](https://codeatoms.ai/co-build/maritime-and-ports/). A port twin runs on an [ontology](https://codeatoms.ai/ontologies/) of the port.
+Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: [Build this with us](https://codeatoms.ai/co-build/maritime-and-ports/). How long boxes wait before rail or truck: [intermodal dwell time at the port](https://codeatoms.ai/intermodal-dwell-time/). A port twin runs on an [ontology](https://codeatoms.ai/ontologies/) of the port.
 
 ## Questions
 

@@ -75,6 +75,8 @@ Every finding a responder confirms or rejects teaches it what a real sheen looks
 When a better model ships, the port swaps it in and keeps every lesson.
 How the object model and the record of every shift stay with the port while the model changes: [a port digital twin you own](https://codeatoms.ai/port-digital-twin/#memory).
 
+How long a box waits before it leaves by rail or by truck, and the records that explain the wait: [intermodal dwell time at the port](https://codeatoms.ai/intermodal-dwell-time/).
+
 So the system runs inside the port, air gapped where it needs to be, on open weight models and software it owns.
 
 ## The reference architecture
