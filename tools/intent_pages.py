@@ -21,6 +21,8 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /critical-minerals-ai/              "ai in mining" (US, 100 to 1K a month, low) and "critical minerals ai" (10 to 100, low, rising from zero year on year);
                                         read 19 Dec 2026, ep81; hub over the three US mining designs, roof and rib control told in full here
     /isr-uranium-mining/                "isr uranium mining" (US, 10 to 100 a month, low competition; read 19 Dec 2026, ep81); the design page holds "in situ recovery uranium"
+    /intermodal-dwell-time/             "intermodal dwell time", "rail dwell time port", "on dock rail" (US; Keyword Planner unread 21 Dec 2026, ep83, built on an
+                                        auto approved move from the port Shorts; PMSA September 2026 dwell figure cited)
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -380,9 +382,11 @@ PORT = {
         "channel and documents is lost in the change."]),
     "build_html": (f'<p class="ans">Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: '
                    f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
+                   f'How long boxes wait before rail or truck: <a href="{BASE}/intermodal-dwell-time/">intermodal dwell time at the port</a>. '
                    f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'),
     "build_md": (f"Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/). "
+                 f"How long boxes wait before rail or truck: [intermodal dwell time at the port]({BASE}/intermodal-dwell-time/). "
                  f"A port twin runs on an [ontology]({BASE}/ontologies/) of the port."),
     "steps": [
         ("Read what you already run.", "The Port Community System, the GIS estate, finance and real estate systems, an AIS feed, terminal and "
@@ -991,7 +995,26 @@ WATER = {
     "cards_head": "What it watches",
     "costs_intro": ("The cost lines from the design's Appendix A, in US dollars over three years. Lines the paper names by class and does not "
                     "size are named and left out of the totals."),
-    "about": ["water utility security", "OT security", "physical AI"],
+    "about": ["water utility security", "OT security", "physical AI", "gas utility cybersecurity"],
+    # ep83 (rd_moves 4e080c1c): "gas utility cybersecurity", "natural gas distribution cybersecurity", "gas SCADA security". Keyword Planner
+    # unread this run and no public volume figure found, so per the move's rule a gas section here, not a new page. Built only from the
+    # water-gas-control-defence-us At a glance, object model, model register, cost appendix and approvers. Revert: drop "extra" and the gas FAQ.
+    "extra": ("gas", "Gas distribution cybersecurity, at the regulator stations", [
+        "For a utility that also runs natural gas distribution, the published design watches the gas side through the gas pressure monitoring "
+        "system the utility already runs: inlet and outlet pressure, flow and setpoint bands at every city gate station and district regulator, "
+        "every minute, read only. The city gate regulator station and the district regulator station are two of the 16 typed objects on one "
+        "plant side object model, beside the water plant, the wastewater plant and their stations.",
+        "The pressure system never sees a command, a setpoint write or the person behind one, so the design watches the three doors into the "
+        "plant instead: the integrator's remote access connection, the engineering workstation and the cellular modems. Every command there is "
+        "held until it is a known thing, an allowed move and a yes from a named person, and every crossing and command is kept on a record that "
+        "lives at the plant.",
+        "Within one hour of an office outage the board receives a plain report: did the three services keep running, and did anyone reach a "
+        "pump, a chlorine feed or a gas regulator. The water, wastewater and gas superintendents and the general manager build and approve the "
+        "approval chains, operators on duty approve held commands, and the platform never writes to a controller; switched off, every plant "
+        "runs as it does today.",
+        "It runs on one 80 GB class GPU at the water plant with a warm spare, gpt-oss-120b and Nomic Embed Text v2 MoE, United States origin "
+        "open weights with nothing trained, for about 73,800 US dollars over three years to own against about 136,000 to rent two GPUs on the "
+        "deepest three year commitment."]),
     "build_html": (f'<p class="ans">Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: '
                    f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
                    f'Watch the problem in <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity against AI coded malware</a>. '
@@ -1046,6 +1069,10 @@ WATER = {
          "network and no write path toward any system of record, and no agent sends a control command or changes a work order or a permit "
          "report without a named approval. The water, wastewater and gas design never sits in the control loop and holds every command at the "
          "doors for a named person's yes."),
+        ("Does it cover natural gas distribution?",
+         "Yes, in the water, wastewater and gas design. It reads the gas pressure monitoring system at every city gate station and district "
+         "regulator every minute, read only, holds every command at the three doors into the plant for a named person's yes, and the board's "
+         "report within one hour of an office outage says whether anyone reached a gas regulator."),
         ("What does it cost to own?",
          "About 59,000 US dollars over three years for the server, two 48 GB cards, support and power (57,000 to 61,000), against about 104,000 "
          "to rent the same card class on the deepest three year commitment. For the water, wastewater and gas design, owning the two 80 GB cards "
@@ -1778,7 +1805,89 @@ ISRP = {
     ],
 }
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP]
+# ep83 (rd_moves 2c3f36d3): "intermodal dwell time", "rail dwell time port", "on dock rail". Built from the port-digital-twin-us
+# At a glance and object model plus one cited public figure: PMSA, San Pedro Bay Ports Container Dwell Times for September 2026,
+# released 15 Oct 2026 (rail dwell 7.19 days, up from 6.75 in August; local truck dwell 3.18 days, up from 2.95). The design names no
+# rail source, so the page says a rail feed would join the backbone as one more source, as build work. Revert: drop DWELL and its registry line.
+PMSA_URL = "https://www.pmsaship.com/maritime-insights-blog/san-pedro-bay-ports-container-dwell-times-for-september-2026"
+DWELL = {
+    "slug": "intermodal-dwell-time",
+    "query": "intermodal dwell time",
+    "title": "Intermodal Dwell Time: Rail and Truck at the Port, on a Twin",
+    "h1": "Intermodal dwell time at the port, on a twin you own",
+    "desc": ("Intermodal dwell time: rail dwell ran 7.19 days against 3.18 for truck at San Pedro Bay in September 2026. Count it on a port "
+             "twin you own."),
+    "lead": ("Intermodal dwell time is how long a container waits at the port before it leaves by rail or by truck. At the San Pedro Bay port "
+             "complex in Southern California, rail dwell averaged 7.19 days in September 2026 against 3.18 days for local truck dwell, by the "
+             "Pacific Merchant Shipping Association's count. The records that explain a wait, vessel calls, terminal assignments, gate in and "
+             "out times and cargo movement messages, already sit in the port's own systems, held apart. An owned port twin puts them on one "
+             "object model on the virtual machines the port already runs, never writes back, and leaves every decision to the people who make "
+             "it today."),
+    "designs": [PDT],
+    "cost_stat": ("No hardware", "runs on the port's existing virtual machines"),
+    "eyebrow": "Intermodal dwell time",
+    "how_h2": "How a port twin puts dwell on one record",
+    "how_intro": ("The published design follows six steps, from the movement records the port already holds to the decision a named person "
+                  "makes in their own system."),
+    "ro_intro": PORT["ro_intro"],
+    "money_intro": PORT["money_intro"],
+    "designs_intro": PORT["designs_intro"],
+    "cards_head": "What it joins",
+    "costs_intro": PORT["costs_intro"],
+    "about": ["rail dwell time", "on dock rail", "maritime ports", "port digital twin"],
+    "extra": ("rail", "Rail dwell against truck dwell", [
+        "In September 2026 rail dwell at the San Pedro Bay ports averaged 7.19 days, up from 6.75 days in August, and local truck dwell "
+        "averaged 3.18 days, up from 2.95 days, in the Pacific Merchant Shipping Association's monthly count released on 15 October 2026. "
+        "A container leaving by rail waited more than twice as long as one leaving by truck.",
+        "A monthly average says how long boxes waited across the complex. Which berth, which vessel call and which terminal assignment each "
+        "box waited behind sits in the records the port already holds: the Port Community System carries vessel calls, truck appointments, "
+        "gate in and out times, terminal assignments and cargo movement messages, and the terminal and gate systems extend that movement "
+        "detail.",
+        "In the published design those records arrive as timestamped facts that are never edited, on a backbone the port owns where any "
+        "record can be replayed, bound to one object model with the berth at its center. Whether a box leaves by on dock rail, near dock rail "
+        "or truck, a rail interchange feed would join that backbone as one more source through the same adapter families; that is the build "
+        "work we take on with you."]),
+    "extra_src": (f'Source: Pacific Merchant Shipping Association, <a href="{PMSA_URL}">San Pedro Bay Ports Container Dwell Times for September 2026</a>, '
+                  f'released 15 October 2026.',
+                  f"Source: Pacific Merchant Shipping Association, [San Pedro Bay Ports Container Dwell Times for September 2026]({PMSA_URL}), "
+                  f"released 15 October 2026."),
+    "build_html": (f'<p class="ans">Bring your berths, terminals, gates and the rail interchange behind them and we design and build the twin with you, on your servers: '
+                   f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
+                   f'The full design: <a href="{BASE}/port-digital-twin/">a port digital twin you own</a>. '
+                   f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'),
+    "build_md": (f"Bring your berths, terminals, gates and the rail interchange behind them and we design and build the twin with you, on your servers: "
+                 f"[Build this with us]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/). "
+                 f"The full design: [a port digital twin you own]({BASE}/port-digital-twin/). "
+                 f"A port twin runs on an [ontology]({BASE}/ontologies/) of the port."),
+    "steps": [
+        ("Read the movement records the port already holds.", "The Port Community System holds vessel calls, truck appointments, gate in and "
+         "out times, terminal assignments and cargo movement messages; the terminal and gate systems and an AIS feed extend it, and nothing "
+         "writes back.", [PDT]),
+        ("Keep every movement as a fact.", "Vessel movements, truck movements and port community system messages land as timestamped facts that "
+         "are never edited, on an open Kafka backbone the port owns, where any record can be replayed.", [PDT]),
+        ("Bind movements to the berth.", "Thirteen typed objects with the berth as the focal object, so a query that starts at a berth reaches "
+         "the vessel movements that touch it and the truck movements on the parcels around it.", [PDT]),
+        ("Project over what tenants run.", "A landlord port does not own the terminal operating systems, gate systems or crane controllers its "
+         "tenants run, so the twin replaces none of them and reads the movement records they share.", [PDT]),
+        ("Publish services the port runs itself.", "Every required capability arrives as one of ten services and seven surfaces the port "
+         "operates on its own, inside the continental United States.", [PDT]),
+        ("People decide in their own systems.", "The twin shows; pilots, berth planners, engineers and finance staff decide in their own "
+         "systems, and no system of record is replaced.", [PDT]),
+    ],
+    "rent_own": PORT["rent_own"],
+    "money": PORT["money"],
+    "cards": PORT["cards"],
+    "costs": PORT["costs"],
+    "faq": [
+        ("What is intermodal dwell time?", None),
+        ("How long was rail dwell at the San Pedro Bay ports?",
+         "7.19 days on average in September 2026, up from 6.75 days in August, against 3.18 days for local truck dwell, by the Pacific "
+         "Merchant Shipping Association's count released on 15 October 2026."),
+        ("What does a port twin cost?", PORT["faq"][1][1]),
+    ],
+}
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
@@ -1845,6 +1954,10 @@ def build(spec, by, today):
     ex = spec.get("extra")  # optional (id, h2, paragraphs) section before Worked designs (ep81); absent on every earlier spec
     extra_html = (f'<h2 id="{ex[0]}">{E(ex[1])}</h2>' + "".join(f'<p class="ans">{E(x)}</p>' for x in ex[2])) if ex else ""
     extra_md = ([f"## {ex[1]}", ""] + [x for p in ex[2] for x in (p, "")]) if ex else []
+    xs = spec.get("extra_src")  # optional (html, md) source line under the extra section (ep83): a cited public figure; absent on every earlier spec
+    if xs:
+        extra_html += f'<p class="src">{xs[0]}</p>'
+        extra_md += [xs[1], ""]
     build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
                    f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
                    f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')

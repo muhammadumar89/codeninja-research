@@ -59,6 +59,9 @@ INTENT = [
     ("isr-uranium-mining", "ISR uranium mining on AI you own",
      "injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs",
      ["mining"], ["in-situ-recovery-uranium-us"]),
+    ("intermodal-dwell-time", "Intermodal dwell time at the port, on a twin you own",
+     "rail dwell against truck dwell at a US port complex, and the vessel calls, terminal assignments and gate times that explain each wait on one owned object model, from one worked design",
+     ["maritime and ports"], ["port-digital-twin-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 
