@@ -15,3 +15,15 @@ A self-improving system is a system that measures its own output, finds where it
 
 - [Self-improving AI system](https://codeatoms.ai/self-improving-ai-system/): Praxis loop by loop
 - [PADI](https://codeatoms.ai/padi/): the benchmark
+
+## Own the memory, swap the model
+
+A self-improving system keeps two things apart: the model that reasons, and the memory it reasons over. The memory is the operation's own object model, its typed objects and links, and its decision record of who decided what, on which evidence. When a better open weight model ships, it is swapped in over the same object model and the same record, so nothing the operation has learned is lost in the change.
+
+Three published designs keep that record with the operator:
+
+- [Wayside bearing watch on a US freight railroad](https://codeatoms.ai/wayside-bearing-watch-us/): The decision record is one of the 14 typed objects the design keeps itself. Every set out and slow order passes a dispatcher's approval, and nothing is trained, fine tuned or distilled, so gpt-oss-120b and Chronos-2 can be replaced while the record stays.
+- [Wildfire ignition risk at a US distribution cooperative](https://codeatoms.ai/wildfire-risk-distribution-us/): Every public safety power shutoff recommendation becomes a decision record a named operator approves or declines, on an object model of 14 typed objects and 12 links, with the open weight reasoning model self hosted on the cooperative's own hardware.
+- [Wellfield control and defense at a US uranium mine](https://codeatoms.ai/in-situ-recovery-uranium-us/): A write once record of every command attempt is one of 16 typed objects, each anchored in one system of record. Three open weight models run on the mine's own hardware with nothing trained, fine tuned or distilled.
+
+Because nothing is trained into the weights, what the system learns lives in the context: the object model, the rules and the record. That is the part a self-improving system owns, and the part that carries over to the next model.

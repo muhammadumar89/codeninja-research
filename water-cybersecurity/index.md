@@ -72,6 +72,8 @@ It runs on one 80 GB class GPU at the water plant with a warm spare, gpt-oss-120
 
 Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch the problem in [water utility cybersecurity against AI coded malware](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/). The same pattern across power, pipelines, rail, ports and plants: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/). Water cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
+Watch the simulation: [water utility cybersecurity, proving the plant was untouched, simulated in Praxis](https://www.youtube.com/watch?v=fCctEmeoSDM).
+
 ## Questions
 
 **What does water cybersecurity take?** Water cybersecurity means keeping a utility's control network segregated, so nothing reached through the enterprise side can send it a command, while every alarm still ties to the pump, station and pressure zone behind it. In the published design an owned system reads the control network only through a hardware data diode, holds no credentials in it and no write path toward any system of record, runs on two 48 GB cards in the utility's own server room for about 59,000 US dollars over three years, and a named operator, engineer or compliance manager decides. In the second, for a utility running water, wastewater and gas, every command at the three doors into the plant is held until a named person says yes, on one 80 GB class GPU with a warm spare at the water plant for about 73,800 US dollars.

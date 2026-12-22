@@ -56,6 +56,8 @@ The model is the part that can change. The design runs one open embedding model,
 
 Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: [Build this with us](https://codeatoms.ai/co-build/maritime-and-ports/). How long boxes wait before rail or truck: [intermodal dwell time at the port](https://codeatoms.ai/intermodal-dwell-time/). A port twin runs on an [ontology](https://codeatoms.ai/ontologies/) of the port.
 
+The same port, in the American Stack: [American Stack: ports](https://americanstack.ai/american-sovereign-ai/ports/).
+
 ## Questions
 
 **What is a port digital twin?** A port digital twin binds the port's operational systems, live sensor feeds and finance records into one governed model of its berths, channel, vessel and truck movements, parcels and documents, so land, water and money show in one picture. An owned twin runs on the virtual machines the port already operates inside the continental United States, reads every system of record without writing back, and leaves every decision to the pilots, berth planners, engineers and finance staff in their own systems.

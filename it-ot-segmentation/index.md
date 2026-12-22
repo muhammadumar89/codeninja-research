@@ -72,6 +72,8 @@ IT OT segmentation keeps the office network and the plant controls apart, so an 
 
 Bring your control network, the systems behind it and the person who signs off, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch the problem: [a utility office outage and proving the plant was untouched](https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/). Related pages: [water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/), [OT incident response you own](https://codeatoms.ai/ot-incident-response/) and [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/). IT OT segmentation is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
 
+Watch the simulation: [proving the plant was untouched after an office outage, simulated in Praxis](https://www.youtube.com/watch?v=fCctEmeoSDM).
+
 ## Questions
 
 **What does IT OT segmentation take?** IT OT segmentation keeps the office network and the plant controls apart, so an outage or an intruder on the office side cannot reach a pump, a valve or a relay, and the utility can prove afterwards that the plant was untouched. In the three published designs, two US water utilities (one also running wastewater and gas) and a US electric utility, an owned system reads the control network only one way, holds no credentials and no write path inside it, keeps every alarm, device and alert on one object model as it happens, and a named operator or analyst signs off.
