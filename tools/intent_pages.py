@@ -384,11 +384,13 @@ PORT = {
     "build_html": (f'<p class="ans">Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: '
                    f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
                    f'How long boxes wait before rail or truck: <a href="{BASE}/intermodal-dwell-time/">intermodal dwell time at the port</a>. '
-                   f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'),
+                   f'A port twin runs on an <a href="{BASE}/ontologies/">ontology</a> of the port.</p>'
+                   f'<p class="ans">The same port, in the American Stack: <a href="https://americanstack.ai/american-sovereign-ai/ports/">American Stack: ports</a>.</p>'),
     "build_md": (f"Bring your berths, channel and the systems behind them and we design and build the twin with you, on your servers: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['maritime and ports'][0]}/). "
                  f"How long boxes wait before rail or truck: [intermodal dwell time at the port]({BASE}/intermodal-dwell-time/). "
-                 f"A port twin runs on an [ontology]({BASE}/ontologies/) of the port."),
+                 f"A port twin runs on an [ontology]({BASE}/ontologies/) of the port."
+                 f"\n\nThe same port, in the American Stack: [American Stack: ports](https://americanstack.ai/american-sovereign-ai/ports/)."),
     "steps": [
         ("Read what you already run.", "The Port Community System, the GIS estate, finance and real estate systems, an AIS feed, terminal and "
          "gate systems, up to five environmental sensor feeds, pilot navigation software and the document store enter through three adapter "
@@ -955,6 +957,8 @@ CICS = {
 
 # ep82 (20 Dec 2026): the water, wastewater and gas control defence design joins /water-cybersecurity/ and /it-ot-segmentation/.
 WGC = "water-gas-control-defence-us"
+# ep84 (rd_moves d6f51c10): the Praxis simulation video, public on @codeninjaatoms; a plain link, no embed. Revert: drop the two "Watch the simulation" lines.
+YT_WATER = "https://www.youtube.com/watch?v=fCctEmeoSDM"
 WGC_CARD = ("A municipal utility running water, wastewater and gas from one office, with about sixty people and no security staff",
             "Every crossing of the office to plant line and every command at the three doors, held until it is a known thing, an allowed move and a yes from a named person, from eleven systems read only plus passive taps; the board's plain report within one hour of an office outage",
             "gpt-oss-120b as the work surface for the briefs, approval chains and held command review; Nomic Embed Text v2 MoE for retrieval; United States origin weights, nothing trained",
@@ -1022,12 +1026,14 @@ WATER = {
                    f'<a href="{BASE}/co-build/{COBUILD["energy and utilities"][0]}/">Build this with us</a>. '
                    f'Watch the problem in <a href="{BASE}/blog/water-utility-cybersecurity-ai-coded-malware/">water utility cybersecurity against AI coded malware</a>. '
                    f'The same pattern across power, pipelines, rail, ports and plants: <a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a>. '
-                   f'Water cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+                   f'Water cybersecurity runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'
+                   f'<p class="ans">Watch the simulation: <a href="{YT_WATER}">water utility cybersecurity, proving the plant was untouched, simulated in Praxis</a>.</p>'),
     "build_md": (f"Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
                  f"Watch the problem in [water utility cybersecurity against AI coded malware]({BASE}/blog/water-utility-cybersecurity-ai-coded-malware/). "
                  f"The same pattern across power, pipelines, rail, ports and plants: [critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/). "
-                 f"Water cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+                 f"Water cybersecurity runs on a [physical AI]({BASE}/physical-ai/) system you own."
+                 f"\n\nWatch the simulation: [water utility cybersecurity, proving the plant was untouched, simulated in Praxis]({YT_WATER})."),
     "steps": [
         ("Read the control network one way.", "The historian is read only through a mirror in the demilitarized zone behind a hardware data "
          "diode, which makes the read a physical property of the link that cannot be misconfigured into a write. Only telemetry crosses: tag "
@@ -1545,7 +1551,8 @@ ITOT = {
                    f'<a href="{BASE}/scada-security/">SCADA security you own</a>, '
                    f'<a href="{BASE}/ot-incident-response/">OT incident response you own</a> and '
                    f'<a href="{BASE}/critical-infrastructure-cybersecurity/">critical infrastructure cybersecurity you own</a>. '
-                   f'IT OT segmentation is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+                   f'IT OT segmentation is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'
+                   f'<p class="ans">Watch the simulation: <a href="{YT_WATER}">proving the plant was untouched after an office outage, simulated in Praxis</a>.</p>'),
     "build_md": (f"Bring your control network, the systems behind it and the person who signs off, and we design and build the owned system with you, on your hardware: "
                  f"[Build this with us]({BASE}/co-build/{COBUILD['energy and utilities'][0]}/). "
                  f"Watch the problem: [a utility office outage and proving the plant was untouched]({BASE}/blog/water-utility-cyber-outage-proving-plant-untouched/). "
@@ -1553,7 +1560,8 @@ ITOT = {
                  f"[SCADA security you own]({BASE}/scada-security/), "
                  f"[OT incident response you own]({BASE}/ot-incident-response/) and "
                  f"[critical infrastructure cybersecurity you own]({BASE}/critical-infrastructure-cybersecurity/). "
-                 f"IT OT segmentation is one part of [industrial AI]({BASE}/industrial-ai/)."),
+                 f"IT OT segmentation is one part of [industrial AI]({BASE}/industrial-ai/)."
+                 f"\n\nWatch the simulation: [proving the plant was untouched after an office outage, simulated in Praxis]({YT_WATER})."),
     "steps": [
         ("Keep the control network segregated.", "The water utility keeps its control network segregated from its enterprise systems, the "
          "direction state utility regulators have formalized in published cybersecurity baselines. The electric utility writes nothing into an "

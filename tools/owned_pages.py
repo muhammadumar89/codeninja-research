@@ -191,6 +191,33 @@ def ontologies(ds, today):
     return no
 
 
+# ep84 (rd_moves a2751cf5): "Own the memory, swap the model", below the first screen (title, H1 and lead unchanged; the page ranks 2 to 3).
+# Built only from three published At a glance tables. Revert: drop MEMORY_HTML and MEMORY_MD from self_improving_systems().
+MEM_INTRO = ("A self-improving system keeps two things apart: the model that reasons, and the memory it reasons over. The memory is the "
+             "operation's own object model, its typed objects and links, and its decision record of who decided what, on which evidence. "
+             "When a better open weight model ships, it is swapped in over the same object model and the same record, so nothing the "
+             "operation has learned is lost in the change.")
+MEM_DESIGNS = [
+    ("wayside-bearing-watch-us", "Wayside bearing watch on a US freight railroad",
+     "The decision record is one of the 14 typed objects the design keeps itself. Every set out and slow order passes a dispatcher's "
+     "approval, and nothing is trained, fine tuned or distilled, so gpt-oss-120b and Chronos-2 can be replaced while the record stays."),
+    ("wildfire-risk-distribution-us", "Wildfire ignition risk at a US distribution cooperative",
+     "Every public safety power shutoff recommendation becomes a decision record a named operator approves or declines, on an object "
+     "model of 14 typed objects and 12 links, with the open weight reasoning model self hosted on the cooperative's own hardware."),
+    ("in-situ-recovery-uranium-us", "Wellfield control and defense at a US uranium mine",
+     "A write once record of every command attempt is one of 16 typed objects, each anchored in one system of record. Three open weight "
+     "models run on the mine's own hardware with nothing trained, fine tuned or distilled."),
+]
+MEM_CLOSE = ("Because nothing is trained into the weights, what the system learns lives in the context: the object model, the rules and the "
+             "record. That is the part a self-improving system owns, and the part that carries over to the next model.")
+MEMORY_HTML = ('<h2 id="memory">Own the memory, swap the model</h2>' + f'<p class="ans">{E(MEM_INTRO)}</p>'
+               + '<p class="ans">Three published designs keep that record with the operator:</p><ul class="ans">'
+               + "".join(f'<li><a href="{BASE}/{p}/"><strong>{E(t)}</strong></a>: {E(w)}</li>' for p, t, w in MEM_DESIGNS) + "</ul>"
+               + f'<p class="ans">{E(MEM_CLOSE)}</p>')
+MEMORY_MD = (["## Own the memory, swap the model", "", MEM_INTRO, "", "Three published designs keep that record with the operator:", ""]
+             + [f"- [{t}]({BASE}/{p}/): {w}" for p, t, w in MEM_DESIGNS] + ["", MEM_CLOSE])
+
+
 def self_improving_systems(ds, today):
     import padi
     j = padi.load()
@@ -219,6 +246,7 @@ def self_improving_systems(ds, today):
               f'The results, the blind evaluation and the {n} designs it produced are on one page.</p>'
             + steps([(RSI, "Self-improving AI system", "Praxis measured RSI loop by RSI loop, and what it produced"),
                      (f"padi", "PADI", "the benchmark, its tasks by industry and its limitations")])
+            + MEMORY_HTML
             + src(SIS, today))
     title = "Self-improving systems: how they work, and one measured in the open"
     desc = "Self-improving systems measure their output, find gaps and improve their context. How they work, what makes them safe, and one measured in the open."
@@ -227,6 +255,7 @@ def self_improving_systems(ds, today):
     md = md_head("Self-improving systems", SIS, answer)
     md += ["## How self-improving systems work", ""] + [f"{i}. **{a}** {b}" for i, (a, b) in enumerate(WORKS, 1)] + [""]
     md += steps_md([(RSI, "Self-improving AI system", "Praxis loop by loop"), ("padi", "PADI", "the benchmark")])
+    md += [""] + MEMORY_MD
     write(SIS, title, desc, body, ld, md)
     return loops
 
