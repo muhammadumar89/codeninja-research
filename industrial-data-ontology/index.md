@@ -4,23 +4,23 @@ Canonical: https://codeatoms.ai/industrial-data-ontology/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 50 industrial data ontologies, one per real operation across 13 sectors in the United States (25), Saudi Arabia (13), Pakistan (11), Germany (1): 735 objects, 2438 properties and 635 links, 648 of the 735 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
+An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 51 industrial data ontologies, one per real operation across 13 sectors in the United States (26), Saudi Arabia (13), Pakistan (11), Germany (1): 750 objects, 2477 properties and 647 links, 663 of the 750 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
 
 Looking for the standard? Industrial Data Ontology (IDO) is also the name of ISO 23726-3, the OWL 2 upper ontology from the POSC Caesar Association that began as ISO 15926 part 14; it classes objects in general, and the models here name the objects one operation actually runs on. See the section ISO 15926 and the Industrial Data Ontology (IDO) below.
 
-All 735 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
+All 750 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
 
 ## What an industrial data ontology holds
 
 | Kind | Objects | What it is | Examples from the published models |
 |---|---|---|---|
-| record | 207 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
-| asset | 181 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
-| event | 103 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
+| record | 210 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
+| asset | 185 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
+| event | 105 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
 | site | 55 | a place the operation runs: a station, a field, a centre | Compressor Station, Wellfield, Section |
-| actor | 50 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Operator on Duty, Mechanical desk controller |
-| measure | 40 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
-| document | 38 | a report, letter or dataset the operation keeps | QA/QC Accuracy Report, Shift log entry, Agent draft |
+| actor | 54 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Operator on Duty, Mechanical desk controller |
+| measure | 41 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
+| document | 39 | a report, letter or dataset the operation keeps | QA/QC Accuracy Report, Shift log entry, Agent draft |
 | person | 27 | a named job a person holds: the one who reads, decides or approves | Shift Lead, Instrumentation Technician, Worker |
 | system | 17 | a software or control system the model names as an object in its own right | HVDC Transmission System, Edge Gateway, Data Source Connection |
 | material | 16 | stock that moves through the operation: parts, wafers, containers | Consignment, Spare part, Wafer |
@@ -30,11 +30,11 @@ All 735 objects as one table: objects.jsonl in https://huggingface.co/datasets/C
 
 | Part | What it is | In the published models |
 |---|---|---|
-| Object | one thing the operation tracks, with a kind | 735 objects across 50 models |
-| Properties | what the operation records about the object | 2438 properties |
-| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 648 of 735 objects name one |
-| Status vocabulary | the fixed values the object's state can take | 175 of 735 objects carry one |
-| Typed links | typed relations to other objects in the same model | 635 links, 611 of them named |
+| Object | one thing the operation tracks, with a kind | 750 objects across 51 models |
+| Properties | what the operation records about the object | 2477 properties |
+| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 663 of 750 objects name one |
+| Status vocabulary | the fixed values the object's state can take | 177 of 750 objects carry one |
+| Typed links | typed relations to other objects in the same model | 647 links, 623 of them named |
 
 ## ISO 15926 and the Industrial Data Ontology (IDO)
 
@@ -44,6 +44,7 @@ Searchers for this term often mean the Industrial Data Ontology (IDO), a W3C OWL
 
 | Design | Sector | Country | Objects | Links | Anchored | JSON | DOI |
 |---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States](https://codeatoms.ai/passing-vessel-safety-us/) | maritime and ports | United States | 15 | 12 | 15 of 15 | https://codeatoms.ai/passing-vessel-safety-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) | healthcare | United States | 15 | 11 | 15 of 15 | https://codeatoms.ai/hospital-imaging-defence-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) | energy and utilities | United States | 16 | 12 | 16 of 16 | https://codeatoms.ai/water-gas-control-defence-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Wellfield Control and Defense at an In Situ Recovery Uranium Mine in the United States](https://codeatoms.ai/in-situ-recovery-uranium-us/) | mining | United States | 16 | 14 | 16 of 16 | https://codeatoms.ai/in-situ-recovery-uranium-us/ontology/objects.json |  |

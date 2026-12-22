@@ -1,0 +1,1 @@
+The three phases and their gates, and coverage of the 3 requirements across them.

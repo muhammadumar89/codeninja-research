@@ -1,0 +1,279 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States",
+  "url": "https://codeatoms.ai/passing-vessel-safety-us/",
+  "doi": ""
+ },
+ "sector": "maritime and ports",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: a public river port in the United States with a string of wharves along a busy river berthing river cruise vessels, excursion boats, barges, break bulk ships and tank barge fleets, thousands of ship and tow movements a month, a harbor master, deputy harbor masters, wharf supervisors, a safety and emergency manager and a small IT team, reading ten sources and writing only into the emergency notification and maintenance systems",
+ "source": "chapter 5 of the paper (the fifteen objects in 5.1, the human loop in 5.2, the passing ship record in 5.3), the properties and the twelve labelled typed links of Figure 4, and the anchors of Table 8 with the three actor rows it left out (harbor master, wharf supervisor, safety and emergency manager, from 5.1 and Figure 4); status vocabularies are from 5.3 and 9.1; properties the figure truncates are left out",
+ "objects": [
+  {
+   "id": "passing-ship",
+   "label": "Passing ship",
+   "kind": "asset",
+   "anchored_in": "The port's own vessel traffic receivers (the vessel traffic picture)",
+   "properties": [
+    "MMSI",
+    "Length in feet",
+    "Speed over ground in knots",
+    "Heading",
+    "Rate of turn",
+    "Position fix every two to ten seconds",
+    "Closest point of approach to each moored vessel",
+    "Time it could reach each wharf"
+   ],
+   "status_vocabulary": [
+    "Clear of the wharves",
+    "Within the quarter mile watch",
+    "Alarm raised",
+    "Past and clear"
+   ],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "could reach"
+    },
+    {
+     "to": "wharf-supervisor",
+     "label": "alarms"
+    }
+   ]
+  },
+  {
+   "id": "moored-vessel",
+   "label": "Moored vessel",
+   "kind": "asset",
+   "anchored_in": "The berth management system",
+   "properties": [
+    "Vessel name",
+    "Length",
+    "People aboard as declared"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "alongside"
+    }
+   ]
+  },
+  {
+   "id": "wharf",
+   "label": "Wharf",
+   "kind": "asset",
+   "anchored_in": "The berth management system",
+   "properties": [
+    "Wharf number",
+    "Fenders",
+    "Mooring points"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf-supervisor",
+     "label": "supervised by"
+    }
+   ]
+  },
+  {
+   "id": "fender-mooring-point-or-gangway",
+   "label": "Fender, mooring point or gangway",
+   "kind": "asset",
+   "anchored_in": "The port's maintenance system",
+   "properties": [
+    "Wharf",
+    "Last inspection date"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "fitted at"
+    }
+   ]
+  },
+  {
+   "id": "radio-call-log-entry",
+   "label": "Radio call log entry",
+   "kind": "record",
+   "anchored_in": "The hand logged radio log in the harbor master's office, beside the machine transcript",
+   "properties": [
+    "Channel (bridge to bridge working channel or port channel)"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "passing-ship-alarm",
+     "label": "flags into"
+    }
+   ]
+  },
+  {
+   "id": "close-pass-record",
+   "label": "Close pass record",
+   "kind": "record",
+   "anchored_in": "The passing ship watch record store",
+   "properties": [
+    "Ship",
+    "Wharf",
+    "Closest point of approach"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "counts against"
+    }
+   ]
+  },
+  {
+   "id": "work-order",
+   "label": "Work order",
+   "kind": "record",
+   "anchored_in": "The port's maintenance system",
+   "properties": [
+    "Opened after (a strike or a close pass)"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "opened for"
+    }
+   ]
+  },
+  {
+   "id": "passing-ship-alarm",
+   "label": "Passing ship alarm",
+   "kind": "event",
+   "anchored_in": "The passing ship watch record store (append only)",
+   "properties": [
+    "Time of first sign",
+    "Time alarm raised"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "protective-move",
+     "label": "spawns"
+    }
+   ]
+  },
+  {
+   "id": "protective-move",
+   "label": "Protective move",
+   "kind": "event",
+   "anchored_in": "The passing ship watch record store",
+   "properties": [
+    "Actor (agent acting alone, or the named person)"
+   ],
+   "status_vocabulary": [
+    "Taken",
+    "Waiting on a name"
+   ],
+   "links": []
+  },
+  {
+   "id": "morning-brief",
+   "label": "Morning brief",
+   "kind": "document",
+   "anchored_in": "The passing ship watch record store",
+   "properties": [
+    "Date",
+    "Every close pass",
+    "Every alarm"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "alarm-threshold",
+     "label": "reports against"
+    }
+   ]
+  },
+  {
+   "id": "alarm-threshold",
+   "label": "Alarm threshold",
+   "kind": "measure",
+   "anchored_in": "The passing ship watch record store",
+   "properties": [
+    "Parameter",
+    "Value",
+    "Last changed by",
+    "Change reason"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "harbor-master",
+   "label": "Harbor master",
+   "kind": "actor",
+   "anchored_in": "The port's own accounts",
+   "properties": [
+    "Name",
+    "Authority to close and reopen a wharf"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wharf",
+     "label": "closes"
+    }
+   ]
+  },
+  {
+   "id": "deputy-harbor-master",
+   "label": "Deputy harbor master",
+   "kind": "actor",
+   "anchored_in": "The port's own accounts",
+   "properties": [
+    "Name",
+    "On duty shift"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "wharf-supervisor",
+   "label": "Wharf supervisor",
+   "kind": "actor",
+   "anchored_in": "The port's own accounts",
+   "properties": [
+    "Name",
+    "Wharves supervised"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "work-order",
+     "label": "stops"
+    }
+   ]
+  },
+  {
+   "id": "safety-and-emergency-manager",
+   "label": "Safety and emergency manager",
+   "kind": "actor",
+   "anchored_in": "The port's own accounts",
+   "properties": [
+    "Name",
+    "Sole authority to change alarm thresholds"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  }
+ ],
+ "write_paths": [
+  "the integration adapter tier, read only against every system of record",
+  "granted write into the emergency notification system: the wharf public address and the evacuation text, the only moves the agents take on their own",
+  "granted write into the maintenance system: work orders after a strike or close pass",
+  "the calls to the federal vessel traffic service and the fire department, prepared by the agents and placed on a deputy harbor master's one touch approval"
+ ],
+ "human_loop": "the deputy harbor master approves the outside calls, the safety and emergency manager alone changes alarm thresholds, and the harbor master alone closes and reopens a wharf; every alarm, decision and protective move is kept in an append only record and briefed to the harbor master every morning"
+}

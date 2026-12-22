@@ -4,7 +4,27 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 50 published industrial ontology examples, 735 objects and 635 links in all, one per real operation across 13 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 51 published industrial ontology examples, 750 objects and 647 links in all, one per real operation across 13 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States (maritime and ports, United States)
+
+Design: https://codeatoms.ai/passing-vessel-safety-us/ · JSON: https://codeatoms.ai/passing-vessel-safety-us/ontology/objects.json
+
+- Passing ship (asset, in The port's own vessel traffic receivers (the vessel traffic picture))
+- Moored vessel (asset, in The berth management system)
+- Wharf (asset, in The berth management system)
+- Fender, mooring point or gangway (asset, in The port's maintenance system)
+- Radio call log entry (record, in The hand logged radio log in the harbor master's office, beside the machine transcript)
+- Close pass record (record, in The passing ship watch record store)
+- Work order (record, in The port's maintenance system)
+- Passing ship alarm (event, in The passing ship watch record store (append only))
+- Protective move (event, in The passing ship watch record store)
+- Morning brief (document, in The passing ship watch record store)
+- Alarm threshold (measure, in The passing ship watch record store)
+- Harbor master (actor, in The port's own accounts)
+- Deputy harbor master (actor, in The port's own accounts)
+- Wharf supervisor (actor, in The port's own accounts)
+- Safety and emergency manager (actor, in The port's own accounts)
 
 ## Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States (healthcare, United States)
 

@@ -14,6 +14,7 @@ Recommended path: start from the nearest published maritime and ports design; we
 - [Industrial Ontology Examples: A Port Equipment and Berth Object Model in Saudi Arabia](https://codeatoms.ai/port-equipment-berth-ontology-saudi-arabia/) (Saudi Arabia): 16 objects, 4 models, DOI https://doi.org/10.5281/zenodo.24048525
 - [Terminal Pulse: Predicted Truck Turn Time and Live Yard Sight for a Container Terminal](https://codeatoms.ai/truck-turn-container-terminal-us/) (United States): 12 objects, 4 models, DOI https://doi.org/10.5281/zenodo.23159331
 - [Port Twin: One Governed Digital Twin for Every Asset, Feed and Dollar](https://codeatoms.ai/port-digital-twin-us/) (United States): 13 objects, 1 models, DOI https://doi.org/10.5281/zenodo.23126431
+- [Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States](https://codeatoms.ai/passing-vessel-safety-us/) (United States): 15 objects, 5 models
 - Praxis, the platform every design is made on: https://codeatoms.ai/praxis/
 - Hyper Ontology, which stands an object model up over the operator's own systems: https://codeatoms.ai/hyper-ontology/
 
@@ -43,7 +44,7 @@ That is your rule, not ours. Every published design is sovereign by default: ope
 
 ### Is there already a maritime and ports design to read?
 
-Yes. 4 published maritime and ports reference architectures in Germany, Saudi Arabia and the United States, each with a DOI, an object model and a cost appendix.
+Yes. 5 published maritime and ports reference architectures in Germany, Saudi Arabia and the United States, each with a DOI, an object model and a cost appendix.
 
 Ask to co-build: https://codeatoms.ai/co-build/maritime-and-ports/#ask
 Every sector: https://codeatoms.ai/co-build/

@@ -5,14 +5,14 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 We publish the design. You bring the operation. Together they become an object model your systems can run on.
 
-50 reference architectures are published so far, across 13 of the 14 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
+51 reference architectures are published so far, across 13 of the 14 sectors on the grid, in the United States, Saudi Arabia, Pakistan and Germany.
 
 ## Problems we solve
 
 - [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
 - [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/): how utility evidence is assembled from systems already running, with two worked designs and costs.
 - [FSMA 204 compliance records you own](https://codeatoms.ai/fsma-204-compliance/): lot tracing records within 24 hours, from one worked cold chain design with costs.
-- [A port digital twin you own](https://codeatoms.ai/port-digital-twin/): one governed twin of berths, channel, parcels and documents on the port's own servers.
+- [A port digital twin you own](https://codeatoms.ai/port-digital-twin/): one governed twin of berths, channel, parcels and documents on the port's own servers, and a passing ship watch over the wharves, from two worked designs.
 - [Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from two worked freight rail designs with costs.
 - [Tailings monitoring you own](https://codeatoms.ai/tailings-monitoring/): one story per embankment section from instruments, radar surveys and inspections, from one worked mining design with costs.
 - [Pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/): passive OT monitoring, a one way diode out of each station and security directive evidence, from one worked gas transmission design with costs.
@@ -35,7 +35,7 @@ Consulting firms that serve plants in the United States build with us too: [cons
 - [Mining](https://codeatoms.ai/co-build/mining/): first design open
 - [Discrete manufacturing and automotive](https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/): first design open
 - [Energy and utilities](https://codeatoms.ai/co-build/energy-and-utilities/): 9 published designs
-- [Maritime and ports](https://codeatoms.ai/co-build/maritime-and-ports/): 4 published designs
+- [Maritime and ports](https://codeatoms.ai/co-build/maritime-and-ports/): 5 published designs
 - [Rail transport](https://codeatoms.ai/co-build/rail-transport/): first design open
 - [Aviation manufacturing](https://codeatoms.ai/co-build/aviation-manufacturing/): 3 published designs
 - [Defense and intelligence](https://codeatoms.ai/co-build/defense-and-intelligence/): first design open

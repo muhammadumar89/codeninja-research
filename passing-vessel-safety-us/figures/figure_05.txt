@@ -1,0 +1,1 @@
+The named systems (the hand logged radio log travels with the marine radio channels), the adapter path each one takes, and the object model they all map into.
