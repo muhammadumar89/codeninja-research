@@ -162,6 +162,7 @@
 
 ## Engineering blog
 
+- [Hospital Cybersecurity: North Carolina Hospital Back on Paper After a Cyber Incident](https://codeatoms.ai/blog/hospital-cybersecurity-back-on-paper-after-cyber-incident/): A week after a cybersecurity incident on Dec 14, Dosher Memorial Hospital in Southport, North Carolina is still on downtime procedures. A hospital that keeps every device, login and order on an ontology it owns can prove which machines are clean and bring them back first, one approval from a named manager at a time. By Muhammad Umar, 2026-12-21. Markdown: https://codeatoms.ai/blog/hospital-cybersecurity-back-on-paper-after-cyber-incident/index.md
 - [Water Utility Cybersecurity: Kentucky Outage and Proving the Plant Was Untouched](https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/): On Dec 13, Paintsville Utilities in eastern Kentucky found a catastrophic outage of its computer systems, and two days later called it a cybersecurity incident. The water and gas kept flowing. An AI the utility owns puts every pump, valve, meter and command on one ontology, so a command that does not match what the pipes are doing shows up at once, and a named operator signs off on each action. By Muhammad Umar, 2026-12-17. Markdown: https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/index.md
 - [Medical Imaging Cybersecurity: When AI Driven Intrusions Reach the Imaging Center](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/): On Dec 11, RadNet told the SEC it faces a rise in AI driven intrusion attempts, after three cyber incidents since October. An AI the imaging center owns puts every scanner, server, login and order on one ontology, checks every request against what the scanners are actually doing, and a named radiology manager approves every action. By Muhammad Umar, 2026-12-16. Markdown: https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/index.md
 - [Uranium Mine Cyberattack: Why Backups Are Not Enough for OT Security](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/): On Nov 20, a cyber attack hit the control systems of a uranium mine in Wyoming, and the operator shut the whole mine down. A backup brings the software back, not what the mine learned. An AI the mine owns keeps every well, pump and command on one ontology, remembers every attempt, and a named engineer approves every change. By Muhammad Umar, 2026-12-15. Markdown: https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/index.md
@@ -257,13 +258,3 @@
 - [Physical AI for semiconductors](https://codeatoms.ai/sectors/semiconductors/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/semiconductors/index.md
 - [Physical AI for supply chain and logistics](https://codeatoms.ai/sectors/supply-chain-and-logistics/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/supply-chain-and-logistics/index.md
 - [Physical AI for warehousing and intralogistics](https://codeatoms.ai/sectors/warehousing-and-intralogistics/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/warehousing-and-intralogistics/index.md
-
-<!--full-->
-## Full text
-
-- [llms-full.txt](https://codeatoms.ai/llms-full.txt): every paper on the site in one Markdown file
-- Each design page also has a Markdown copy at its address plus `index.md`, for example https://codeatoms.ai/wildfire-risk-distribution-us/index.md
-- [About CodeNinja Atoms](https://codeatoms.ai/about/): mission and executive leadership
-- [Contact](https://codeatoms.ai/contact/): talk to the CodeNinja team, one short form answered by email
-- [Infinity Founders](https://codeatoms.ai/infinity-founders/): build your forward deployed engineering company for physical AI on CodeNinja Atoms; talk to us at https://codeatoms.ai/infinity-founders/talk-to-us/
-<!--/full-->
