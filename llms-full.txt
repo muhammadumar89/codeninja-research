@@ -7132,6 +7132,8 @@ We publish the design. You bring the operation. Together they become an object m
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 
+Not sure where your control network stands? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.
+
 ## Sectors
 
 - [Mining](https://codeatoms.ai/co-build/mining/): first design open
@@ -9419,6 +9421,8 @@ Bring your control networks and the systems behind them and we design and build 
 Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/), [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/), [pipeline cybersecurity](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/), [railway cybersecurity](https://codeatoms.ai/blog/railway-cybersecurity-ot-you-cannot-patch/), [port cyber defense](https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/), [factory cybersecurity](https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/) and [a uranium mine cyberattack](https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/). Related pages: [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/), [pipeline cybersecurity you own](https://codeatoms.ai/pipeline-cybersecurity/), [water cybersecurity you own](https://codeatoms.ai/water-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/), [OT incident response you own](https://codeatoms.ai/ot-incident-response/), [mining cybersecurity you own](https://codeatoms.ai/mining-cybersecurity/) and [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/).
 
 For imaging centers and other healthcare operators, watch the problem in [medical imaging cybersecurity](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/), read the published design for an outpatient imaging group, which keeps every center reading through an intrusion and tells a fault from an attack in five minutes: [medical device cybersecurity you own](https://codeatoms.ai/medical-device-cybersecurity/), and [build it with us for healthcare](https://codeatoms.ai/co-build/healthcare/).
+
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
 
 ## Questions
 
@@ -18784,6 +18788,8 @@ Medical device cybersecurity at a provider means knowing, under pressure, which 
 
 Bring your scanners, your PACS and the systems behind them, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/healthcare/). Watch the problem: [medical imaging cybersecurity when AI driven intrusions reach the imaging center](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Medical device cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What is medical device cybersecurity for an imaging center?** Medical device cybersecurity at a provider means knowing, under pressure, which scanners, worklists and studies an intruder touched, which centers can keep scanning safely, and whether a scanner that stops sending images is a fault or an attack. In the published design for a US outpatient imaging group, an owned system joins the nine systems the group already runs into one object model on its own server, reads scanner service logs and archive arrival feeds one way through a hardware data diode, answers fault or attack within five minutes, and holds every change to a scanner, a worklist, the interface server or an account until a named person says yes.
@@ -20450,6 +20456,8 @@ OT incident response means answering three questions fast: which machine an intr
 ## Build this with us
 
 Bring your control networks and the systems that already log them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/) for utilities, or build it with us for [manufacturing](https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/). Watch the problem: [farm equipment cybersecurity, what an intruder touched](https://codeatoms.ai/blog/farm-equipment-cybersecurity-what-an-intruder-touched/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/), [SCADA security you own](https://codeatoms.ai/scada-security/) and [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/). OT incident response is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
+
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
 
 ## Questions
 
@@ -22946,6 +22954,8 @@ Pipeline cybersecurity starts with knowing every device on the OT network at eve
 ## Build this with us
 
 Bring your stations, control centers and security plan and we design and build the monitoring system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/oil-and-gas/). Watch the problem in [pipeline cybersecurity against AI driven cyber attacks](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/). Pipeline monitoring is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
+
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
 
 ## Questions
 
@@ -27491,6 +27501,8 @@ SCADA security means knowing every device on the control networks and seeing abn
 ## Build this with us
 
 Bring your substations and control networks and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch each problem: [seeing every device on the network](https://codeatoms.ai/blog/ai-for-water-plant-network-visibility/) and [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/). SCADA security is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
+
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
 
 ## Questions
 
@@ -34371,6 +34383,8 @@ It runs on one 80 GB class GPU at the water plant with a warm spare, gpt-oss-120
 Bring your plant, stations and the systems behind them and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch the problem in [water utility cybersecurity against AI coded malware](https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/). The same pattern across power, pipelines, rail, ports and plants: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/). Water cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
 Watch the simulation: [water utility cybersecurity, proving the plant was untouched, simulated in Praxis](https://www.youtube.com/watch?v=fCctEmeoSDM).
+
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
 
 ## Questions
 

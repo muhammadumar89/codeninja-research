@@ -60,6 +60,8 @@ SCADA security means knowing every device on the control networks and seeing abn
 
 Bring your substations and control networks and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/energy-and-utilities/). Watch each problem: [seeing every device on the network](https://codeatoms.ai/blog/ai-for-water-plant-network-visibility/) and [utility OT patch management](https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [NERC CIP compliance evidence you own](https://codeatoms.ai/nerc-cip-compliance/). SCADA security is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What does SCADA security take?** SCADA security means knowing every device on the control networks and seeing abnormal behaviour on them without touching the control path, then deciding what each vendor advisory means for the devices it touches. In two published designs for US electric utilities, an owned system listens to passive copies of control network traffic, reads one way out of every electronic security perimeter, drafts the apply or mitigate call for each advisory on hardware the utility owns, and a named analyst, asset owner or compliance manager decides.

@@ -50,6 +50,8 @@ Pipeline cybersecurity starts with knowing every device on the OT network at eve
 
 Bring your stations, control centers and security plan and we design and build the monitoring system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/oil-and-gas/). Watch the problem in [pipeline cybersecurity against AI driven cyber attacks](https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/). Pipeline monitoring is one part of [industrial AI](https://codeatoms.ai/industrial-ai/).
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What does pipeline cybersecurity take?** Pipeline cybersecurity starts with knowing every device on the OT network at every compressor station and gas control center, keeping the path out of each station zone one way, and showing the security directive evidence on demand. An owned system listens on passive taps without probing a single device, sends telemetry and evidence out through a hardware one way diode, writes the security directive evidence from the monitoring itself, and never writes to a field device; a named controller decides every action.

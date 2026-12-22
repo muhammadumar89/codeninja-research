@@ -113,6 +113,8 @@ Watch each problem: [water utility cybersecurity](https://codeatoms.ai/blog/wate
 
 For imaging centers and other healthcare operators, watch the problem in [medical imaging cybersecurity](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/), read the published design for an outpatient imaging group, which keeps every center reading through an intrusion and tells a fault from an attack in five minutes: [medical device cybersecurity you own](https://codeatoms.ai/medical-device-cybersecurity/), and [build it with us for healthcare](https://codeatoms.ai/co-build/healthcare/).
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What does critical infrastructure cybersecurity take?** Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, rail, ports, plants and mines, and having the evidence ready when a regulator or an auditor asks. In the seven published designs, an owned system runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, drafts what a person should check, and a named engineer, controller or manager decides.

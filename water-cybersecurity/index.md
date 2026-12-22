@@ -74,6 +74,8 @@ Bring your plant, stations and the systems behind them and we design and build t
 
 Watch the simulation: [water utility cybersecurity, proving the plant was untouched, simulated in Praxis](https://www.youtube.com/watch?v=fCctEmeoSDM).
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What does water cybersecurity take?** Water cybersecurity means keeping a utility's control network segregated, so nothing reached through the enterprise side can send it a command, while every alarm still ties to the pump, station and pressure zone behind it. In the published design an owned system reads the control network only through a hardware data diode, holds no credentials in it and no write path toward any system of record, runs on two 48 GB cards in the utility's own server room for about 59,000 US dollars over three years, and a named operator, engineer or compliance manager decides. In the second, for a utility running water, wastewater and gas, every command at the three doors into the plant is held until a named person says yes, on one 80 GB class GPU with a warm spare at the water plant for about 73,800 US dollars.

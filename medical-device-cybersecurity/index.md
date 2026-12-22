@@ -49,6 +49,8 @@ Medical device cybersecurity at a provider means knowing, under pressure, which 
 
 Bring your scanners, your PACS and the systems behind them, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/healthcare/). Watch the problem: [medical imaging cybersecurity when AI driven intrusions reach the imaging center](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Medical device cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.
 
+Not sure where you stand? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser.
+
 ## Questions
 
 **What is medical device cybersecurity for an imaging center?** Medical device cybersecurity at a provider means knowing, under pressure, which scanners, worklists and studies an intruder touched, which centers can keep scanning safely, and whether a scanner that stops sending images is a fault or an attack. In the published design for a US outpatient imaging group, an owned system joins the nine systems the group already runs into one object model on its own server, reads scanner service logs and archive arrival feeds one way through a hardware data diode, answers fault or attack within five minutes, and holds every change to a scanner, a worklist, the interface server or an account until a named person says yes.

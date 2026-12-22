@@ -30,6 +30,8 @@ We publish the design. You bring the operation. Together they become an object m
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 
+Not sure where your control network stands? [Run the free OT exposure check](https://codeatoms.ai/ot-exposure-check/): ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.
+
 ## Sectors
 
 - [Mining](https://codeatoms.ai/co-build/mining/): first design open
