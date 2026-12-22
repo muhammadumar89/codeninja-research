@@ -9,6 +9,13 @@ and is not linked or touched from here.
 Design: the site's physical AI language. Full bleed real world film bands (assets/video), the scroll rise
 (featured.RISE_JS), rules that draw in, bars that fill to the PADI numbers and a step line that runs as you
 reach it. Every primary button says "Talk to us" and goes to the form.
+
+Praxis waitlist (Umar, 22 Dec 2026): people who watch Umar's videos on building their own forward deployed engineering
+company for physical world operations join the Praxis waitlist. A band right after the hero carries the form, the closing
+film adds a second button, and /infinity-founders/waitlist/ (the address the videos link to) has the form above the fold.
+Umar's one exception to "Talk to us": the waitlist button says "Join the waitlist". The form posts through the same
+contact Lambda (kind 'infinity-founders', which the deployed Lambda knows; it has no waitlist kind, so the company field
+reads "Praxis waitlist, <sector>" and the message opens "Praxis waitlist"), and fires generate_lead with form_id praxis_waitlist.
     python tools/infinity_page.py
 """
 import html, json, datetime
@@ -20,6 +27,8 @@ BASE = "https://codeatoms.ai"
 E = lambda s: html.escape(str(s), quote=True)
 APPLY = f"{BASE}/infinity-founders/talk-to-us/"
 TALK = "Talk to us"
+WAITLIST = f"{BASE}/infinity-founders/waitlist/"
+JOIN = "Join the waitlist"  # Umar, 22 Dec 2026: the one button on these pages that does not say Talk to us
 TITLE = "Infinity Founders | CodeNinja Atoms"
 DESC = "Build your forward deployed engineering company for physical AI. You lead. We build. We deliver."
 
@@ -89,6 +98,13 @@ CSS = """
 section.film.hero .hero-line{font-family:var(--sans);font-weight:300;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;color:var(--on-dark);margin:22px auto 0;max-width:none}
 section.film.hero .support{max-width:58ch;margin:18px auto 0;color:rgba(242,242,240,.82);font-size:clamp(15px,1.35vw,18px);line-height:1.55}
 section.film.hero .cta{justify-content:center}
+/* Praxis waitlist band, right after the hero (22 Dec 2026) */
+.ifp .wl{background:var(--night);color:var(--on-dark);border-top:1px solid var(--rule-d)}
+.ifp .wl .wrap{padding:112px var(--gutter);display:grid;grid-template-columns:5fr 7fr;gap:48px 72px;align-items:start}
+.ifp .wl .eyebrow{color:var(--muted-d)}.ifp .wl h2{margin:.35em 0 .5em;font-weight:300}
+.ifp .wl p.lede{color:var(--muted-d);font-size:17px;line-height:1.62;max-width:44ch;margin:0}
+.ifp .wl form.access .req::after{content:" *";color:var(--red)}.ifp .wl form.access label>span.req{display:block}
+@media (max-width:900px){.ifp .wl .wrap{grid-template-columns:1fr;padding:88px var(--gutter)}}
 /* proof band: what is already running */
 .ifp .launched{max-width:var(--max);margin:0 auto;padding:136px var(--gutter) 128px}
 .ifp .launched .big{font-family:var(--sans);font-weight:300;font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em;max-width:24ch;margin:22px 0 0;color:var(--ink)}
@@ -240,6 +256,8 @@ def main_page():
     body = f"""<main class="ifp">
 {film("infinity-field", f'<p class="mono">Infinity Founders</p><h1 class="lite">Build your forward deployed engineering company for physical AI.</h1><p class="hero-line">You lead. We build. We deliver.</p><p class="support">CodeNinja Atoms backs founders with the platforms, hardware, engineers and capital to bring sovereign, air gapped AI into every organization in the world.</p><div class="cta">{apply_btn}<a class="btn" href="#how">How it works</a></div>', cls="hero bright", eager=True, tail=f'<a class="scroll" href="#launched">Scroll to explore{brand.ARROW}</a>')}
 
+{waitlist_band()}
+
 <section class="light" id="launched"><div class="launched" data-rise><p class="eyebrow">Already in the field</p><p class="big">{E(LAUNCHED)}</p>
 <div class="nums">{nums}</div></div></section>
 
@@ -269,7 +287,7 @@ def main_page():
 
 <section class="light" id="faq"><div class="wrap"><div class="split"><div><p class="eyebrow">Questions</p><h2>What founders ask first.</h2></div><div class="faq">{faq}</div></div></div></section>
 
-{film("infinity-field", f'<p class="mono">Infinity Founders</p><h2>The world needs hundreds of these companies. Build one of them.</h2><div class="cta">{apply_btn}</div>', cls="close", sid="apply")}
+{film("infinity-field", f'<p class="mono">Infinity Founders</p><h2>The world needs hundreds of these companies. Build one of them.</h2><div class="cta">{apply_btn}<a class="btn" href="{WAITLIST}">{JOIN}</a></div>', cls="close", sid="apply")}
 </main>
 {featured.RISE_JS}{REVEAL}"""
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": TITLE, "url": f"{BASE}/infinity-founders/", "description": DESC,
@@ -280,6 +298,44 @@ def main_page():
               {"@type": "ListItem", "position": 1, "name": "CodeNinja Atoms", "item": f"{BASE}/"},
               {"@type": "ListItem", "position": 2, "name": "Infinity Founders", "item": f"{BASE}/infinity-founders/"}]}]
     return shell("/infinity-founders/", TITLE, DESC, body.replace(f"{BASE}/assets/", "../assets/"), ld, "infinity-field")
+
+
+WL_LEDE = ("Praxis is where you design the physical AI systems your company will deploy for its customers. "
+           "Leave your email and we will write to you when your place opens.")
+
+
+def waitlist_form():
+    """The Praxis waitlist form and its scripts (one per page, id praxis_waitlist, which is also the GA4 form_id).
+    The Lambda needs name, company and message, so a blank name and sector are filled in for it."""
+    opts = "".join(f'<option>{E(x)}</option>' for x in INDUSTRIES)
+    form = f"""<form class="access" id="praxis_waitlist" novalidate>
+<label class="full"><span class="req">Email</span><input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+<label>Name<input name="fullname" autocomplete="name" maxlength="120"></label>
+<label>Sector or kind of operation<select name="sector"><option value="">Choose one</option>{opts}</select></label>
+<label class="full">What would you build? (optional)<input name="build" maxlength="200" placeholder="For example: a vision system for a cement plant kiln line"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+{brand.HONEYPOT}
+<p class="status" role="status" aria-live="polite"></p>
+<button type="submit" data-label="{JOIN}">{JOIN}</button>
+<p class="note">Goes straight to the CodeNinja Atoms team. We only use your details to write to you about Praxis.</p>
+</form>"""
+    fields = ("{kind:'infinity-founders',name:f.fullname.value.trim()||'Name not given',email:f.email.value.trim(),"
+              "company:'Praxis waitlist, '+(f.sector.value||'sector not given'),role:f.sector.value,"
+              "message:['Praxis waitlist','','Name: '+(f.fullname.value.trim()||'not given'),'Email: '+f.email.value.trim(),"
+              "'Sector or kind of operation: '+(f.sector.value||'not given'),'What they would build: '+(f.build.value.trim()||'not given')].join('\\n')}")
+    sent = ('<div class="sent"><p class="eyebrow">You are on the list</p><h3>Thank you. You are on the Praxis waitlist.</h3>'
+            '<p>We will write to you when your place opens.</p></div>')
+    pre = """<script>(function(){var f=document.getElementById('praxis_waitlist');if(!f)return;
+f.addEventListener('submit',function(e){var s=f.querySelector('.status');if(!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();
+s.textContent='Please enter your email.';f.email.focus();if(f.reportValidity)f.reportValidity()}},true)})();</script>"""
+    return form, pre + brand.post_script("praxis_waitlist", fields, sent=sent)
+
+
+def waitlist_band():
+    form, script = waitlist_form()
+    return (f'<section class="wl" id="waitlist"><div class="wrap"><div data-rise><p class="eyebrow">Praxis waitlist</p>'
+            f'<h2>Building your own forward deployed engineering company? Start with Praxis.</h2><p class="lede">{E(WL_LEDE)}</p></div>'
+            f'<div>{form}</div></div></section>{script}')
 
 
 ACSS = """
@@ -375,18 +431,43 @@ var bad=f.querySelector(':invalid');s.textContent='Please complete every require
                  body.replace(f"{BASE}/assets/", "../../assets/"), ld, "infinity-field", ACSS)
 
 
+def waitlist_page():
+    form, script = waitlist_form()
+    body = f"""<main><div class="apply">
+<div class="side"><p class="eyebrow">Praxis waitlist</p><h1>Join the Praxis waitlist</h1>
+<p class="lede">For founders building a forward deployed engineering company for physical world operations.</p>
+<p class="aside">{E(WL_LEDE)} <a href="{BASE}/infinity-founders/">Read how Infinity Founders works</a>.</p>
+<div class="ph"><img src="{BASE}/assets/video/infinity-field.jpg" alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="{BASE}/assets/video/infinity-field.jpg" aria-hidden="true"><source src="{BASE}/assets/video/infinity-field.mp4" type="video/mp4"></video></div></div>
+<div>{form}</div>
+</div></main>
+{script}"""
+    desc = "Join the Praxis waitlist. For founders building a forward deployed engineering company for physical world operations with CodeNinja Atoms."
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "Join the Praxis waitlist", "url": WAITLIST, "description": desc,
+           "isPartOf": {"@id": f"{BASE}/#website"}, "publisher": {"@id": f"{BASE}/#org"}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "CodeNinja Atoms", "item": f"{BASE}/"},
+              {"@type": "ListItem", "position": 2, "name": "Infinity Founders", "item": f"{BASE}/infinity-founders/"},
+              {"@type": "ListItem", "position": 3, "name": "Praxis waitlist", "item": WAITLIST}]}]
+    # On a phone the side stacks first: drop the aside there so the form starts above the fold.
+    css = ACSS + "@media (max-width:900px){.apply .aside{display:none}.apply .lede{margin-bottom:8px}}\n"
+    return shell("/infinity-founders/waitlist/", "Praxis waitlist | Infinity Founders | CodeNinja Atoms", desc,
+                 body.replace(f"{BASE}/assets/", "../../assets/"), ld, "infinity-field", css)
+
+
 def main():
     d = ROOT / "infinity-founders"
     (d / "talk-to-us").mkdir(parents=True, exist_ok=True)
     (d / "apply").mkdir(parents=True, exist_ok=True)
-    a, b = main_page(), apply_page()
+    (d / "waitlist").mkdir(parents=True, exist_ok=True)
+    a, b, w = main_page(), apply_page(), waitlist_page()
     # The first address (live a few hours on 26 Nov 2026) forwards to the form, never a dead link.
     (d / "apply" / "index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Talk to us | Infinity Founders</title>'
                                             f'<link rel="canonical" href="{APPLY}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={APPLY}">'
                                             f'</head><body><p><a href="{APPLY}">Talk to us about Infinity Founders</a></p></body></html>', encoding="utf-8")
     (d / "index.html").write_text(a, encoding="utf-8")
     (d / "talk-to-us" / "index.html").write_text(b, encoding="utf-8")
-    print("infinity-founders/index.html", len(a), "· infinity-founders/talk-to-us/index.html", len(b))
+    (d / "waitlist" / "index.html").write_text(w, encoding="utf-8")
+    print("infinity-founders/index.html", len(a), "· talk-to-us", len(b), "· waitlist", len(w))
 
 
 if __name__ == "__main__":

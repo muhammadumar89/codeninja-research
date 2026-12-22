@@ -270,4 +270,5 @@
 - [About CodeNinja Atoms](https://codeatoms.ai/about/): mission and executive leadership
 - [Contact](https://codeatoms.ai/contact/): talk to the CodeNinja team, one short form answered by email
 - [Infinity Founders](https://codeatoms.ai/infinity-founders/): build your forward deployed engineering company for physical AI on CodeNinja Atoms; talk to us at https://codeatoms.ai/infinity-founders/talk-to-us/
+- [Praxis waitlist](https://codeatoms.ai/infinity-founders/waitlist/): join the Praxis waitlist if you are building a forward deployed engineering company for physical world operations
 <!--/full-->
