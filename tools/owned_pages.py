@@ -213,9 +213,11 @@ MEM_CLOSE = ("Because nothing is trained into the weights, what the system learn
 MEMORY_HTML = ('<h2 id="memory">Own the memory, swap the model</h2>' + f'<p class="ans">{E(MEM_INTRO)}</p>'
                + '<p class="ans">Three published designs keep that record with the operator:</p><ul class="ans">'
                + "".join(f'<li><a href="{BASE}/{p}/"><strong>{E(t)}</strong></a>: {E(w)}</li>' for p, t, w in MEM_DESIGNS) + "</ul>"
-               + f'<p class="ans">{E(MEM_CLOSE)}</p>')
+               + f'<p class="ans">{E(MEM_CLOSE)}</p>'
+               + f'<p class="ans">Bring your operation and we design and build its object model and decision record with you, on your hardware: <a href="{BASE}/co-build/">Build this with us</a>.</p>')
 MEMORY_MD = (["## Own the memory, swap the model", "", MEM_INTRO, "", "Three published designs keep that record with the operator:", ""]
-             + [f"- [{t}]({BASE}/{p}/): {w}" for p, t, w in MEM_DESIGNS] + ["", MEM_CLOSE])
+             + [f"- [{t}]({BASE}/{p}/): {w}" for p, t, w in MEM_DESIGNS] + ["", MEM_CLOSE, "",
+                f"Bring your operation and we design and build its object model and decision record with you, on your hardware: [Build this with us]({BASE}/co-build/)."])
 
 
 def self_improving_systems(ds, today):
