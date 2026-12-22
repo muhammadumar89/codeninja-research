@@ -27,3 +27,5 @@ Three published designs keep that record with the operator:
 - [Wellfield control and defense at a US uranium mine](https://codeatoms.ai/in-situ-recovery-uranium-us/): A write once record of every command attempt is one of 16 typed objects, each anchored in one system of record. Three open weight models run on the mine's own hardware with nothing trained, fine tuned or distilled.
 
 Because nothing is trained into the weights, what the system learns lives in the context: the object model, the rules and the record. That is the part a self-improving system owns, and the part that carries over to the next model.
+
+Bring your operation and we design and build its object model and decision record with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/).
