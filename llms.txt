@@ -258,3 +258,13 @@
 - [Physical AI for semiconductors](https://codeatoms.ai/sectors/semiconductors/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/semiconductors/index.md
 - [Physical AI for supply chain and logistics](https://codeatoms.ai/sectors/supply-chain-and-logistics/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/supply-chain-and-logistics/index.md
 - [Physical AI for warehousing and intralogistics](https://codeatoms.ai/sectors/warehousing-and-intralogistics/): models, compute, three-year cost, ontology and human control, answered from the published designs. Markdown: https://codeatoms.ai/sectors/warehousing-and-intralogistics/index.md
+
+<!--full-->
+## Full text
+
+- [llms-full.txt](https://codeatoms.ai/llms-full.txt): every paper on the site in one Markdown file
+- Each design page also has a Markdown copy at its address plus `index.md`, for example https://codeatoms.ai/wildfire-risk-distribution-us/index.md
+- [About CodeNinja Atoms](https://codeatoms.ai/about/): mission and executive leadership
+- [Contact](https://codeatoms.ai/contact/): talk to the CodeNinja team, one short form answered by email
+- [Infinity Founders](https://codeatoms.ai/infinity-founders/): build your forward deployed engineering company for physical AI on CodeNinja Atoms; talk to us at https://codeatoms.ai/infinity-founders/talk-to-us/
+<!--/full-->
