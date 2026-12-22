@@ -23,6 +23,7 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /isr-uranium-mining/                "isr uranium mining" (US, 10 to 100 a month, low competition; read 19 Dec 2026, ep81); the design page holds "in situ recovery uranium"
     /intermodal-dwell-time/             "intermodal dwell time", "rail dwell time port", "on dock rail" (US; Keyword Planner unread 21 Dec 2026, ep83, built on an
                                         auto approved move from the port Shorts; PMSA September 2026 dwell figure cited)
+ep84 (22 Dec 2026): the six cyber pages in intent_registry.EXPOSURE_LINKED carry one line to /ot-exposure-check/ (exposure_check.py) under their ask.
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
     python tools/intent_pages.py
@@ -2110,6 +2111,11 @@ def build(spec, by, today):
     build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
                    f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
                    f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')
+    xk, xa = intent_registry.EXPOSURE_CHECK  # ep84: one line to the free OT exposure check, near the ask, on the cyber pages only
+    xw = ": ten yes or no questions with your plant or IT manager, two minutes, and your answers never leave your browser."
+    xon = spec["slug"] in intent_registry.EXPOSURE_LINKED
+    exposure_html = f'<p class="ans">Not sure where you stand? <a href="{BASE}/{xk}/">{E(xa)}</a>{E(xw)}</p>' if xon else ""
+    exposure_md = [f"Not sure where you stand? [{xa}]({BASE}/{xk}/){xw}", ""] if xon else []
     body = (f'<p class="eyebrow">{gE("eyebrow", "Predictive maintenance")}</p><h1>{E(spec["h1"])}</h1><p class="lead">{E(lead)}</p>{stats}'
             + f'<h2 id="how">{gE("how_h2", how_h2)}</h2>'
             + f'<p class="ans">{gE("how_intro", "Every published design here follows the same six steps, from the sensor to the signed work order.")}</p>' + steps
@@ -2126,6 +2132,7 @@ def build(spec, by, today):
             + costs
             + '<h2 id="build">Build this with us</h2>'
             + build_html
+            + exposure_html
             + f'<p class="src">Built from the published designs only: each paper\'s At a glance table, model register and Appendix A. Designed on '
               f'<a href="{BASE}/praxis/">Praxis</a>; object models load into <a href="{BASE}/hyper-ontology/">Hyper Ontology</a>. Updated {day(today)}.</p>')
     url = f"{BASE}/{spec['slug']}/"
@@ -2151,6 +2158,7 @@ def build(spec, by, today):
     md += ["## Build this with us", "", g("build_md", f"[Build this with us]({BASE}/co-build/rail-transport/) for rail, or build it with us for "
            + " or ".join(f"[{COBUILD[s][1]}]({BASE}/co-build/{COBUILD[s][0]}/)" for s in sorted(secs) if s != "rail and transportation")
            + f" plants. Predictive maintenance is one part of [industrial AI]({BASE}/industrial-ai/)."), ""]
+    md += exposure_md
     md += ["## Questions", ""] + [x for q, t in faq for x in (f"**{q}** {t}", "")]
     visible = re.sub(r"<[^>]+>", " ", body)
     visible_dash_check(visible, "\n".join(md), spec["title"], spec["desc"])

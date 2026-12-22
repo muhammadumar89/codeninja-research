@@ -10,12 +10,17 @@ intent_registry.py, never typed here. Everything else on the page is byte identi
 ep81 (19 Dec 2026; approved move): a private equity operating partner track after the integrator track: owned AI as portfolio value
 creation across a US industrial portfolio; its four proof designs' three year owned cost and approver are read from the dataset row
 (costs, human_loop), never typed here. Everything above it is byte identical to ep80.
+ep84 (22 Dec 2026; approved move, goal inquiries, shape channel): a fractional CIO, CTO and CISO track after the private equity track, for
+US fractional and interim technology and security leaders who advise PE owned and mid market industrial companies; its first step is the
+free OT exposure check (/ot-exposure-check/, exposure_check.py), whose question count is read from exposure_check.QUESTIONS. Everything
+above it is byte identical to ep81.
     python tools/partners_page.py
 """
 import datetime
 import re
 from target_pages import designs, write, ld_pair, md_head, md_table, table, E, BASE
 import intent_registry
+import exposure_check
 
 SLUG = "partners"
 # one worked US design per kind of firm, in the order the lead names them: OT, data, automation
@@ -113,6 +118,35 @@ def page(ds, today):
                       + table(["Sector", "Design", "Three year cost to own (USD)", "Who approves"],
                               [[E(sec), f'<a href="{d["url"]}">{E(d["short"])}</a>', E(c), E(h)] for sec, d, c, h in pe_rows])
                       + f'<p class="ans">{E(pe_ask)} {cta}</p>')
+    xk, xa = intent_registry.EXPOSURE_CHECK
+    nq = len(exposure_check.QUESTIONS)
+    fr_lead = ("A US fractional or interim CIO, CTO or CISO who advises private equity owned and mid market industrial companies brings the "
+               "client's trust, the risk read and a seat with the board. CodeNinja Atoms brings the published designs, their object models and "
+               "Praxis, and a first step you can take with the client in two minutes.")
+    fr_firm = [("The client's trust", "You already sit inside the company's decisions, often for several companies at once, and its team acts when you name a risk."),
+               ("The risk read", "You know which plant, network or vendor worries the owners, and which systems the business cannot run without."),
+               ("Board access", "You report to the owner or the board, so the decision to own a system reaches the people who sign for it."),
+               ("The named approver", "The person at the client who will approve every action the system drafts, named by role before anything is built.")]
+    fr_ours = [("A free first read", f"The OT exposure check: {nq} yes or no questions you answer with the plant or IT manager, in the browser, "
+                                     "with the top three exposures and the nearest published design for each."),
+               ("Published US designs", f"{nus} reference architectures in the United States across {nsec} sectors, each with its sources, models, "
+                                        "compute, three year cost and who approves."),
+               ("Owned by the client", "Every design runs on hardware the company controls, on open weight models, so the system and its record "
+                                       "stay with the company after your engagement ends.")]
+    fr_steps = [("Run the OT exposure check with the client.", "Pick the operation, answer the questions with the plant or IT manager, and read "
+                                                               "the top three exposures together."),
+                ("Open the nearest published design.", "Each exposure links the published design or page that answers it, with its object "
+                                                       "model, models and three year cost."),
+                ("Co build from that design.", "Bring the operation and its approver; we build the system with the client's team, on the client's hardware.")]
+    fr_ask = ("Run the check with one client, then bring the result, the operation and its approver. We start from the nearest published "
+              "design and build it with you.")
+    fractional = ('<h2 id="fractional">Fractional CIOs, CTOs and CISOs</h2>'
+                  + f'<p class="ans">{E(fr_lead)}</p>'
+                  + '<h3>What you bring</h3>' + grid(fr_firm)
+                  + '<h3>What CodeNinja Atoms brings</h3>' + grid(fr_ours)
+                  + '<h3>The first step</h3>'
+                  + '<ol class="ans">' + "".join(f"<li><b>{E(a)}</b> {E(b)}</li>" for a, b in fr_steps) + "</ol>"
+                  + f'<p class="ans"><a href="{BASE}/{xk}/">{E(xa)}</a>. {E(fr_ask)} {cta}</p>')
     body = (f'<p class="eyebrow">Consulting partners</p><h1>Consulting partners for physical AI in the United States</h1><p class="lead">{E(answer)}</p>'
             f'<div class="stats"><span><b>{nus}</b>published US designs</span><span><b>{nsec}</b>US sectors</span><span><b>{n}</b>designs in all</span></div>'
             + '<h2 id="you">What your firm brings</h2>' + grid(firm)
@@ -124,6 +158,7 @@ def page(ds, today):
             + table(["For", "Design", "Sector", "Object model", "Who approves"], rows)
             + integrators
             + private_equity
+            + fractional
             + '<h2 id="build">Build this with us</h2>'
             + '<p class="ans">Bring one client operation and its approver. We start from the nearest published design and build it with your team.</p>'
             + f'<p class="ans" style="font-size:20px">{cta}</p>'
@@ -152,6 +187,10 @@ def page(ds, today):
     md += ["### Proof across a US industrial portfolio", "", "One published US design per kind of portfolio company, with its three year cost to own from its own Appendix A.", ""]
     md += md_table(["Sector", "Design", "Three year cost to own (USD)", "Who approves"], [[sec, f"[{d['short']}]({d['url']})", c, h] for sec, d, c, h in pe_rows]) + [""]
     md += [f"{pe_ask} [Build this with us]({BASE}/co-build/)", ""]
+    md += ["## Fractional CIOs, CTOs and CISOs", "", fr_lead, "", "### What you bring", ""] + [f"- **{a}.** {b}" for a, b in fr_firm] + [""]
+    md += ["### What CodeNinja Atoms brings", ""] + [f"- **{a}.** {b}" for a, b in fr_ours] + [""]
+    md += ["### The first step", ""] + [f"{i}. **{a}** {b}" for i, (a, b) in enumerate(fr_steps, 1)] + [""]
+    md += [f"[{xa}]({BASE}/{xk}/). {fr_ask} [Build this with us]({BASE}/co-build/)", ""]
     md += ["## Build this with us", "", "Bring one client operation and its approver. We start from the nearest published design and build it with your team.", "",
            f"[Build this with us]({BASE}/co-build/)"]
     visible = re.sub(r"<[^>]+>", " ", body)

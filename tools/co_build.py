@@ -6,6 +6,7 @@ What CodeNinja Atoms brings is drawn from the published designs only (counts com
 dataset/designs.jsonl); what the partner brings is the operation and its data. A sector
 with nothing published yet shows its published neighbours as proof.
 
+ep84 (22 Dec 2026): the hub links the free OT exposure check (/ot-exposure-check/, exposure_check.py) under the consulting partners line.
     python tools/co_build.py     # before site_index.py (which runs seo.py last)
 """
 import html, json, datetime
@@ -337,6 +338,8 @@ def main():
             f'<h2>Problems we solve</h2><p>Each page answers one problem in the words buyers search for, from published designs, and ends in an ask to build it with us.</p>'
             f'<ul>{probs}</ul>'
             f'<p>Consulting firms that serve plants in the United States build with us too: <a href="{BASE}/partners/">consulting partners</a>.</p>'
+            f'<p>Not sure where your control network stands? <a href="{BASE}/{intent_registry.EXPOSURE_CHECK[0]}/">{E(intent_registry.EXPOSURE_CHECK[1])}</a>: '
+            f'ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.</p>'
             f'<ul class="sectorlist">{"".join(items)}</ul>'
             f'<h2>What this is not</h2><p>It is not a pilot that ends in a slide pack, and it is not a licence you buy before anything is designed. '
             f'It is one operation, one design document your engineers can argue with number by number, and one object model you own. '
@@ -353,7 +356,7 @@ def main():
     md = ["# Co-build an ontology for your operation", "", f"Canonical: {BASE}/co-build/", "Publisher: CodeNinja Atoms (https://codeatoms.ai)", "",
           "We publish the design. You bring the operation. Together they become an object model your systems can run on.", "",
           f"{totals['designs']} reference architectures are published so far, across {covered} of the {len(SECTORS)} sectors on the grid, in {clist(countries)}.", "",
-          "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", f"Consulting firms that serve plants in the United States build with us too: [consulting partners]({BASE}/partners/).", "", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
+          "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", f"Consulting firms that serve plants in the United States build with us too: [consulting partners]({BASE}/partners/).", "", f"Not sure where your control network stands? [{intent_registry.EXPOSURE_CHECK[1]}]({BASE}/{intent_registry.EXPOSURE_CHECK[0]}/): ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.", "", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
           "", "## What you bring", ""] + [f"- {h}: {t}" for h, t in BRING_YOU] + ["", "## What comes out", ""] + [f"- {h}: {t}" for h, t in OUT]
     (ROOT / "co-build" / "index.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"co-build/: index + {len(SECTORS)} sector pages ({covered} sectors published, {totals['designs']} designs)")

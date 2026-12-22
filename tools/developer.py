@@ -15,6 +15,8 @@ DEV = ROOT / "developer"
 BASE = "https://codeatoms.ai"
 REPO = "https://github.com/muhammadumar89/codeninja-research"
 DISC = f"{REPO}/discussions"
+# ep84 (22 Dec 2026): the Ontology Explorer Space on Hugging Face, linked from the Samples head once it answered 200
+EXPLORER = "https://huggingface.co/spaces/CodeNinjatools/ontology-explorer"
 E = lambda s: html.escape(str(s), quote=True)
 
 HEADLINE = "Hyper. The architecture under everything CodeNinja builds."
@@ -230,7 +232,7 @@ def hub(by, rows, ups, threads):
 <section class="light" id="capabilities"><div class="wrap"><div class="head"><h2>Capabilities</h2><p>Five platforms on one architecture. Each does one thing in the life of an operation's context, and each is built on Hyper.</p></div><div class="caps">{caps}</div></div></section>
 <section class="light alt" id="start"><div class="wrap"><div class="head"><h2>Getting started</h2><p>Four ways in, all open today. Pick the one that matches what you are building.</p></div><div class="steps">{steps}</div></div></section>
 <section class="light" id="reference"><div class="wrap"><div class="head"><h2>Reference</h2><p>The formats and tools, documented from the repository itself.</p></div><div class="refs">{refs}</div></div></section>
-<section class="light alt" id="samples"><div class="wrap"><div class="head"><h2>Samples</h2><p>Every published design is a worked example: a complete system built on Hyper for one real operation, with its object model as a package you can load. All of them in one table: <a href="{BASE}/sovereign-ai-reference-architectures/">sovereign AI reference architectures</a>; every object model: <a href="{BASE}/industrial-ontology-examples/">industrial ontology examples</a>.</p></div><div class="samples">{samples}</div></div></section>
+<section class="light alt" id="samples"><div class="wrap"><div class="head"><h2>Samples</h2><p>Every published design is a worked example: a complete system built on Hyper for one real operation, with its object model as a package you can load. All of them in one table: <a href="{BASE}/sovereign-ai-reference-architectures/">sovereign AI reference architectures</a>; every object model: <a href="{BASE}/industrial-ontology-examples/">industrial ontology examples</a>. <a href="{EXPLORER}">Explore every ontology in your browser</a>.</p></div><div class="samples">{samples}</div></div></section>
 <section class="light" id="updates"><div class="wrap"><div class="head"><h2>Platform updates</h2><p>What changed in the format, the loader, the MCP server and the dataset, from the repository's history. <a href="{BASE}/developer/updates/">All updates</a></p></div><ul class="updates">{upl}</ul></div></section>
 <section class="light alt" id="community"><div class="wrap"><div class="head"><h2>Community</h2><p>Questions, answers and what people build live in the repository's discussions. A GitHub account is all it takes.</p></div>
 <div class="comm"><div><ul class="cats">{catl}</ul><p style="margin-top:20px"><a class="btn solid" href="{DISC}">Open the discussions</a></p></div><div><p class="mono" style="margin:0 0 10px">Latest threads</p><ul class="threads">{thl}</ul>

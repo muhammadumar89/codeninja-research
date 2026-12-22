@@ -75,3 +75,12 @@ def for_sector(sector):
 
 def for_design(slug):
     return [(s, a, w) for s, a, w, _secs, ds in INTENT if slug in ds]
+
+
+# ep84 (22 Dec 2026, approved move): the free self run OT exposure check (tools/exposure_check.py), as plain data so the cyber
+# intent pages (intent_pages.py), /co-build/ (co_build.py) and /partners/ (partners_page.py) link it without importing the tool.
+EXPOSURE_CHECK = ("ot-exposure-check", "Run the free OT exposure check")
+# the intent pages that carry one line to it near their ask
+EXPOSURE_LINKED = ["critical-infrastructure-cybersecurity", "scada-security", "water-cybersecurity", "ot-incident-response",
+                   "pipeline-cybersecurity", "medical-device-cybersecurity"]
+assert set(EXPOSURE_LINKED) <= set(SLUGS), EXPOSURE_LINKED
