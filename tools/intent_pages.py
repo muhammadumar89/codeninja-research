@@ -22,6 +22,7 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
                                         read 19 Dec 2026, ep81; hub over the three US mining designs, roof and rib control told in full here
     /isr-uranium-mining/                "isr uranium mining" (US, 10 to 100 a month, low competition; read 19 Dec 2026, ep81); the design page holds "in situ recovery uranium"
     /operational-intelligence-software/ "operational intelligence software" (US, 10 to 100 a month; "operational intelligence" 100 to 1K; read 23 Dec 2026, ep85)
+    /hospital-ransomware-recovery/      "hospital ransomware" (US, 100 to 1K a month; "hospital downtime procedures" 10 to 100; read 23 Dec 2026, ep85)
     /intermodal-dwell-time/             "intermodal dwell time", "rail dwell time port", "on dock rail" (US; Keyword Planner unread 21 Dec 2026, ep83, built on an
                                         auto approved move from the port Shorts; PMSA September 2026 dwell figure cited)
 ep84 (22 Dec 2026): the six cyber pages in intent_registry.EXPOSURE_LINKED carry one line to /ot-exposure-check/ (exposure_check.py) under their ask.
@@ -2144,7 +2145,80 @@ OI = {
 }
 
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC, OI]
+# ep85 (rd_moves a6db3ada): hospital ransomware recovery (Keyword Planner US, 23 Dec 2026: hospital ransomware 100 to 1K, cyberattack
+# hospital 100 to 1K, hospital downtime procedures 10 to 100; hospital cyberattack recovery and ransomware recovery hospital no data).
+# Built from hospital-imaging-defence-us only: which scanners, worklists and studies a reached door touched, each center's safe to scan
+# state, held changes approved by center managers and lead technologists, the one hour report. No vendor product and no hospital is
+# named (the GPU line says 48 GB class). The approved title is 68 characters, over the 65 the build allows, so the <title> reads
+# "Downtime Procedures, Clean Return" and the H1 keeps the approved words. Revert: drop HRR, its INTENT entry and its registry line.
+HRR = {
+    "slug": "hospital-ransomware-recovery",
+    "query": "hospital ransomware",
+    "title": "Hospital Ransomware Recovery: Downtime Procedures, Clean Return",
+    "h1": "Hospital ransomware recovery: downtime procedures and a clean return",
+    "desc": ("Hospital ransomware recovery: bring the clean machines back first, one named manager's approval at a time, while staff "
+             "work on paper. One US design."),
+    "lead": ("Recovering from hospital ransomware means bringing the clean machines back first, one named manager's approval at a time, "
+             "while staff keep working on paper downtime procedures. CodeNinja Atoms builds the owned system that shows which machines are "
+             "clean: in the published design for a US outpatient imaging group, one object model on the group's own server names the "
+             "scanners, worklists and studies an intruder touched, so the untouched ones come back first."),
+    "designs": [HID],
+    "cost_stat": ("About $54K", "three year cost to own the four GPUs"),
+    "eyebrow": "Hospital ransomware recovery",
+    "how_h2": "How the clean machines come back first",
+    "how_intro": ("Today, when an intruder reaches the network, staff switch to paper downtime procedures and the IT team works out by hand, "
+                  "system by system, which machines are safe to bring back: the orders sit in the radiology information system, the images in "
+                  "the archive, each scanner's queue in the worklist server, the doors to hospitals and referring practices in the interface "
+                  "server, and each scanner maker's remote service session apart. The published design puts them on one model in six steps."),
+    "ro_intro": MDC["ro_intro"],
+    "money_intro": MDC["money_intro"],
+    "designs_intro": MDC["designs_intro"],
+    "cards_head": "What it answers",
+    "costs_intro": MDC["costs_intro"],
+    "about": ["hospital cyberattack recovery", "hospital downtime procedures", "physical AI"],
+    "build_html": (f'<p class="ans">Bring your scanners, your archive and the systems behind them, and we design and build the owned system with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/healthcare/">Build this with us</a>. '
+                   f'Watch the problem: <a href="{BASE}/blog/hospital-cybersecurity-back-on-paper-after-cyber-incident/">a hospital back on paper after a cyber incident</a>. '
+                   f'Related page: <a href="{BASE}/medical-device-cybersecurity/">medical device cybersecurity you own</a>. '
+                   f'Ransomware recovery runs on a <a href="{BASE}/physical-ai/">physical AI</a> system you own.</p>'),
+    "build_md": (f"Bring your scanners, your archive and the systems behind them, and we design and build the owned system with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/healthcare/). "
+                 f"Watch the problem: [a hospital back on paper after a cyber incident]({BASE}/blog/hospital-cybersecurity-back-on-paper-after-cyber-incident/). "
+                 f"Related page: [medical device cybersecurity you own]({BASE}/medical-device-cybersecurity/). "
+                 f"Ransomware recovery runs on a [physical AI]({BASE}/physical-ai/) system you own."),
+    "steps": [
+        MDC["steps"][0],
+        MDC["steps"][1],
+        ("Name what the intruder touched.", "15 typed objects, from the imaging center and scanner through the order, study and worklist entry to "
+         "the account, login, remote service session and interface exchange record, so one query walks from the reached door, through an "
+         "account, to every scanner, worklist and study it touched. What it did not touch is the list that can come back first.", [HID]),
+        ("Mark each center's state.", "Each imaging center carries one safe to scan state: open and scanning, open for urgent exams only, cut off "
+         "from the archive, or closed for the day. A center cut off from the archive keeps scanning, and urgent reads are routed around it.", [HID]),
+        ("Bring machines back one approval at a time.", "Every request that would change a scanner, a worklist, the interface server or an "
+         "account is held until it is a known thing, an allowed move and a yes from a named person; center managers and lead technologists "
+         "approve at the doors, so nothing returns on its own.", [HID]),
+        ("Report what crossed within the hour.", "Interface, gateway and login records replicate into the platform's own store, so the medical "
+         "director and the compliance officer get a plain report of what crossed a cut door within one hour, even while that door is cut off.", [HID]),
+    ],
+    "rent_own": MDC["rent_own"],
+    "money": MDC["money"],
+    "cards": {HID: MDC["cards"][HID]},
+    "costs": {HID: ["Four 48 GB class GPU cards at the published reseller price: 34,780 to 37,400"] + MDC["costs"][HID][1:]},
+    "faq": [
+        ("What is hospital ransomware recovery?", None),
+        ("What are downtime procedures?",
+         "The paper forms and manual steps staff use to keep caring for patients while systems are off. In the published design the scanners "
+         "keep scanning through a cut off: the platform never sits in the image path, and urgent reads are routed around a center cut off from "
+         "the archive."),
+        ("Who decides when a machine comes back?",
+         "A named person. Every change to a scanner, a worklist, the interface server or an account is held until a center manager or lead "
+         "technologist says yes, and the medical director and the compliance officer get the one hour report."),
+        MDC["faq"][2],
+    ],
+}
+
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC, OI, HRR]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)

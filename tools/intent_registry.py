@@ -69,6 +69,9 @@ INTENT = [
      "one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs",
      ["maritime and ports", "energy and utilities", "rail and transportation"],
      ["port-digital-twin-us", "passing-vessel-safety-us", "water-gas-control-defence-us", "wayside-bearing-watch-us"]),
+    ("hospital-ransomware-recovery", "Hospital ransomware recovery you own",
+     "the clean machines back first, one named manager's approval at a time, while staff work on paper downtime procedures, from one worked imaging group design with costs",
+     ["healthcare"], ["hospital-imaging-defence-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 

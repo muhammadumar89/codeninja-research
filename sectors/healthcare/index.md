@@ -7,6 +7,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
 
 [Medical device cybersecurity you own](https://codeatoms.ai/medical-device-cybersecurity/): scanners, the image archive, worklists and scanner makers' remote sessions on one owned model, fault or attack in five minutes and a named person approving every change, from one worked imaging group design with costs.
+[Hospital ransomware recovery you own](https://codeatoms.ai/hospital-ransomware-recovery/): the clean machines back first, one named manager's approval at a time, while staff work on paper downtime procedures, from one worked imaging group design with costs.
 
 ## What does a physical AI system for healthcare look like?
 
