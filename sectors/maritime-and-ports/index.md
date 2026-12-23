@@ -9,6 +9,7 @@ Terminals and port authorities run gates, cranes, yards and finance on separate 
 [A port digital twin you own](https://codeatoms.ai/port-digital-twin/): one governed twin of berths, channel, parcels and documents on the port's own servers, and a passing ship watch over the wharves, from two worked designs.
 [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports, plants and mines, from seven worked designs with costs.
 [Intermodal dwell time at the port, on a twin you own](https://codeatoms.ai/intermodal-dwell-time/): rail dwell against truck dwell at a US port complex, and the vessel calls, terminal assignments and gate times that explain each wait on one owned object model, from one worked design.
+[Operational intelligence software you own](https://codeatoms.ai/operational-intelligence-software/): one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs.
 
 ## What does a physical AI system for maritime and ports look like?
 

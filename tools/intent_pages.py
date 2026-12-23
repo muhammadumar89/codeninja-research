@@ -21,6 +21,7 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /critical-minerals-ai/              "ai in mining" (US, 100 to 1K a month, low) and "critical minerals ai" (10 to 100, low, rising from zero year on year);
                                         read 19 Dec 2026, ep81; hub over the three US mining designs, roof and rib control told in full here
     /isr-uranium-mining/                "isr uranium mining" (US, 10 to 100 a month, low competition; read 19 Dec 2026, ep81); the design page holds "in situ recovery uranium"
+    /operational-intelligence-software/ "operational intelligence software" (US, 10 to 100 a month; "operational intelligence" 100 to 1K; read 23 Dec 2026, ep85)
     /intermodal-dwell-time/             "intermodal dwell time", "rail dwell time port", "on dock rail" (US; Keyword Planner unread 21 Dec 2026, ep83, built on an
                                         auto approved move from the port Shorts; PMSA September 2026 dwell figure cited)
 ep84 (22 Dec 2026): the six cyber pages in intent_registry.EXPOSURE_LINKED carry one line to /ot-exposure-check/ (exposure_check.py) under their ask.
@@ -2050,7 +2051,100 @@ MDC = {
 }
 
 
-INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC]
+# ep85 (rd_moves b108fd80): "operational intelligence software" (Keyword Planner US, read 23 Dec 2026: operational intelligence software
+# 10 to 100 a month, operational intelligence platform 10 to 100, industrial operational intelligence 10 to 100, operational intelligence
+# 100 to 1K). A program view across four published US designs, a port twin, a passing ship watch, a water and gas utility and a freight
+# railroad's bearing watch; every card, cost line and money row is reused from the specs above (already number checked). Owned keyword
+# served: industrial AI. Revert: drop OI, its INTENT entry and its registry line.
+OI = {
+    "slug": "operational-intelligence-software",
+    "query": "operational intelligence software",
+    "title": "Operational Intelligence Software for Physical Operations",
+    "h1": "Operational intelligence software for physical operations",
+    "desc": ("Operational intelligence software watches an operator's sites as they run, with a named person approving. Four US designs "
+             "with models and costs."),
+    "lead": ("Operational intelligence software is one program that watches an operator's sites as they run, joins what each system already "
+             "records into one picture, and decides with a named person approving. CodeNinja Atoms builds it on hardware the "
+             "operator owns, and four published US designs, a port twin, a passing ship watch, a water and gas utility and a freight "
+             "railroad's bearing watch, show the sources, models, compute, three year cost and approver for each."),
+    "designs": [PDT, PVS, WGC, BRG],
+    "cost_stat": ("No hardware to $75K", "three year cost to own"),
+    "eyebrow": "Operational intelligence",
+    "how_h2": "How one operational intelligence program runs across sites",
+    "how_intro": ("Today each site is watched by its own systems, each apart: the port community system, the control systems at the plants, the "
+                  "detectors on the line, the radio and the cameras at the wharf. People join the picture by hand when something goes wrong. "
+                  "The four published designs follow the same six steps."),
+    "ro_intro": ("A rented operational intelligence service and an owned program can draw the same dashboard. They differ in where the "
+                 "records of every site go, who the memory belongs to, and how the bill is built."),
+    "money_intro": ("The port twin buys no hardware, so its Appendix A prints no owned against rented comparison; the other three designs price "
+                    "both sides for three years, from public prices, dated and cited in each paper's Appendix A."),
+    "designs_intro": ("Four published designs in the United States, a landlord port authority's twin, a public river port's passing ship watch, "
+                      "a municipal water, wastewater and gas utility and a regional freight railroad, each described by class, with its object "
+                      "model, model register and cost appendix free to reuse under CC BY 4.0."),
+    "cards_head": "What it watches",
+    "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines a paper does not size are named and "
+                    "left out of the totals."),
+    "about": ["operational intelligence platform", "industrial operational intelligence", "industrial AI"],
+    "build_html": (f'<p class="ans">Bring your sites and the systems behind them, and we design and build the program with you, on your hardware: '
+                   f'<a href="{BASE}/co-build/">Build this with us</a>. '
+                   f'The single designs: <a href="{BASE}/port-digital-twin/">a port digital twin you own</a>, '
+                   f'<a href="{BASE}/water-cybersecurity/">water cybersecurity you own</a> and '
+                   f'<a href="{BASE}/hot-box-detector/">hot box detector readings, trended per axle</a>. '
+                   f'Operational intelligence is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>'),
+    "build_md": (f"Bring your sites and the systems behind them, and we design and build the program with you, on your hardware: "
+                 f"[Build this with us]({BASE}/co-build/). "
+                 f"The single designs: [a port digital twin you own]({BASE}/port-digital-twin/), "
+                 f"[water cybersecurity you own]({BASE}/water-cybersecurity/) and "
+                 f"[hot box detector readings, trended per axle]({BASE}/hot-box-detector/). "
+                 f"Operational intelligence is one part of [industrial AI]({BASE}/industrial-ai/)."),
+    "steps": [
+        ("Read what each site already runs.", "Every source is read only. The port twin reads the Port Community System, the GIS estate, an AIS "
+         "feed and the terminal and gate systems; the passing ship watch reads the port's own vessel traffic receivers, the berth management "
+         "system, the marine radio and the wharf cameras; the utility reads its control systems, historian and logs plus passive taps; the "
+         "railroad reads 47 existing wayside detectors one way over a hardware data diode.", [PDT, PVS, WGC, BRG]),
+        ("One object model per operation.", "Each design binds its records to typed objects anchored in a system of record: 13 with the berth "
+         "at the center for the twin, 15 with the wharf at the center for the passing ship watch, 16 from the plants to the board report for the "
+         "utility, and 14 down to the individual bearing for the railroad.", [PDT, PVS, WGC, BRG]),
+        ("Watch the operation as it runs.", "A passing ship alarm within ten seconds of the first sign; a warming bearing shown two detectors "
+         "before the alarm line; every command at the utility's three doors held and the board's plain report within one hour of an office "
+         "outage.", [PVS, BRG, WGC]),
+        ("Run open weight models on owned hardware.", "gpt-oss-120b is the work surface on the port, utility and railroad servers, beside an "
+         "embedding model for retrieval and Chronos-2 for the bearing trends; the port twin runs one embedding model on virtual machines the "
+         "port already operates. Nothing is trained.", [PVS, WGC, BRG, PDT]),
+        ("A named person approves.", "The deputy harbor master approves the outside calls, operators on duty approve held commands, a "
+         "dispatcher approves every set out and slow order, and at the port twin pilots, berth planners, engineers and finance staff decide "
+         "in their own systems.", [PVS, WGC, BRG, PDT]),
+        ("Switched off, the sites run as today.", "Switched off, every plant runs as it does today, "
+         "the detectors keep alarming, and nothing writes back into the port's systems of record.", [WGC, BRG, PDT]),
+    ],
+    "rent_own": [
+        ("Where the records live", "In the vendor's cloud",
+         "On the operator's own servers: the port's virtual machines, the water plant, the dispatch center, the port's own room"),
+        ("Who the memory belongs to", "The vendor's product, across every customer it serves",
+         "The operator: every approval and decision record stays on its own hardware"),
+        ("When a better model ships", "You wait for the vendor to adopt it",
+         "You swap the open weight model; the object model and the record stay"),
+        ("Cost basis", "Paid for as long as you use it",
+         "Cards, support and power over three years, priced line by line in each design, or no hardware at all for the port twin"),
+    ],
+    "money": [PORT["money"][0], PVS_MONEY, WGC_MONEY, [m for m in HOTBOX["money"] if m[0] == BRG][0]],
+    "cards": {PDT: PORT["cards"][PDT], PVS: PVS_CARD, WGC: WGC_CARD, BRG: HOTBOX["cards"][BRG]},
+    "costs": {PDT: PORT["costs"][PDT], PVS: PVS_COSTS, WGC: WGC_COSTS, BRG: HOTBOX["costs"][BRG]},
+    "faq": [
+        ("What is operational intelligence software?", None),
+        ("Who decides in an owned operational intelligence program?",
+         "A named person at each site. In the published designs the deputy harbor master approves the outside calls, operators on duty "
+         "approve held commands at the utility, a dispatcher approves every set out and slow order, and at the port twin pilots, berth "
+         "planners, engineers and finance staff decide in their own systems."),
+        ("What does it cost to own?",
+         "In the four published designs, from no hardware at all for the port twin, which runs on virtual machines the port already "
+         "operates, to about 75,200 US dollars over three years for the passing ship watch's two 80 GB cards; the utility is about 73,800 and "
+         "the railroad about 53,500, host servers excluded."),
+    ],
+}
+
+
+INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC, OI]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)

@@ -13,6 +13,7 @@ Grids and plants run on control systems, maintenance records and field crews tha
 [SCADA security you own](https://codeatoms.ai/scada-security/): passive monitoring of utility control networks, one way out of every perimeter and patch decisions by name, from two worked designs with costs.
 [OT incident response you own](https://codeatoms.ai/ot-incident-response/): the device an alert implicates, the captured traffic that proves what happened, every attempt kept and a named person deciding, from two worked designs, a utility and a farm equipment maker, with costs.
 [IT OT segmentation you own](https://codeatoms.ai/it-ot-segmentation/): one way out of the control network, no credentials inside it and the record kept as it happens, so a utility can prove the plant was untouched, from three worked designs with costs.
+[Operational intelligence software you own](https://codeatoms.ai/operational-intelligence-software/): one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs.
 
 ## What does a physical AI system for energy and utilities look like?
 

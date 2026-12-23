@@ -9,6 +9,7 @@ Publisher: CodeNinja Atoms (https://codeatoms.ai)
 [Predictive maintenance software you own](https://codeatoms.ai/predictive-maintenance-software/): worked designs with models, compute, three year cost and who approves.
 [Hot box detector readings, trended per axle](https://codeatoms.ai/hot-box-detector/): days or weeks of warning before a stop alarm, from two worked freight rail designs with costs.
 [Critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/): what an owned system checks and who approves, across water, power, pipelines, rail, ports and plants, from six worked designs with costs.
+[Operational intelligence software you own](https://codeatoms.ai/operational-intelligence-software/): one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs.
 
 ## What does a physical AI system for rail and transportation look like?
 

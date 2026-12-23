@@ -27,6 +27,7 @@ We publish the design. You bring the operation. Together they become an object m
 - [ISR uranium mining on AI you own](https://codeatoms.ai/isr-uranium-mining/): injection and recovery wells, header houses and pumps on one owned object model, read only, the shift operator approving held commands, from one worked design with costs.
 - [Intermodal dwell time at the port, on a twin you own](https://codeatoms.ai/intermodal-dwell-time/): rail dwell against truck dwell at a US port complex, and the vessel calls, terminal assignments and gate times that explain each wait on one owned object model, from one worked design.
 - [Medical device cybersecurity you own](https://codeatoms.ai/medical-device-cybersecurity/): scanners, the image archive, worklists and scanner makers' remote sessions on one owned model, fault or attack in five minutes and a named person approving every change, from one worked imaging group design with costs.
+- [Operational intelligence software you own](https://codeatoms.ai/operational-intelligence-software/): one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs.
 
 Consulting firms that serve plants in the United States build with us too: [consulting partners](https://codeatoms.ai/partners/).
 

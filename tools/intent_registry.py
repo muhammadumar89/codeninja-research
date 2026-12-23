@@ -65,6 +65,10 @@ INTENT = [
     ("medical-device-cybersecurity", "Medical device cybersecurity you own",
      "scanners, the image archive, worklists and scanner makers' remote sessions on one owned model, fault or attack in five minutes and a named person approving every change, from one worked imaging group design with costs",
      ["healthcare"], ["hospital-imaging-defence-us"]),
+    ("operational-intelligence-software", "Operational intelligence software you own",
+     "one program watching a port, a water and gas utility and a freight railroad as they run, each with its sources, models, three year cost and named approver, from four worked designs",
+     ["maritime and ports", "energy and utilities", "rail and transportation"],
+     ["port-digital-twin-us", "passing-vessel-safety-us", "water-gas-control-defence-us", "wayside-bearing-watch-us"]),
 ]
 SLUGS = [i[0] for i in INTENT]
 
