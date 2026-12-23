@@ -54,6 +54,14 @@ Source: Pacific Merchant Shipping Association, [San Pedro Bay Ports Container Dw
 - If the drawing and inspection corpus grows into millions of pages: a server of eight 48 GB class cards is about 85,000
 - If a later phase adds a generative work surface: one node of eight 141 GB class GPUs, 320,000 to 420,000
 
+## From ship to train in 24 hours
+
+A container that leaves the ship and is on a train within a day has to be seen as one record from the moment its vessel is called: which berth it lands at, which terminal it is assigned to and when it moves. In September 2026 a box leaving the San Pedro Bay ports by rail waited 7.19 days on average, against 3.18 days for one leaving by truck, in the count cited above.
+
+In the published port twin design the sources are already named: the Port Community System with vessel calls, truck appointments, gate in and out times, terminal assignments and cargo movement messages, the terminal and gate systems and an AIS feed. It runs one open weight model on virtual machines the port already operates, with no hardware to buy.
+
+What the twin adds is the join: every movement bound to its berth and vessel call as a timestamped fact that is never edited, so a late box shows what it waited behind. A rail interchange feed joins the same backbone as one more source, built with you. The twin shows; pilots, berth planners, engineers and finance staff decide in their own systems, and nothing writes back.
+
 ## Build this with us
 
 Bring your berths, terminals, gates and the rail interchange behind them and we design and build the twin with you, on your servers: [Build this with us](https://codeatoms.ai/co-build/maritime-and-ports/). The full design: [a port digital twin you own](https://codeatoms.ai/port-digital-twin/). A port twin runs on an [ontology](https://codeatoms.ai/ontologies/) of the port.

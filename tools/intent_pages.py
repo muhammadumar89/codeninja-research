@@ -1898,6 +1898,19 @@ DWELL = {
                   f'released 15 October 2026.',
                   f"Source: Pacific Merchant Shipping Association, [San Pedro Bay Ports Container Dwell Times for September 2026]({PMSA_URL}), "
                   f"released 15 October 2026."),
+    # ep85 (rd_moves 80cd62ae): a section below the first screen, just above the ask, built only from the PMSA figures already cited
+    # above and the port-digital-twin-us At a glance (sources, model, compute, who decides). The design names no rail source, so the rail
+    # interchange feed stays build work. Revert: drop "pre_build" here; the key is absent on every other spec.
+    "pre_build": ("ship-to-train", "From ship to train in 24 hours", [
+        "A container that leaves the ship and is on a train within a day has to be seen as one record from the moment its vessel is called: "
+        "which berth it lands at, which terminal it is assigned to and when it moves. In September 2026 a box leaving the San Pedro Bay ports "
+        "by rail waited 7.19 days on average, against 3.18 days for one leaving by truck, in the count cited above.",
+        "In the published port twin design the sources are already named: the Port Community System with vessel calls, truck appointments, "
+        "gate in and out times, terminal assignments and cargo movement messages, the terminal and gate systems and an AIS "
+        "feed. It runs one open weight model on virtual machines the port already operates, with no hardware to buy.",
+        "What the twin adds is the join: every movement bound to its berth and vessel call as a timestamped fact that is never edited, so a "
+        "late box shows what it waited behind. A rail interchange feed joins the same backbone as one more source, built with you. "
+        "The twin shows; pilots, berth planners, engineers and finance staff decide in their own systems, and nothing writes back."]),
     "build_html": (f'<p class="ans">Bring your berths, terminals, gates and the rail interchange behind them and we design and build the twin with you, on your servers: '
                    f'<a href="{BASE}/co-build/{COBUILD["maritime and ports"][0]}/">Build this with us</a>. '
                    f'The full design: <a href="{BASE}/port-digital-twin/">a port digital twin you own</a>. '
@@ -2108,6 +2121,9 @@ def build(spec, by, today):
     if xs:
         extra_html += f'<p class="src">{xs[0]}</p>'
         extra_md += [xs[1], ""]
+    pb = spec.get("pre_build")  # optional (id, h2, paragraphs) section just above the ask (ep85); absent on every earlier spec
+    pre_html = (f'<h2 id="{pb[0]}">{E(pb[1])}</h2>' + "".join(f'<p class="ans">{E(x)}</p>' for x in pb[2])) if pb else ""
+    pre_md = ([f"## {pb[1]}", ""] + [x for p in pb[2] for x in (p, "")]) if pb else []
     build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
                    f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
                    f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')
@@ -2130,6 +2146,7 @@ def build(spec, by, today):
             + '<h2 id="cost">What it costs</h2>'
             + f'<p class="ans">{gE("costs_intro", "The cost lines from each design\'s Appendix A, in US dollars over three years. Lines sold only by written quotation are named and left out of the totals.")}</p>'
             + costs
+            + pre_html
             + '<h2 id="build">Build this with us</h2>'
             + build_html
             + exposure_html
@@ -2155,6 +2172,7 @@ def build(spec, by, today):
     md += ["## What it costs", ""]
     for f in spec["designs"]:
         md += [f"### [{short(by[f])}]({by[f]['url']})", ""] + [f"- {x}" for x in spec["costs"][f]] + [""]
+    md += pre_md
     md += ["## Build this with us", "", g("build_md", f"[Build this with us]({BASE}/co-build/rail-transport/) for rail, or build it with us for "
            + " or ".join(f"[{COBUILD[s][1]}]({BASE}/co-build/{COBUILD[s][0]}/)" for s in sorted(secs) if s != "rail and transportation")
            + f" plants. Predictive maintenance is one part of [industrial AI]({BASE}/industrial-ai/)."), ""]
