@@ -45,6 +45,20 @@ Medical device cybersecurity at a provider means knowing, under pressure, which 
 - Power, 58,867 kWh at the US average industrial or commercial price: 5,675 to 8,518
 - Host server, the hardware data diode and the rest of the stack: named in the design, not sized, left out of the totals
 
+## Clean Return readiness: a fixed first engagement
+
+Thirty days, one hospital or imaging group, one fixed price: 17,000 US dollars. CodeNinja Atoms maps your devices, logins, orders and vendor sessions into one object model on hardware inside your network, then runs one clean return drill with the people who would approve.
+
+- **Devices:** every scanner and networked device, from its own service logs and your register, with its software version.
+- **Logins:** every staff and vendor account from the firewall and the directory, each tied to a named person.
+- **Orders:** every order and interface exchange from the radiology information system and the interface server, traced to the scanner that took it.
+- **Vendor sessions:** every scanner maker's remote service session through the gateway, tied to the device it reached.
+- **One clean return drill:** the machines you can prove clean, brought back one named approval at a time, ending in the plain report your medical director and compliance officer would receive.
+
+Fixed price 17,000 US dollars for the thirty days (85 million engineering tokens at 200 US dollars per million, metered and shown on the invoice). The model is gpt-oss-120b, United States origin open weights, self hosted inside your network.
+
+You keep the object model, the clean machine list and the drill record, and the full owned system in the published design builds on them.
+
 ## Build this with us
 
 Bring your scanners, your PACS and the systems behind them, and we design and build the owned system with you, on your hardware: [Build this with us](https://codeatoms.ai/co-build/healthcare/). Watch the problem: [medical imaging cybersecurity when AI driven intrusions reach the imaging center](https://codeatoms.ai/blog/medical-imaging-cybersecurity-ai-driven-intrusions/). Related pages: [critical infrastructure cybersecurity you own](https://codeatoms.ai/critical-infrastructure-cybersecurity/) and [OT incident response you own](https://codeatoms.ai/ot-incident-response/). Medical device cybersecurity runs on a [physical AI](https://codeatoms.ai/physical-ai/) system you own.

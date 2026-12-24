@@ -17,6 +17,21 @@ Recovering from hospital ransomware means bringing the clean machines back first
 5. **Bring machines back one approval at a time.** Every request that would change a scanner, a worklist, the interface server or an account is held until it is a known thing, an allowed move and a yes from a named person; center managers and lead technologists approve at the doors, so nothing returns on its own. ([Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/))
 6. **Report what crossed within the hour.** Interface, gateway and login records replicate into the platform's own store, so the medical director and the compliance officer get a plain report of what crossed a cut door within one hour, even while that door is cut off. ([Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/))
 
+## Downtime readiness self check
+
+Eight yes or no questions for your IT lead and a center manager, about two minutes. The answer is which machines you could prove clean today, the first ones that would come back after a ransomware hit. Your answers never leave your browser.
+
+Run it in the browser: https://codeatoms.ai/hospital-ransomware-recovery/#downtime-readiness-check
+
+1. Is every scanner and networked device on one current list, with its software version? If no: No current device list: a machine nobody listed cannot be shown clean.
+2. Is every login tied to one named person, staff or vendor, with no shared accounts? If no: Logins are not tied to people: nobody can say who reached a machine.
+3. Is every scanner maker's remote service session logged, with who opened it and which device it reached? If no: Vendor sessions are not logged per device: a vendor door could have reached any scanner.
+4. Can you trace an order from the radiology information system, through the interface server, to the scanner that took it? If no: Orders cannot be traced end to end: the interface server cannot be shown untouched.
+5. Is there a backup of the image archive and the order system kept offline, where an intruder on your network could not reach it? If no: No offline backup: the archive and the order system come back only as clean as the network.
+6. Is one named person ready to say yes before each machine comes back after an incident? If no: No named approver: machines come back on guesswork, or not at all.
+7. Are paper downtime forms printed at every center, and do staff know where they are? If no: No paper downtime forms at hand: care slows the moment the systems go off.
+8. Has the team practiced bringing machines back after a cyber incident in the last twelve months? If no: No drill this year: the first return would be the real one.
+
 ## Rent or own
 
 |  | Rented SaaS tool | Owned system |
@@ -44,6 +59,20 @@ Recovering from hospital ransomware means bringing the clean machines back first
 - Support at 8 to 12 percent a year: 8,347 to 13,464, typical 10,434
 - Power, 58,867 kWh at the US average industrial or commercial price: 5,675 to 8,518
 - Host server, the hardware data diode and the rest of the stack: named in the design, not sized, left out of the totals
+
+## Clean Return readiness: a fixed first engagement
+
+Thirty days, one hospital or imaging group, one fixed price: 17,000 US dollars. CodeNinja Atoms maps your devices, logins, orders and vendor sessions into one object model on hardware inside your network, then runs one clean return drill with the people who would approve.
+
+- **Devices:** every scanner and networked device, from its own service logs and your register, with its software version.
+- **Logins:** every staff and vendor account from the firewall and the directory, each tied to a named person.
+- **Orders:** every order and interface exchange from the radiology information system and the interface server, traced to the scanner that took it.
+- **Vendor sessions:** every scanner maker's remote service session through the gateway, tied to the device it reached.
+- **One clean return drill:** the machines you can prove clean, brought back one named approval at a time, ending in the plain report your medical director and compliance officer would receive.
+
+Fixed price 17,000 US dollars for the thirty days (85 million engineering tokens at 200 US dollars per million, metered and shown on the invoice). The model is gpt-oss-120b, United States origin open weights, self hosted inside your network.
+
+You keep the object model, the clean machine list and the drill record, and the full owned system in the published design builds on them.
 
 ## Build this with us
 
