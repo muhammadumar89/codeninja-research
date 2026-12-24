@@ -116,7 +116,7 @@ It was designed for a maker with more than 40,000 connected machines and an elev
 
 - **Sources.** Ten systems it already runs, all read only, from the identity directory and the remote access gateway to the ticketing system.
 - **Object model.** 15 typed objects with 12 typed links, from the connected machine and line station to the account, remote session, command and named approver.
-- **Models.** Three open weight models, self hosted on one node: GLM 5.3 as the main work surface, and gpt-oss-120b and gpt-oss-20b of United States origin under Apache 2.0. The hold or pass decision is a fixed rule, with no model in its path.
+- **Models.** Three open weight models, self hosted on one node, among them gpt-oss-120b and gpt-oss-20b of United States origin under Apache 2.0. The hold or pass decision is a fixed rule, with no model in its path.
 - **Compute.** One node of eight 80 GB GPUs in its own data center, about 10 kW to plan. No cloud service in the path.
 - **Cost.** About 477,000 US dollars to own the node for three years, against about 544,000 on the deepest three year cloud commitment and about 1.45 million on demand.
 - **Who approves.** Every outside command is held until a named person says yes, across five named approval roles. It runs watch only for ninety days before it enforces, and within a day it names everything an intruder touched.
