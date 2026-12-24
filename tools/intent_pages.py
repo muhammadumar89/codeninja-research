@@ -789,26 +789,45 @@ PIPE = {
 }
 
 WAT, FAC = "water-utility-ontology-us", "factory-ontology-rebuild-depot-us"
+# ep86: the rail switch command defense design (a regional freight railroad's dispatch office) joins this page as its eighth design;
+# built only from its At a glance, object model, model register, cost appendix and approvers.
+# Revert: drop RSC from designs, steps, money, cards, costs and faq, and the counts back to seven.
+RSC = "rail-switch-command-defence-us"
+RSC_CARD = ("A regional freight railroad whose wayside controllers run old firmware, some behind cellular modems a signal contractor reaches remotely",
+            "Every controller that can move a switch or signal in a living inventory, and every command compared within ten seconds against the dispatch request, the nearest train and open work orders, read only from nine systems of record; the dispatcher on duty alarmed on any command the record cannot explain",
+            "gpt-oss-120b as the work surface for the morning brief, the one day intrusion report and the drafted protection plan; nomic-embed-text-v2-moe for retrieval; open weights, nothing trained",
+            "One operator-owned server in the dispatch office: one 141 GB HBM class card and one 48 GB PCIe class card; no compute at the wayside, and the ten second comparison is a deterministic join",
+            "About 58,900 to own the two cards (51,800 to 72,600), host server excluded, against about 625,400 to rent the smallest instance that holds a 141 GB card",
+            "The dispatcher acts on the alarm, the signal and communications manager approves every hold on a contractor session, the chief engineer owns the ranked protection plan, and nothing is written to the wayside")
+RSC_COSTS = ["One H200 NVL 141 GB card at published reseller prices: 30,000 to 39,774, typical 32,200",
+             "One L40S 48 GB card: 8,695 to 9,350, typical 8,695",
+             "Support at 8 to 12 percent a year: 9,287 to 17,685, typical 12,269",
+             "Power, 39,946 kWh at the US average industrial or commercial price: 3,851 to 5,780",
+             "Total: 51,833 to 72,589, typical 58,944",
+             "Rented in US East (N. Virginia) on the three year EC2 Instance Savings Plan, all upfront: 625,446 for one p5en.48xlarge, eight 141 GB cards; on demand: 1,663,419",
+             "The host server, the PTP grandmaster and the enclosure with its UPS: named in the paper and not sized"]
+RSC_MONEY = (RSC, "about 58,900 for the two cards, support and power (51,800 to 72,600); host server excluded", "about 625,400, US East", "about 1.66 million",
+             "No ratio is printed: AWS rents 141 GB cards only eight to an instance and the host server is excluded; it would have to cost more than about 566,500 before owning matched the deepest commitment")
 CICS = {
     "slug": "critical-infrastructure-cybersecurity",
     "query": "critical infrastructure cybersecurity",
-    "title": "Critical Infrastructure Cybersecurity: Seven Designs You Own",
+    "title": "Critical Infrastructure Cybersecurity: Eight Designs You Own",
     "h1": "Critical infrastructure cybersecurity you own",
     "desc": ("Critical infrastructure cybersecurity for water, power, pipelines, rail, ports, plants and mines: what owned AI checks and "
-             "who approves. Seven US designs."),
+             "who approves. Eight US designs."),
     "lead": ("Critical infrastructure cybersecurity means knowing every device and every path into the networks that run water, power, pipelines, "
-             "rail, ports, plants and mines, and having the evidence ready when a regulator or an auditor asks. In the seven published designs, an owned system "
+             "rail, ports, plants and mines, and having the evidence ready when a regulator or an auditor asks. In the eight published designs, an owned system "
              "runs on hardware or virtual machines the operator controls, reads the systems already running without writing into the process, "
              "drafts what a person should check, and a named engineer, controller or manager decides."),
-    "designs": [WAT, OTV, PIG, WAY, PDT, FAC, TSF],
+    "designs": [WAT, OTV, PIG, WAY, RSC, PDT, FAC, TSF],
     "cost_stat": ("$54K to $477K", "three year compute to own, priced designs"),
     "eyebrow": "Critical infrastructure cybersecurity",
     "how_h2": "How an owned system checks critical infrastructure",
-    "how_intro": "The seven published designs share the same six steps, from the systems already running to the decision a named person makes.",
+    "how_intro": "The eight published designs share the same six steps, from the systems already running to the decision a named person makes.",
     "ro_intro": ("A rented tool and an owned system can draw the same device list. They differ in where the operator's records go, how the "
                  "system reaches the network, and how the bill is built."),
-    "designs_intro": ("Seven published designs in the United States, one per operation: a water utility, an electric utility, a gas transmission "
-                      "pipeline, a freight railroad, a port authority, a vehicle rebuild depot and a mine. Each is described by class, with its object model, model register "
+    "designs_intro": ("Eight published designs in the United States: a water utility, an electric utility, a gas transmission "
+                      "pipeline, two freight railroads (detector trending and dispatch command defense), a port authority, a vehicle rebuild depot and a mine. Each is described by class, with its object model, model register "
                       "and cost appendix free to reuse under CC BY 4.0."),
     "cards_head": "What it checks",
     "costs_intro": ("The cost lines from each design's Appendix A, in US dollars over three years. Lines sold only by written quotation, or named "
@@ -871,10 +890,12 @@ CICS = {
          "data diode and holds no credentials in the control network; the depot reads every machine through read only OPC UA subscriptions; the port "
          "twin is a read only projection over the systems of record; the pipeline design never addresses a field device; the rail design reads its 29 "
          "wayside detectors read only and connects to no vital circuit, no train control path and no positive train control system; the mine reads eight systems of record and never "
-         "writes into one, and its existing trigger alarm path keeps firing untouched.", [WAT, FAC, PDT, PIG, WAY, TSF]),
+         "writes into one, and its existing trigger alarm path keeps firing untouched; the dispatch office design reads nine systems of record through "
+         "read only connectors, adds nothing at the wayside and never sits in the path of a command.", [WAT, FAC, PDT, PIG, WAY, RSC, TSF]),
         ("Know every device.", "The pipeline design inventories every OT device passively from network taps, with its firmware version, address and "
          "approved logic fingerprint; the utility patch design joins every vendor advisory to the device inventory and its verified configuration "
-         "baseline.", [PIG, OTV]),
+         "baseline; the dispatch office design keeps a living inventory of every controller, modem, switch and signal, reconciled against the "
+         "register, with firmware confirmed from the controllers' own event logs and the contractor's service reports.", [PIG, OTV, RSC]),
         ("One way out, one approved way in.", "Telemetry and evidence leave each pipeline station zone through a hardware one way diode, and model "
          "updates arrive only through a separately approved change path; the water utility's diode makes the read a physical property that cannot "
          "be misconfigured into a write; the mine takes a hardware data diode if its logger network is segregated and carries every model update "
@@ -882,16 +903,19 @@ CICS = {
         ("Run inside the operator's boundary.", "Every model runs as open weights on hardware or virtual machines the operator controls: a utility "
          "server room, a utility data center, a gas control center, the railroad's own data center, the port's own infrastructure inside the "
          "continental United States, the depot's server room inside the government boundary, and the mine's own site server room, with identity "
-         "served on site.", [WAT, OTV, PIG, WAY, PDT, FAC, TSF]),
+         "served on site; the dispatch office design runs in one conditioned room the railroad owns, with no cloud.", [WAT, OTV, PIG, WAY, RSC, PDT, FAC, TSF]),
         ("Draft the check, with its evidence.", "Agents draft the alarm context pack and the permit report, the apply or mitigate disposition and "
          "its change request, and the evidence package, each citing the records behind it; the rail design ranks trend flags into one queue held "
          "under an alert budget agreed with the supervisors; the mine's agents draft each pattern, response and regulator submission, and every "
-         "confirmed pattern is kept as memory the next trigger is read against.", [WAT, OTV, PIG, WAY, TSF]),
+         "confirmed pattern is kept as memory the next trigger is read against; the dispatch office design compares every command against the "
+         "dispatch request, the nearest train and open work orders within ten seconds and drafts ranked protection for the controllers that "
+         "cannot be patched.", [WAT, OTV, PIG, WAY, RSC, TSF]),
         ("A named person decides.", "The operator on shift confirms each alarm context pack, the asset owner approves each patch disposition, a "
          "pipeline controller decides every action, a named person on the railroad decides every set out and every slow order while dispatch "
          "keeps the stop decision, port pilots, planners and engineers decide in their own systems, the depot's test cell operator signs every "
          "release, and at the mine the tailings engineer, the responsible tailings facility engineer and the engineer of record approve every "
-         "pattern, response and regulator submission.", [WAT, OTV, PIG, WAY, PDT, FAC, TSF]),
+         "pattern, response and regulator submission; in the dispatch office the signal and communications manager approves every hold on a "
+         "contractor session and the chief engineer owns the protection plan.", [WAT, OTV, PIG, WAY, RSC, PDT, FAC, TSF]),
     ],
     "rent_own": [
         ("Where the record lives", "In the vendor's cloud",
@@ -913,6 +937,7 @@ CICS = {
          "Owning costs about three quarters of the deepest commitment (0.74); station hardware is priced by quotation"),
         (WAY, "about 54,000 for the card, support and power (52,000 to 57,000); host server by quotation", "about 625,000, US East", "about 1.66 million",
          "No ratio is printed because the host server is quoted separately: it would have to cost more than about 571,000 before owning matched the deepest commitment"),
+        RSC_MONEY,
         (PDT, "no hardware line: the twin runs on virtual machines the port already operates", "not priced: nothing is rented", "not priced",
          "If a later phase adds a generative work surface, one node of eight 141 GB class GPUs is 320,000 to 420,000"),
         (FAC, "about 67,000 (62,000 to 70,000)", "about 104,000 for the same card class, US East", "about 276,000",
@@ -945,6 +970,7 @@ CICS = {
               "One 141 GB GPU card in the railroad's own data center; an NPU edge box at the four camera yard portal",
               "About 54,000 to own the central card (52,000 to 57,000), against about 625,000 to rent",
               "A named person decides every set out and every slow order; dispatch keeps the stop decision, the single reading stop alarm is unchanged, and advisories change no inspection frequency and no job duty"),
+        RSC: RSC_CARD,
         PDT: ("A landlord port authority",
               "One governed picture of berths, channel, vessel and truck movements, leases and documents, a read only projection over 8 operational systems, 5 live sensor feeds and 1 finance backbone",
               "BGE-M3 (568M parameters) for document retrieval; no generative model and no token stream",
@@ -971,6 +997,7 @@ CICS = {
         OTV: CIP["costs"][OTV],
         PIG: PIPE["costs"][PIG],
         WAY: HOTBOX["costs"][WAY],
+        RSC: RSC_COSTS,
         PDT: PORT["costs"][PDT],
         FAC: ["Two card 48 GB L40S server, as configured: 47,191",
               "Support at 8 to 12 percent a year: 11,326 to 16,989, typical 14,157",
@@ -982,14 +1009,16 @@ CICS = {
     "faq": [
         ("What does critical infrastructure cybersecurity take?", None),
         ("Does an owned AI system write into the control network?",
-         "Not in any of the seven published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
+         "Not in any of the eight published designs. The water utility reads its historian through a hardware data diode and holds no credentials in "
          "the control network, the pipeline design never addresses a field device, the rail design connects to no vital circuit, train control "
-         "path or positive train control system, the depot reads machines through read only subscriptions, the "
+         "path or positive train control system, the dispatch office design never sits in the path of a command and writes nothing to the "
+         "wayside, the depot reads machines through read only subscriptions, the "
          "port twin never writes back into a system of record, in the utility patch design no agent applies a patch, and the mine reads its "
          "systems of record and never writes into them."),
         ("Who approves what the system drafts?",
          "A named person, in every design: the operator on shift and the compliance manager at the water utility, the asset owner and the "
-         "compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the port's pilots, planners and engineers in their own systems, "
+         "compliance manager at the electric utility, a pipeline controller, a named person on the railroad for every set out and slow order, the signal "
+         "and communications manager for every hold on a contractor session at the dispatch office, the port's pilots, planners and engineers in their own systems, "
          "the test cell operator and planner at the depot, and the tailings engineer, the responsible tailings facility engineer and the engineer "
          "of record at the mine."),
     ],
