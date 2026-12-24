@@ -91,3 +91,33 @@ EXPOSURE_CHECK = ("ot-exposure-check", "Run the free OT exposure check")
 EXPOSURE_LINKED = ["critical-infrastructure-cybersecurity", "scada-security", "water-cybersecurity", "ot-incident-response",
                    "pipeline-cybersecurity", "medical-device-cybersecurity"]
 assert set(EXPOSURE_LINKED) <= set(SLUGS), EXPOSURE_LINKED
+
+
+# ep86 (24 Dec 2026, rd_moves 5b2d57fb, offer): Clean Return readiness, a fixed scope first engagement for one US hospital or imaging
+# group, scoped from the hospital-imaging-defence-us At a glance (devices, logins, orders and vendor sessions into the object model, one
+# clean return drill). Priced by computation (pricing-estimation skill, 18 Oct 2026 law, engineering rate 200 USD per 1M for a US buyer):
+# 7 read only system integrations x 8M (RIS, interface server, worklist server, scanner service logs, register, firewall and directory,
+# remote service gateway) + 3 cross system queries with citations x 3M (clean machine list, what an account touched, sessions per device)
+# + the drill as one agent mission with gates and approvals 10M + the drill evidence harness 10M = 85M tokens x 200 = 17,000 USD;
+# 85M / (2 forward deployed engineers x 70M a month) = about 18 days of build inside a 30 day window with the group's access and drill.
+# US work: gpt-oss-120b, United States origin open weights. Rendered by intent_pages.py (MDC and HRR "offer") and co_build.py (healthcare).
+# Revert: drop CLEAN_RETURN, the "offer" keys on MDC and HRR, and the OFFERS line in co_build.py.
+CLEAN_RETURN = {
+    "id": "clean-return-readiness",
+    "h2": "Clean Return readiness: a fixed first engagement",
+    "lead": ("Thirty days, one hospital or imaging group, one fixed price: 17,000 US dollars. CodeNinja Atoms maps your devices, logins, "
+             "orders and vendor sessions into one object model on hardware inside your network, then runs one clean return drill with "
+             "the people who would approve."),
+    "scope": [
+        ("Devices", "every scanner and networked device, from its own service logs and your register, with its software version"),
+        ("Logins", "every staff and vendor account from the firewall and the directory, each tied to a named person"),
+        ("Orders", "every order and interface exchange from the radiology information system and the interface server, traced to the scanner that took it"),
+        ("Vendor sessions", "every scanner maker's remote service session through the gateway, tied to the device it reached"),
+        ("One clean return drill", "the machines you can prove clean, brought back one named approval at a time, ending in the plain report "
+         "your medical director and compliance officer would receive"),
+    ],
+    "price": ("Fixed price 17,000 US dollars for the thirty days (85 million engineering tokens at 200 US dollars per million, metered and "
+              "shown on the invoice). The model is gpt-oss-120b, United States origin open weights, self hosted inside your network."),
+    "keep": ("You keep the object model, the clean machine list and the drill record, and the full owned system in the published design "
+             "builds on them."),
+}

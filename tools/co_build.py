@@ -7,6 +7,9 @@ dataset/designs.jsonl); what the partner brings is the operation and its data. A
 with nothing published yet shows its published neighbours as proof.
 
 ep84 (22 Dec 2026): the hub links the free OT exposure check (/ot-exposure-check/, exposure_check.py) under the consulting partners line.
+ep86 (24 Dec 2026): /co-build/healthcare/ carries the Clean Return readiness offer (intent_registry.CLEAN_RETURN, rd_moves 5b2d57fb);
+the hub carries one "For integrators" line to /co-build/integrator-kit.pdf, the systems integrator co build kit (rd_moves 1af56c58),
+copied here from ~/codeninja-launch/distribution/ep86/integrator_kit.pdf when that file exists (written from four published US glances).
     python tools/co_build.py     # before site_index.py (which runs seo.py last)
 """
 import html, json, datetime
@@ -19,6 +22,15 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://codeatoms.ai"
 E = lambda s: html.escape(str(s), quote=True)
 TODAY = datetime.date.today().isoformat()
+# ep86: fixed first engagements shown on a sector page under its recommended path (revert: drop OFFERS and the offer lines below)
+OFFERS = {"healthcare": intent_registry.CLEAN_RETURN}
+# ep86: the systems integrator co build kit (revert: drop KIT, KIT_SRC, KIT_HTML, KIT_MD, the copy in main() and the two integrator lines)
+KIT = "co-build/integrator-kit.pdf"
+KIT_SRC = Path.home() / "codeninja-launch" / "distribution" / "ep86" / "integrator_kit.pdf"
+KIT_WHAT = "four published US designs with their sources, compute, three year cost and who approves, and what each side brings"
+KIT_HTML = (f'<p>For integrators: systems integrators that build for US operators start from the '
+            f'<a href="{BASE}/{KIT}">integrator co build kit (PDF)</a>, {E(KIT_WHAT)}.</p>')
+KIT_MD = f"For integrators: systems integrators that build for US operators start from the [integrator co build kit (PDF)]({BASE}/{KIT}), {KIT_WHAT}."
 
 # The sectors of the design grid (13 from ~/padi/lanes.json, plus healthcare since ep83), in the order the grid lists them.
 # key = url slug, value = (display name, the dataset's sector string or None, one true line about the operation)
@@ -237,8 +249,13 @@ def sector_page(slug, name, ds, neighbours, why, totals):
     you = "".join(f"<div><h3>{E(h)}</h3><p>{E(t)}</p></div>" for h, t in BRING_YOU)
     out = "".join(f"<div><h3>{E(h)}</h3><p>{E(t)}</p></div>" for h, t in OUT)
 
+    of = OFFERS.get(slug)
+    offer = (f'<h2 id="{of["id"]}">{E(of["h2"])}</h2><p>{E(of["lead"])}</p><ul>'
+             + "".join(f"<li><strong>{E(h)}:</strong> {E(t)}.</li>" for h, t in of["scope"]) + "</ul>"
+             + f'<p>{E(of["price"])}</p><p>{E(of["keep"])}</p>') if of else ""
     body = (f'<p class="eyebrow">Co-build · {E(name)}</p><h1>Co-build {E(hl)}</h1>'
             f'<p class="lead">{E(why)}</p>{rec}'
+            f'{offer}'
             f'{bring}'
             f'<h2>What you bring</h2><div class="grid2">{you}</div>'
             f'<h2>What comes out</h2><div class="grid2">{out}</div>'
@@ -279,7 +296,10 @@ def sector_page(slug, name, ds, neighbours, why, totals):
           "License: CC BY 4.0", "", why, "",
           ("Recommended path: start from the nearest published " + a + " design; we extend its object model to your site."
            if covered else f"Recommended path: no {a} design is published yet, so the first one is built with a partner, starting from the published neighbours."), "",
-          "## What we bring", ""]
+          ]
+    if of:
+        md += [f"## {of['h2']}", "", of["lead"], ""] + [f"- **{h}:** {t}." for h, t in of["scope"]] + ["", of["price"], "", of["keep"], ""]
+    md += ["## What we bring", ""]
     md += ([f"- [{d['title']}]({d.get('canonical_url')}) ({d.get('country')}): {d.get('n_objects')} objects, {d.get('n_models')} models"
             + (f", DOI https://doi.org/{d['doi']}" if d.get("doi") else "") for d in ds] if covered else
            [f"- Nearest published work: [{d['title']}]({d.get('canonical_url')}) ({d.get('sector')}, {d.get('country')})" for d in neighbours])
@@ -338,6 +358,7 @@ def main():
             f'<h2>Problems we solve</h2><p>Each page answers one problem in the words buyers search for, from published designs, and ends in an ask to build it with us.</p>'
             f'<ul>{probs}</ul>'
             f'<p>Consulting firms that serve plants in the United States build with us too: <a href="{BASE}/partners/">consulting partners</a>.</p>'
+            + KIT_HTML +
             f'<p>Not sure where your control network stands? <a href="{BASE}/{intent_registry.EXPOSURE_CHECK[0]}/">{E(intent_registry.EXPOSURE_CHECK[1])}</a>: '
             f'ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.</p>'
             f'<ul class="sectorlist">{"".join(items)}</ul>'
@@ -349,6 +370,9 @@ def main():
            "publisher": {"@type": "Organization", "@id": f"{BASE}/#org", "name": "CodeNinja Atoms", "url": f"{BASE}/"},
            "hasPart": [{"@type": "WebPage", "url": f"{BASE}/co-build/{s}/", "name": f"Co-build {headline(n)}"} for s, n, _d, _w in SECTORS]}]
     (ROOT / "co-build").mkdir(exist_ok=True)
+    if KIT_SRC.exists():
+        (ROOT / KIT).write_bytes(KIT_SRC.read_bytes())
+    assert (ROOT / KIT).exists(), KIT
     (ROOT / "co-build" / "index.html").write_text(
         shell("co-build/", title, desc, body, ld, form("Any sector"), "Co-build",
               "One operation and the outcome you want from it. Name the sector in the form and we answer with the nearest published design.", depth=1),
@@ -356,7 +380,7 @@ def main():
     md = ["# Co-build an ontology for your operation", "", f"Canonical: {BASE}/co-build/", "Publisher: CodeNinja Atoms (https://codeatoms.ai)", "",
           "We publish the design. You bring the operation. Together they become an object model your systems can run on.", "",
           f"{totals['designs']} reference architectures are published so far, across {covered} of the {len(SECTORS)} sectors on the grid, in {clist(countries)}.", "",
-          "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", f"Consulting firms that serve plants in the United States build with us too: [consulting partners]({BASE}/partners/).", "", f"Not sure where your control network stands? [{intent_registry.EXPOSURE_CHECK[1]}]({BASE}/{intent_registry.EXPOSURE_CHECK[0]}/): ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.", "", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
+          "## Problems we solve", ""] + [f"- [{a}]({BASE}/{s}/): {w}." for s, a, w, _x, _y in intent_registry.INTENT] + ["", f"Consulting firms that serve plants in the United States build with us too: [consulting partners]({BASE}/partners/).", "", KIT_MD, "", f"Not sure where your control network stands? [{intent_registry.EXPOSURE_CHECK[1]}]({BASE}/{intent_registry.EXPOSURE_CHECK[0]}/): ten yes or no questions, two minutes, your top three exposures and the nearest published design for each. Your answers never leave your browser.", "", "## Sectors", ""] + [f"- [{n}]({BASE}/co-build/{s}/)" + (f": {len(by.get(d, []))} published designs" if d and by.get(d) else ": first design open") for s, n, d, _w in SECTORS] + [
           "", "## What you bring", ""] + [f"- {h}: {t}" for h, t in BRING_YOU] + ["", "## What comes out", ""] + [f"- {h}: {t}" for h, t in OUT]
     (ROOT / "co-build" / "index.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"co-build/: index + {len(SECTORS)} sector pages ({covered} sectors published, {totals['designs']} designs)")

@@ -25,6 +25,8 @@ Each page is one entry in INTENT below, so a later week adds a query by adding o
     /hospital-ransomware-recovery/      "hospital ransomware" (US, 100 to 1K a month; "hospital downtime procedures" 10 to 100; read 23 Dec 2026, ep85)
     /intermodal-dwell-time/             "intermodal dwell time", "rail dwell time port", "on dock rail" (US; Keyword Planner unread 21 Dec 2026, ep83, built on an
                                         auto approved move from the port Shorts; PMSA September 2026 dwell figure cited)
+ep86 (24 Dec 2026): the two healthcare pages carry the Clean Return readiness offer (intent_registry.CLEAN_RETURN) above the ask, and
+/hospital-ransomware-recovery/ carries the downtime readiness self check (RC_CHECK, GA4 check_complete) after How.
 ep84 (22 Dec 2026): the six cyber pages in intent_registry.EXPOSURE_LINKED carry one line to /ot-exposure-check/ (exposure_check.py) under their ask.
 Every number a spec writes beside a design is checked against that design's own files before the page is written (check_numbers).
 Rebuilt by site_index.py after owned_pages.py; seo.py runs last (GA4, canonical, breadcrumbs, markdown alternate, llms-full).
@@ -2218,9 +2220,59 @@ HRR = {
 }
 
 
+# ep86 (24 Dec 2026, rd_moves 5b2d57fb): the Clean Return readiness offer (intent_registry.CLEAN_RETURN) sits just above the ask on
+# both healthcare pages. Revert: drop these two lines.
+MDC["offer"] = "CLEAN_RETURN"
+HRR["offer"] = "CLEAN_RETURN"
+
+# ep86 (24 Dec 2026, rd_moves c1926313, tool): the downtime readiness self check on /hospital-ransomware-recovery/, an optional "check"
+# block placed after How. Eight yes or no questions; the result names which machines of the published design's object model the
+# visitor could prove clean today (a machine is provable only when every question it rests on is yes), the return readiness lines, and
+# the Build this with us ask. Plain HTML plus a short inline script: nothing leaves the browser; GA4 gets one event, check_complete, with
+# the count of machines provable clean, in the try/catch pattern of exposure_check.py (exposure_check_done, e16a3f3).
+# Revert: drop RC_CHECK, the "check" key on HRR and the check_html lines in build().
+RC_CHECK = {
+    "id": "downtime-readiness-check",
+    "h2": "Downtime readiness self check",
+    "intro": ("Eight yes or no questions for your IT lead and a center manager, about two minutes. The answer is which machines you could "
+              "prove clean today, the first ones that would come back after a ransomware hit. Your answers never leave your browser."),
+    # (key, question where yes is the ready answer, the gap in plain words when the answer is no or not sure)
+    "questions": [
+        ("devices", "Is every scanner and networked device on one current list, with its software version?",
+         "No current device list: a machine nobody listed cannot be shown clean."),
+        ("logins", "Is every login tied to one named person, staff or vendor, with no shared accounts?",
+         "Logins are not tied to people: nobody can say who reached a machine."),
+        ("vendors", "Is every scanner maker's remote service session logged, with who opened it and which device it reached?",
+         "Vendor sessions are not logged per device: a vendor door could have reached any scanner."),
+        ("orders", "Can you trace an order from the radiology information system, through the interface server, to the scanner that took it?",
+         "Orders cannot be traced end to end: the interface server cannot be shown untouched."),
+        ("backups", "Is there a backup of the image archive and the order system kept offline, where an intruder on your network could not reach it?",
+         "No offline backup: the archive and the order system come back only as clean as the network."),
+        ("approver", "Is one named person ready to say yes before each machine comes back after an incident?",
+         "No named approver: machines come back on guesswork, or not at all."),
+        ("paper", "Are paper downtime forms printed at every center, and do staff know where they are?",
+         "No paper downtime forms at hand: care slows the moment the systems go off."),
+        ("drill", "Has the team practiced bringing machines back after a cyber incident in the last twelve months?",
+         "No drill this year: the first return would be the real one."),
+    ],
+    # (machine from the published design's object model, the question keys it rests on, what makes it provable)
+    "machines": [
+        ("Scanners", ["devices", "logins", "vendors"], "each one listed, with every login and vendor session that reached it on record"),
+        ("Reading workstations", ["devices", "logins"], "each one listed, with every login on record"),
+        ("Modality worklist server", ["devices", "orders"], "every order it queued traced to its scanner"),
+        ("Interface server", ["orders", "logins"], "every exchange through it traced, and every login on record"),
+        ("Image archive", ["backups", "logins"], "an offline copy to compare against, and every login on record"),
+        ("Radiology information system", ["backups", "orders"], "an offline copy, and every order traced"),
+    ],
+    "ready": ["approver", "paper", "drill"],
+}
+HRR["check"] = RC_CHECK
+
 INTENT = [PMS, CIP, FSMA, PORT, HOTBOX, TAIL, PIPE, CICS, WATER, SCADA, OTIR, FREIGHT, MINE, ITOT, CMAI, ISRP, DWELL, MDC, OI, HRR]
 SLUGS = [s["slug"] for s in INTENT]
 import intent_registry
+import json
+from exposure_check import CSS as XC_CSS  # the check reuses the exposure check's form and result styles (house design, no new look)
 assert SLUGS == intent_registry.SLUGS, ("add the new intent page to tools/intent_registry.py", SLUGS, intent_registry.SLUGS)
 
 
@@ -2292,6 +2344,42 @@ def build(spec, by, today):
     pb = spec.get("pre_build")  # optional (id, h2, paragraphs) section just above the ask (ep85); absent on every earlier spec
     pre_html = (f'<h2 id="{pb[0]}">{E(pb[1])}</h2>' + "".join(f'<p class="ans">{E(x)}</p>' for x in pb[2])) if pb else ""
     pre_md = ([f"## {pb[1]}", ""] + [x for p in pb[2] for x in (p, "")]) if pb else []
+    of = getattr(intent_registry, spec["offer"]) if spec.get("offer") else None  # optional fixed first engagement just above the ask (ep86)
+    offer_html = (f'<h2 id="{of["id"]}">{E(of["h2"])}</h2><p class="ans">{E(of["lead"])}</p><ul class="ans">'
+                  + "".join(f"<li><b>{E(h)}:</b> {E(t)}.</li>" for h, t in of["scope"]) + "</ul>"
+                  + f'<p class="ans">{E(of["price"])}</p><p class="ans">{E(of["keep"])}</p>') if of else ""
+    offer_md = ([f"## {of['h2']}", "", of["lead"], ""] + [f"- **{h}:** {t}." for h, t in of["scope"]] + ["", of["price"], "", of["keep"], ""]) if of else []
+    ck = spec.get("check")  # optional self check after How (ep86); absent on every other spec
+    check_html, check_md = "", []
+    if ck:
+        qh = "".join(f'<fieldset><legend><span class="qn">{i:02d}</span>{E(q)}</legend><div class="yn">'
+                     + "".join(f'<label><input type="radio" name="{k}" value="{v}"> {t}</label>' for v, t in (("yes", "Yes"), ("no", "No"), ("unsure", "Not sure")))
+                     + "</div></fieldset>" for i, (k, q, _g) in enumerate(ck["questions"], 1))
+        cd = {"qs": [{"k": k, "g": g} for k, _q, g in ck["questions"]], "m": [{"n": n, "r": r, "w": w} for n, r, w in ck["machines"]],
+              "ready": ck["ready"], "ask": f"{BASE}/co-build/healthcare/"}
+        js = ("<script>(function(){var D=__D__;var f=document.getElementById('rc-form'),r=document.getElementById('xc-result'),st=f.querySelector('.status');"
+              "function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
+              "f.addEventListener('submit',function(e){e.preventDefault();var A={},miss=[];"
+              "D.qs.forEach(function(q,i){var a=f.querySelector('input[name='+q.k+']:checked');if(!a){miss.push(i+1);return}A[q.k]=a.value==='yes'});"
+              "if(miss.length){st.textContent='Answer every question first. Still open: '+miss.join(', ')+'.';return}st.textContent='';"
+              "var ok=D.m.filter(function(m){return m.r.every(function(k){return A[k]})}),no=D.m.filter(function(m){return !m.r.every(function(k){return A[k]})});"
+              "var gap=function(k){return D.qs.filter(function(q){return q.k===k})[0].g};"
+              "var h='<p class=\"eyebrow\">Your result</p><p class=\"lvl\">'+ok.length+' of '+D.m.length+' machines you could prove clean today</p>';"
+              "h+=ok.length?'<h3>Could come back first</h3><ul class=\"ans\">'+ok.map(function(m){return '<li><b>'+esc(m.n)+'</b>: '+esc(m.w)+'.</li>'}).join('')+'</ul>':'<p class=\"ans\">No machine could be proven clean today, so every one waits on a manual check.</p>';"
+              "if(no.length)h+='<h3>Not provable yet</h3><ul class=\"ans\">'+no.map(function(m){return '<li><b>'+esc(m.n)+'</b>: '+esc(m.r.filter(function(k){return !A[k]}).map(gap).join(' '))+'</li>'}).join('')+'</ul>';"
+              "var rg=D.ready.filter(function(k){return !A[k]});"
+              "h+=rg.length?'<h3>How fast they come back</h3><ul class=\"ans\">'+rg.map(function(k){return '<li>'+esc(gap(k))+'</li>'}).join('')+'</ul>':'<p class=\"ans\">A named approver, paper forms and a drill this year: the return itself is ready.</p>';"
+              "h+='<p class=\"ans\">Bring this result and your device list. We map the machines into one object model and run a clean return drill with you, on your hardware.</p>'"
+              "+'<p><a class=\"ask\" href=\"'+D.ask+'\">Build this with us</a></p><p class=\"src\">Your answers stayed in this browser. Nothing you answered was sent.</p>';"
+              "r.innerHTML=h;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'});"
+              "try{if(window.gtag)gtag('event','check_complete',{machines_clean:ok.length})}catch(x){}});})();</script>")
+        check_html = (f'<style>{XC_CSS}</style><h2 id="{ck["id"]}">{E(ck["h2"])}</h2><p class="ans">{E(ck["intro"])}</p>'
+                      f'<form class="xc" id="rc-form" novalidate><p class="ans">Yes is the ready answer to each. Not sure counts as no.</p>{qh}'
+                      '<p class="status" role="status" aria-live="polite"></p><button type="submit" class="go">See which machines are clean</button></form>'
+                      '<div id="xc-result" hidden aria-live="polite"></div>'
+                      + js.replace("__D__", json.dumps(cd, ensure_ascii=False).replace("</", "<\\/")))
+        check_md = [f"## {ck['h2']}", "", ck["intro"], "", f"Run it in the browser: {BASE}/{spec['slug']}/#{ck['id']}", ""] + \
+                   [f"{i}. {q} If no: {g}" for i, (_k, q, g) in enumerate(ck["questions"], 1)] + [""]
     build_html = g("build_html", f'<p class="ans">Bring your fleet or your plant and we design and build its predictive maintenance software with you, on your hardware: '
                    f'<a href="{BASE}/co-build/rail-transport/">Build this with us</a> for rail, or build it with us for {" or ".join(cob[1:])} plants. '
                    f'Predictive maintenance is one part of <a href="{BASE}/industrial-ai/">industrial AI</a>.</p>')
@@ -2303,6 +2391,7 @@ def build(spec, by, today):
     body = (f'<p class="eyebrow">{gE("eyebrow", "Predictive maintenance")}</p><h1>{E(spec["h1"])}</h1><p class="lead">{E(lead)}</p>{stats}'
             + f'<h2 id="how">{gE("how_h2", how_h2)}</h2>'
             + f'<p class="ans">{gE("how_intro", "Every published design here follows the same six steps, from the sensor to the signed work order.")}</p>' + steps
+            + check_html
             + '<h2 id="rent-or-own">Rent or own</h2>'
             + f'<p class="ans">{gE("ro_intro", "A rented tool and an owned system can watch the same bearing. They differ in where the readings go, who the model gets better for, and how the bill is built.")}</p>'
             + ro
@@ -2315,6 +2404,7 @@ def build(spec, by, today):
             + f'<p class="ans">{gE("costs_intro", "The cost lines from each design\'s Appendix A, in US dollars over three years. Lines sold only by written quotation are named and left out of the totals.")}</p>'
             + costs
             + pre_html
+            + offer_html
             + '<h2 id="build">Build this with us</h2>'
             + build_html
             + exposure_html
@@ -2331,6 +2421,7 @@ def build(spec, by, today):
     md = md_head(spec["h1"], spec["slug"], lead)
     md += [f"{len(ds)} {pl(len(ds), 'worked designs')} · {len(secs)} {pl(len(secs), 'sectors')} · {len(countries)} {pl(len(countries), 'countries')} · {cs} {cl}", ""]
     md += [f"## {how_h2}", ""] + [f"{i}. **{h}** {t}{cite_md(fs)}" for i, (h, t, fs) in enumerate(spec["steps"], 1)] + [""]
+    md += check_md
     md += ["## Rent or own", ""] + md_table(["", "Rented SaaS tool", "Owned system"], [list(r) for r in spec["rent_own"]]) + [""]
     md += md_table(["Design", "Own, three years (USD)", "Rent, deepest three year commitment", "Rent, on demand", "What the arithmetic supports"],
                    [[f"[{short(by[f])}]({by[f]['url']})", o, r, od, w] for f, o, r, od, w in spec["money"]]) + [""]
@@ -2341,12 +2432,18 @@ def build(spec, by, today):
     for f in spec["designs"]:
         md += [f"### [{short(by[f])}]({by[f]['url']})", ""] + [f"- {x}" for x in spec["costs"][f]] + [""]
     md += pre_md
+    md += offer_md
     md += ["## Build this with us", "", g("build_md", f"[Build this with us]({BASE}/co-build/rail-transport/) for rail, or build it with us for "
            + " or ".join(f"[{COBUILD[s][1]}]({BASE}/co-build/{COBUILD[s][0]}/)" for s in sorted(secs) if s != "rail and transportation")
            + f" plants. Predictive maintenance is one part of [industrial AI]({BASE}/industrial-ai/)."), ""]
     md += exposure_md
     md += ["## Questions", ""] + [x for q, t in faq for x in (f"**{q}** {t}", "")]
-    visible = re.sub(r"<[^>]+>", " ", body)
+    own = ([of["h2"], of["lead"], of["price"], of["keep"]] + [h + " " + t for h, t in of["scope"]] if of else []) + \
+          ([ck["h2"], ck["intro"]] + [q + " " + g for _k, q, g in ck["questions"]] + [n + " " + w for n, _r, w in ck["machines"]] if ck else [])
+    for t in own:
+        assert not re.search(r"[A-Za-z]-[A-Za-z]", t.replace("gpt-oss-120b", "")), t[:120]  # house prose: no hyphens in the words ep86 writes
+    visible = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S)  # ep86: the check's inline script and style are not prose
+    visible = re.sub(r"<[^>]+>", " ", visible)
     visible_dash_check(visible, "\n".join(md), spec["title"], spec["desc"])
     assert len(spec["title"]) <= 65 and len(spec["desc"]) <= 155, (len(spec["title"]), len(spec["desc"]))
     write(spec["slug"], spec["title"], spec["desc"], body, ld, md)
