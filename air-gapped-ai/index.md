@@ -19,6 +19,7 @@ Air gapped AI runs entirely inside the operation's own boundary, with no link to
 
 | Design | Sector | Country | What it does |
 |---|---|---|---|
+| [Sovereign AI Reference Architectures for Rail Switch Command Defense at a Regional Freight Railroad in the United States](https://codeatoms.ai/rail-switch-command-defence-us/) | rail and transportation | United States | Sovereign AI for Rail Dispatch That Explains Every Switch Command. |
 | [Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States](https://codeatoms.ai/passing-vessel-safety-us/) | maritime and ports | United States | One Living Picture of the Operation. |
 | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) | healthcare | United States | For a physician owned outpatient imaging group in the United States, the design keeps about a dozen imaging centers reading scans while an intrusion is contained. |
 | [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) | energy and utilities | United States | One Living Picture of the Operation. |

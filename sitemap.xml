@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://codeatoms.ai/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/praxis/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://codeatoms.ai/hyper-ontology/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://codeatoms.ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/praxis/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/hyper-ontology/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/hyper-ontology/developers/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/hyper-pragma/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/hyper-engram/</loc><lastmod>2026-12-16</lastmod></url>
@@ -16,23 +16,23 @@
   <url><loc>https://codeatoms.ai/agentic-memory-architecture/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://codeatoms.ai/developer/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/developer/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/developer/updates/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/sovereign-ai-reference-architectures/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/industrial-ontology-examples/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/industrial-ai-reference-architecture/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/physical-ai-system-design/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/self-improving-ai-system/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/industrial-data-ontology/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/sovereign-ai-architecture/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/physical-ai/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/industrial-ai/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/ontologies/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/self-improving-systems/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/sovereign-ai-reference-architectures/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/industrial-ontology-examples/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/industrial-ai-reference-architecture/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/physical-ai-system-design/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/self-improving-ai-system/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/industrial-data-ontology/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/sovereign-ai-architecture/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/physical-ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/industrial-ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/ontologies/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/self-improving-systems/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/saudi-arabia/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/pakistan/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/air-gapped-ai/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/us-origin-open-weights/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/air-gapped-ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/us-origin-open-weights/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/partners/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/ot-exposure-check/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/predictive-maintenance-software/</loc><lastmod>2026-12-16</lastmod></url>
@@ -42,7 +42,7 @@
   <url><loc>https://codeatoms.ai/hot-box-detector/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/tailings-monitoring/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/pipeline-cybersecurity/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/critical-infrastructure-cybersecurity/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/critical-infrastructure-cybersecurity/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/water-cybersecurity/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/scada-security/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/ot-incident-response/</loc><lastmod>2026-12-22</lastmod></url>
@@ -58,46 +58,46 @@
   <url><loc>https://codeatoms.ai/co-build/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/agriculture-and-earth-observation/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/aviation-manufacturing/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/defense-and-intelligence/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/defense-and-intelligence/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/discrete-manufacturing-and-automotive/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/energy-and-utilities/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/healthcare/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/heavy-industry-and-construction/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/maritime-and-ports/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/mining/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/mining/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/co-build/oil-and-gas/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/rail-transport/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/semiconductors/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/supply-chain-and-logistics/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://codeatoms.ai/co-build/warehousing-and-intralogistics/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/rail-transport/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/semiconductors/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/supply-chain-and-logistics/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/co-build/warehousing-and-intralogistics/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/developer/reference/dataset/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/developer/reference/hyper-ontology-1/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/developer/reference/loader/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/developer/reference/mcp-server/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/agriculture-and-earth-observation/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/aviation-and-aerospace-manufacturing/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/discrete-manufacturing-and-automotive/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/energy-and-utilities/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/discrete-manufacturing-and-automotive/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/energy-and-utilities/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/healthcare/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/heavy-industry-and-construction/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/maritime-and-ports/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/mining/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/oil-and-gas/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/sectors/rail-and-transportation/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/maritime-and-ports/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/mining/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/oil-and-gas/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/sectors/rail-and-transportation/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/semiconductors/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/supply-chain-and-logistics/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://codeatoms.ai/sectors/warehousing-and-intralogistics/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/ai-drone-watch-for-ports-and-wreck-sites/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/ai-drone-watch-for-ports-and-wreck-sites/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-aircraft-parts-shortages/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-lidar-vegetation-mapping/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-mine-haul-truck-maintenance/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/ai-for-railroad-wayside-detectors/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-trainer-aircraft-power-loss/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/ai-for-utility-ot-patch-management/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-wafer-defect-review/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/ai-for-water-plant-network-visibility/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/dont-baptize-the-gpus/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/factory-cybersecurity-battery-plants-ai-cyber-attacks/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/farm-equipment-cybersecurity-what-an-intruder-touched/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/from-a-cisa-advisory-to-a-closed-finding/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/grain-bin-safety-ai-that-locks-the-auger/</loc><lastmod>2026-12-16</lastmod></url>
@@ -111,9 +111,9 @@
   <url><loc>https://codeatoms.ai/blog/physical-ai-system-design-for-supply-chain-and-logistics/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/physical-ai-system-design-for-warehousing/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/physical-ai-system-design-semiconductor-assembly-test-pakistan/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/railway-cybersecurity-ot-you-cannot-patch/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/pipeline-cybersecurity-ai-driven-cyber-attacks/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/port-cyber-defense-ai-you-own/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/railway-cybersecurity-ot-you-cannot-patch/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/self-improving-ai-system-gas-compressor-fleet-saudi-arabia/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/sensing-comes-before-the-model/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/sovereign-ai-architecture-refinery-operations-knowledge-saudi-arabia/</loc><lastmod>2026-12-16</lastmod></url>
@@ -125,11 +125,12 @@
   <url><loc>https://codeatoms.ai/blog/state-of-the-dataset-2026-12-08/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/the-model-register-across-sixteen-designs/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/tracing-listeria-outbreaks-with-ai/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/uranium-mine-cyberattack-backups-not-enough/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/water-utility-cyber-outage-proving-plant-untouched/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://codeatoms.ai/blog/water-utility-cybersecurity-ai-coded-malware/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/blog/what-does-it-take-to-vibe-code-a-truck/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/memos/compression-and-reinflation/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/rail-switch-command-defence-us/</loc><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/rail-switch-command-defence-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/passing-vessel-safety-us/</loc><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/passing-vessel-safety-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/hospital-imaging-defence-us/</loc><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/hospital-imaging-defence-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/water-gas-control-defence-us/</loc><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/water-gas-control-defence-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-20</lastmod></url>
@@ -182,6 +183,7 @@
   <url><loc>https://codeatoms.ai/sovereign-hse-pakistan/</loc><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/sovereign-hse-pakistan/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://codeatoms.ai/truck-turn-container-terminal-us/</loc><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/truck-turn-container-terminal-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/wildfire-risk-distribution-us/</loc><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_01.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_02.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_03.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_04.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_05.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_06.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_07.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_08.png</image:loc></image:image><image:image><image:loc>https://codeatoms.ai/wildfire-risk-distribution-us/figures/figure_09.png</image:loc></image:image><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://codeatoms.ai/rail-switch-command-defence-us/paper/rail-switch-command-defence-us.pdf</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://codeatoms.ai/passing-vessel-safety-us/paper/passing-vessel-safety-us.pdf</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://codeatoms.ai/hospital-imaging-defence-us/paper/hospital-imaging-defence-us.pdf</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://codeatoms.ai/water-gas-control-defence-us/paper/water-gas-control-defence-us.pdf</loc><lastmod>2026-12-20</lastmod></url>

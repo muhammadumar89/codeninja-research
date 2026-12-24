@@ -4,20 +4,20 @@ Canonical: https://codeatoms.ai/industrial-data-ontology/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 51 industrial data ontologies, one per real operation across 13 sectors in the United States (26), Saudi Arabia (13), Pakistan (11), Germany (1): 750 objects, 2477 properties and 647 links, 663 of the 750 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
+An industrial data ontology is a typed model of the data an industrial operation already holds: each asset, record, event, site and person becomes an object with properties and status values, anchored in the system of record that holds its data, and joined to the others by typed links. CodeNinja Atoms has published 52 industrial data ontologies, one per real operation across 13 sectors in the United States (27), Saudi Arabia (13), Pakistan (11), Germany (1): 765 objects, 2514 properties and 660 links, 678 of the 765 objects anchored in a named source system. Each is hyper-ontology/1 JSON under CC BY 4.0.
 
 Looking for the standard? Industrial Data Ontology (IDO) is also the name of ISO 23726-3, the OWL 2 upper ontology from the POSC Caesar Association that began as ISO 15926 part 14; it classes objects in general, and the models here name the objects one operation actually runs on. See the section ISO 15926 and the Industrial Data Ontology (IDO) below.
 
-All 750 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
+All 765 objects as one table: objects.jsonl in https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures · format: https://codeatoms.ai/developer/reference/hyper-ontology-1/
 
 ## What an industrial data ontology holds
 
 | Kind | Objects | What it is | Examples from the published models |
 |---|---|---|---|
-| record | 210 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
-| asset | 185 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
-| event | 105 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
-| site | 55 | a place the operation runs: a station, a field, a centre | Compressor Station, Wellfield, Section |
+| record | 213 | what the operation writes down: work orders, tickets, findings, calibrations | Warning, Disposition, Incident/Accident Record |
+| asset | 191 | equipment and other physical things the operation owns and maintains | Formed structural part, Commuter car, Operating Facility / Site |
+| event | 107 | something that happens at a time: an alarm, a fault, a mission | Flight Mission, Condition Anomaly Alert, Active fault |
+| site | 59 | a place the operation runs: a station, a field, a centre | Compressor Station, Wellfield, Section |
 | actor | 54 | a role that acts on the operation: a desk, a crew, an officer | Control room operator, Operator on Duty, Mechanical desk controller |
 | measure | 41 | a reading, sample or score taken from the operation | Monitored point, Detector Reading, Criticality index |
 | document | 39 | a report, letter or dataset the operation keeps | QA/QC Accuracy Report, Shift log entry, Agent draft |
@@ -30,11 +30,11 @@ All 750 objects as one table: objects.jsonl in https://huggingface.co/datasets/C
 
 | Part | What it is | In the published models |
 |---|---|---|
-| Object | one thing the operation tracks, with a kind | 750 objects across 51 models |
-| Properties | what the operation records about the object | 2477 properties |
-| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 663 of 750 objects name one |
-| Status vocabulary | the fixed values the object's state can take | 177 of 750 objects carry one |
-| Typed links | typed relations to other objects in the same model | 647 links, 623 of them named |
+| Object | one thing the operation tracks, with a kind | 765 objects across 52 models |
+| Properties | what the operation records about the object | 2514 properties |
+| Anchor | the system of record that already holds the object's data; the ontology reads it and never replaces it | 678 of 765 objects name one |
+| Status vocabulary | the fixed values the object's state can take | 178 of 765 objects carry one |
+| Typed links | typed relations to other objects in the same model | 660 links, 636 of them named |
 
 ## ISO 15926 and the Industrial Data Ontology (IDO)
 
@@ -44,6 +44,7 @@ Searchers for this term often mean the Industrial Data Ontology (IDO), a W3C OWL
 
 | Design | Sector | Country | Objects | Links | Anchored | JSON | DOI |
 |---|---|---|---|---|---|---|---|
+| [Sovereign AI Reference Architectures for Rail Switch Command Defense at a Regional Freight Railroad in the United States](https://codeatoms.ai/rail-switch-command-defence-us/) | rail and transportation | United States | 15 | 13 | 15 of 15 | https://codeatoms.ai/rail-switch-command-defence-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States](https://codeatoms.ai/passing-vessel-safety-us/) | maritime and ports | United States | 15 | 12 | 15 of 15 | https://codeatoms.ai/passing-vessel-safety-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Hospital Imaging Continuity and Defense at an Outpatient Imaging Group in the United States](https://codeatoms.ai/hospital-imaging-defence-us/) | healthcare | United States | 15 | 11 | 15 of 15 | https://codeatoms.ai/hospital-imaging-defence-us/ontology/objects.json |  |
 | [Sovereign AI Reference Architectures for Water, Wastewater and Gas Control Defense at a Municipal Utility in the United States](https://codeatoms.ai/water-gas-control-defence-us/) | energy and utilities | United States | 16 | 12 | 16 of 16 | https://codeatoms.ai/water-gas-control-defence-us/ontology/objects.json |  |

@@ -4,7 +4,27 @@ Canonical: https://codeatoms.ai/industrial-ontology-examples/
 License: CC BY 4.0
 Publisher: CodeNinja Atoms (https://codeatoms.ai)
 
-An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 51 published industrial ontology examples, 750 objects and 647 links in all, one per real operation across 13 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+An industrial ontology is a typed model of a physical operation: its assets, records, events and people as objects, each with properties, status values and named links to the others, anchored in the systems that already hold the data. Below are 52 published industrial ontology examples, 765 objects and 660 links in all, one per real operation across 13 sectors. Each downloads as hyper-ontology/1 JSON under CC BY 4.0.
+
+## Sovereign AI Reference Architectures for Rail Switch Command Defense at a Regional Freight Railroad in the United States (rail and transportation, United States)
+
+Design: https://codeatoms.ai/rail-switch-command-defence-us/ · JSON: https://codeatoms.ai/rail-switch-command-defence-us/ontology/objects.json
+
+- Control (site, in Computer aided dispatch system)
+- Wayside controller (asset, in Spreadsheet register)
+- Cellular modem (asset, in Spreadsheet register)
+- Powered switch (asset, in Positive train control back office server)
+- Signal (asset, in Computer aided dispatch system)
+- Crossing site (site, in Spreadsheet register)
+- Detector site (site, in Detector and crossing servers)
+- Train (asset, in Computer aided dispatch system)
+- Track authority (record, in Computer aided dispatch system)
+- Work order (record, in Maintenance management system)
+- Employee and contractor account (record, in Directory)
+- Remote session (event, in Remote access gateway)
+- Command record (event, in Code line and radio network)
+- Internet facing system (asset, in Spreadsheet register)
+- Station (site, in Spreadsheet register)
 
 ## Sovereign AI Reference Architectures for Passing Vessel Safety at a Public River Port in the United States (maritime and ports, United States)
 

@@ -1,0 +1,274 @@
+{
+ "package": "hyper-ontology/1",
+ "designed_with": "Praxis",
+ "implemented_with": "Hyper Ontology",
+ "paper": {
+  "title": "Sovereign AI Reference Architectures for Rail Switch Command Defense at a Regional Freight Railroad in the United States",
+  "url": "https://codeatoms.ai/rail-switch-command-defence-us/",
+  "doi": ""
+ },
+ "sector": "rail and transportation",
+ "country": "United States",
+ "scenario": "an illustrative scenario; the operator is described by class, never by name: a regional freight railroad in the United States running several hundred route miles of main line and branch lines from one dispatch office, with powered switches and signals at dozens of control points, crossing warning devices, wayside detectors, an outside signal contractor that reaches some controllers through cellular modems, and a small IT team with no security operations staff, reading nine systems of record and never sitting in the path of a command",
+ "source": "chapter 5 of the paper (the fifteen objects in 5.1, the human loop in 5.2, the control record in 5.3), the properties and the thirteen labelled typed links of Figure 4, and the anchors of Table 8 with the three rows it left out (command record, internet facing system, station, from 5.1 and Figure 4); Figure 4 also draws two unlabelled lines (internet facing system to station, station to wayside controller) that carry no link here; the status vocabulary is from 5.3; properties the figure truncates are left out",
+ "write_paths": [
+  "the integration adapter tier, read only against every system of record, never in a command path",
+  "the hold action on remote sessions at the remote access gateway, the one protective write, on a named approval",
+  "tickets the agents open in the maintenance management system"
+ ],
+ "human_loop": "the dispatcher on duty receives the unexplained command alarm with the controller, the switch, the train and the command's source; the signal and communications manager reads the morning brief and approves gateway holds; the chief engineer owns the ranked protection plan; the superintendent of operations reads the one day report; nothing writes to the wayside and every protective change carries a named approval on immutable evidence",
+ "objects": [
+  {
+   "id": "control",
+   "label": "Control",
+   "kind": "site",
+   "anchored_in": "Computer aided dispatch system",
+   "properties": [
+    "Control number",
+    "Milepost and track",
+    "Powered switches and signals at the point",
+    "Dispatcher territory",
+    "Hazardous traffic routes passing"
+   ],
+   "status_vocabulary": [
+    "Normal",
+    "Restricted",
+    "Suspect",
+    "Out of service"
+   ],
+   "links": [
+    {
+     "to": "track-authority",
+     "label": "carries"
+    },
+    {
+     "to": "crossing-site",
+     "label": "protects"
+    },
+    {
+     "to": "station",
+     "label": "feeds"
+    }
+   ]
+  },
+  {
+   "id": "wayside-controller",
+   "label": "Wayside controller",
+   "kind": "asset",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Maker and model",
+    "Firmware version"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "control",
+     "label": "serves"
+    },
+    {
+     "to": "cellular-modem",
+     "label": "reaches through"
+    }
+   ]
+  },
+  {
+   "id": "cellular-modem",
+   "label": "Cellular modem",
+   "kind": "asset",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Modem identity",
+    "Controller served",
+    "Remote reachability"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "remote-session",
+     "label": "carries"
+    }
+   ]
+  },
+  {
+   "id": "powered-switch",
+   "label": "Powered switch",
+   "kind": "asset",
+   "anchored_in": "Positive train control back office server",
+   "properties": [
+    "Switch number",
+    "Control",
+    "Normal position"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "control",
+     "label": "belongs to"
+    }
+   ]
+  },
+  {
+   "id": "signal",
+   "label": "Signal",
+   "kind": "asset",
+   "anchored_in": "Computer aided dispatch system",
+   "properties": [
+    "Signal number",
+    "Control"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "crossing-site",
+   "label": "Crossing site",
+   "kind": "site",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Crossing number",
+    "Warning devices",
+    "Controller"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "detector-site",
+   "label": "Detector site",
+   "kind": "site",
+   "anchored_in": "Detector and crossing servers",
+   "properties": [
+    "Detector type"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "train",
+   "label": "Train",
+   "kind": "asset",
+   "anchored_in": "Computer aided dispatch system",
+   "properties": [
+    "Train symbol",
+    "Locomotives and cars"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "track-authority",
+   "label": "Track authority",
+   "kind": "record",
+   "anchored_in": "Computer aided dispatch system",
+   "properties": [
+    "Authority number",
+    "Limits",
+    "Train"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "train",
+     "label": "governs"
+    }
+   ]
+  },
+  {
+   "id": "work-order",
+   "label": "Work order",
+   "kind": "record",
+   "anchored_in": "Maintenance management system",
+   "properties": [
+    "Work order number",
+    "Asset and location",
+    "Description"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "control",
+     "label": "references"
+    }
+   ]
+  },
+  {
+   "id": "account",
+   "label": "Employee and contractor account",
+   "kind": "record",
+   "anchored_in": "Directory",
+   "properties": [
+    "Account name"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "remote-session",
+   "label": "Remote session",
+   "kind": "event",
+   "anchored_in": "Remote access gateway",
+   "properties": [
+    "Session identity",
+    "Account",
+    "Target controller or server"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "account",
+     "label": "authenticates as"
+    }
+   ]
+  },
+  {
+   "id": "command-record",
+   "label": "Command record",
+   "kind": "event",
+   "anchored_in": "Code line and radio network",
+   "properties": [
+    "Command identity",
+    "Controller addressed"
+   ],
+   "status_vocabulary": [],
+   "links": [
+    {
+     "to": "wayside-controller",
+     "label": "addresses"
+    },
+    {
+     "to": "powered-switch",
+     "label": "moves"
+    },
+    {
+     "to": "signal",
+     "label": "changes"
+    }
+   ]
+  },
+  {
+   "id": "internet-facing-system",
+   "label": "Internet facing system",
+   "kind": "asset",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "System name and type"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  },
+  {
+   "id": "station",
+   "label": "Station",
+   "kind": "site",
+   "anchored_in": "Spreadsheet register",
+   "properties": [
+    "Station identity",
+    "Site",
+    "Channels carried"
+   ],
+   "status_vocabulary": [],
+   "links": []
+  }
+ ]
+}
