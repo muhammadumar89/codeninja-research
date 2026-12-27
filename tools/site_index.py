@@ -1,5 +1,5 @@
 """Rebuild the crawlable index for every paper in this repository: the research
-index page (index.html at the repo root, served by GitHub Pages), sitemap.xml
+index page (platform/index.html; the root index.html is the Technologies of Freedom wall and is not built here), sitemap.xml
 and llms.txt. Run after adding or changing a paper folder.
 
     python tools/site_index.py
@@ -14,6 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brand, featured, impact
 
 ROOT = Path(__file__).resolve().parent.parent
+HOME = "platform"  # where this builder's homepage lives; the root is the wall
+WALL = '<meta name="tof-api" content="static">'
+REL = re.compile(r'\b(href|src|poster)="(?!https?:|//|/|#|mailto:|tel:|data:|javascript:)([^"]*)"')
 BASE = "https://codeatoms.ai"
 
 
@@ -276,8 +279,18 @@ def main():
 {landing(ps, sols)}
 {brand.SCRIPT}{FILTER}
 </body></html>"""
-    (ROOT / "index.html").write_text(page, encoding="utf-8")
-    urls = [f"{BASE}/", f"{BASE}/praxis/", f"{BASE}/hyper-ontology/", f"{BASE}/hyper-ontology/developers/", f"{BASE}/hyper-pragma/", f"{BASE}/hyper-engram/", f"{BASE}/about/", f"{BASE}/contact/", f"{BASE}/infinity-founders/", f"{BASE}/infinity-founders/talk-to-us/", f"{BASE}/infinity-founders/waitlist/", f"{BASE}/padi/", f"{BASE}/memos/", f"{BASE}/agentic-memory-architecture/", f"{BASE}/sectors/", f"{BASE}/blog/", f"{BASE}/developer/", f"{BASE}/developer/updates/", f"{BASE}/sovereign-ai-reference-architectures/", f"{BASE}/industrial-ontology-examples/", f"{BASE}/industrial-ai-reference-architecture/", f"{BASE}/physical-ai-system-design/", f"{BASE}/self-improving-ai-system/", f"{BASE}/industrial-data-ontology/", f"{BASE}/sovereign-ai-architecture/", f"{BASE}/physical-ai/", f"{BASE}/industrial-ai/", f"{BASE}/ontologies/", f"{BASE}/self-improving-systems/", f"{BASE}/saudi-arabia/", f"{BASE}/pakistan/", f"{BASE}/air-gapped-ai/", f"{BASE}/us-origin-open-weights/", f"{BASE}/partners/", f"{BASE}/ot-exposure-check/"] + [f"{BASE}/{q}/" for q in __import__("intent_pages").SLUGS] + [f"{BASE}/co-build/"] + [f"{BASE}/co-build/{q.parent.name}/" for q in sorted((ROOT / "co-build").glob("*/index.html"))] + [f"{BASE}/developer/reference/{q.parent.name}/" for q in sorted((ROOT / "developer" / "reference").glob("*/index.html"))] + [f"{BASE}/sectors/{q.parent.name}/" for q in sorted((ROOT / "sectors").glob("*/index.html"))] + [f"{BASE}/blog/{q.parent.name}/" for q in sorted((ROOT / "blog").glob("*/index.html"))] + [f"{BASE}/memos/{q.parent.name}/" for q in sorted((ROOT / "memos").glob("*/index.html"))] + [f"{BASE}/{p['slug']}/" for p in ps] + [p["pdf"] for p in ps if p["pdf"]]
+    # The front page of codeatoms.ai is the Technologies of Freedom wall since 27 Dec 2026 (Umar). It is built by
+    # publish_home.py in the technologies-of-freedom repository and is never written here. This page lives at /platform/.
+    wall = ROOT / "index.html"
+    assert WALL in wall.read_text(encoding="utf-8"), "the root index.html is not the wall: restore it with git before building"
+    page = REL.sub(lambda m: f'{m.group(1)}="/{"" if m.group(2) in (".", "./") else m.group(2).removeprefix("./")}"', page)
+    for tag in (f'<link rel="canonical" href="{BASE}/">', f'<meta property="og:url" content="{BASE}/">'):
+        assert tag in page, tag
+        page = page.replace(tag, tag.replace(f'{BASE}/"', f'{BASE}/{HOME}/"'))
+    (ROOT / HOME).mkdir(exist_ok=True)
+    (ROOT / HOME / "index.html").write_text(page, encoding="utf-8")
+    assert WALL in wall.read_text(encoding="utf-8")
+    urls = [f"{BASE}/", f"{BASE}/{HOME}/", f"{BASE}/praxis/", f"{BASE}/hyper-ontology/", f"{BASE}/hyper-ontology/developers/", f"{BASE}/hyper-pragma/", f"{BASE}/hyper-engram/", f"{BASE}/about/", f"{BASE}/contact/", f"{BASE}/infinity-founders/", f"{BASE}/infinity-founders/talk-to-us/", f"{BASE}/infinity-founders/waitlist/", f"{BASE}/padi/", f"{BASE}/memos/", f"{BASE}/agentic-memory-architecture/", f"{BASE}/sectors/", f"{BASE}/blog/", f"{BASE}/developer/", f"{BASE}/developer/updates/", f"{BASE}/sovereign-ai-reference-architectures/", f"{BASE}/industrial-ontology-examples/", f"{BASE}/industrial-ai-reference-architecture/", f"{BASE}/physical-ai-system-design/", f"{BASE}/self-improving-ai-system/", f"{BASE}/industrial-data-ontology/", f"{BASE}/sovereign-ai-architecture/", f"{BASE}/physical-ai/", f"{BASE}/industrial-ai/", f"{BASE}/ontologies/", f"{BASE}/self-improving-systems/", f"{BASE}/saudi-arabia/", f"{BASE}/pakistan/", f"{BASE}/air-gapped-ai/", f"{BASE}/us-origin-open-weights/", f"{BASE}/partners/", f"{BASE}/ot-exposure-check/"] + [f"{BASE}/{q}/" for q in __import__("intent_pages").SLUGS] + [f"{BASE}/co-build/"] + [f"{BASE}/co-build/{q.parent.name}/" for q in sorted((ROOT / "co-build").glob("*/index.html"))] + [f"{BASE}/developer/reference/{q.parent.name}/" for q in sorted((ROOT / "developer" / "reference").glob("*/index.html"))] + [f"{BASE}/sectors/{q.parent.name}/" for q in sorted((ROOT / "sectors").glob("*/index.html"))] + [f"{BASE}/blog/{q.parent.name}/" for q in sorted((ROOT / "blog").glob("*/index.html"))] + [f"{BASE}/memos/{q.parent.name}/" for q in sorted((ROOT / "memos").glob("*/index.html"))] + [f"{BASE}/{p['slug']}/" for p in ps] + [p["pdf"] for p in ps if p["pdf"]]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     entries = "".join(f"""  <entry><title>{html.escape(p['title'])}</title><link href="{BASE}/{p['slug']}/"/><id>{BASE}/{p['slug']}/</id><updated>{p['date']}T00:00:00Z</updated><summary>{html.escape(p['description'])}</summary></entry>\n""" for p in ps)

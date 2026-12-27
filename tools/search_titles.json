@@ -77,7 +77,7 @@
   "query": "page's only named query 'site.aws.amazon.com \"g6e.xlarge\" \"1.861\"' (10 impressions at 7.7); the page's Appendix A prices two g6e.xlarge at 1.861 dollars an hour, so the title answers it in the paper's own words; page at 15 impressions, position 7.2, 0 clicks, 28 days in Search Console read 22 Oct 2026; rd_keywords.py pick on 22 Oct 2026",
   "fixed": "2026-10-22"
  },
- "": {
+ "platform": {
   "meta_description": "CodeNinja Atoms is building a sovereign AI operating system for the physical world: open reference architectures for physical AI, designed on Praxis.",
   "meta_fixed": "2026-11-03",
   "why": "meta description only (Bing flags over 160 characters); title, H1 and body stay the page's own"
