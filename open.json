@@ -1,5 +1,50 @@
 [
  {
+  "id": "voxtral-town-hall-counter",
+  "by": "frenchstack",
+  "t": "At a French town hall counter, people explain their case out loud and the clerk types it. A small open speech model made in France, on the town's own machine, could write the request as it is spoken, and no voice leaves the building.",
+  "on": [
+   {
+    "n": "Voxtral-Mini-4B-Realtime-2602",
+    "by": "Mistral AI",
+    "lic": "Apache 2.0",
+    "u": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+   }
+  ],
+  "at": "2026-12-28T09:11:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "bienenelfe-utility-papers",
+  "by": "energy",
+  "t": "A city utility in Germany keeps its rules, tenders and fault reports in German. An open German and English model on its own servers could draft replies from those papers, with a person checking each one before it goes out.",
+  "on": [
+   {
+    "n": "Bienenelfe-1.1",
+    "by": "Aleph Alpha",
+    "lic": "Apache 2.0",
+    "u": "https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1"
+   }
+  ],
+  "at": "2026-12-28T09:04:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "embed-inspection-photo-search",
+  "by": "rail",
+  "t": "A railway holds years of track inspection photos and video that nobody can search. A small open model that matches pictures and video to words could let an inspector type a fault and find every time it was seen, on the railway's own disks.",
+  "on": [
+   {
+    "n": "Mistral-Multimodal-Embed-1B",
+    "by": "Mistral AI",
+    "lic": "Apache 2.0",
+    "u": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+   }
+  ],
+  "at": "2026-12-28T08:57:00Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "kindi-old-pcs-private-assistant",
   "by": "opensoftware",
   "t": "A district office has ten year old PCs and no budget for new graphics cards. An open engine made to run language models on cheap and old cards could give it a private assistant on the machines it already owns, with nothing sent outside.",
