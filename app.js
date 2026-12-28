@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=aad854b7d9'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=a4f3ede7ec'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -73,14 +73,17 @@ const post=id=>posts().find(p=>p.id===id);
 const kids=id=>st.posts.filter(p=>p.re===id).sort((a,b)=>a.ts-b.ts);
 const nRe=id=>kids(id).length,nRp=id=>LIVE?(post(id)||{}).reposts||0:st.rp.filter(r=>r.id===id).length+st.posts.filter(p=>p.q===id).length,nLk=id=>LIVE?(post(id)||{}).likes||0:st.like.includes(id)?1:0;
 const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
-function forYou(){ /* newest first, then no author twice in a row. The real ranking comes later. */
-  const all=posts().filter(p=>!p.re&&visible(p)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
+function forYou(){ /* the wall opens with the highest impact ideas from people and the community, the box's own order
+  (Umar, 28 Dec 2026: it starts from maximum impact, not from his video). Then newest first, no author twice in a row. */
+  const first=seeking().filter(p=>p.imp&&visible(p)).slice(0,3),fid=new Set(first.map(p=>p.id));
+  const all=posts().filter(p=>!p.re&&visible(p)&&!fid.has(p.id)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
   /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
   const he=all.filter(p=>p.o&&p.o.hero),op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
   while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
   while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
-  /* a person's own videos: the newest on top, the older ones one in six */
-  for(let i=0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
+  o.unshift(...first);
+  /* a person's own videos take their place in the feed, one in six, never first */
+  for(let i=first.length?5:0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
   /* after every three posts, one that celebrates an open source hero (Umar, 28 Dec 2026) */
   for(let i=3;he.length&&i<=o.length;i+=4)o.splice(i,0,he.shift());
   return o.map(p=>({p}))}
@@ -351,11 +354,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=aad854b7d9')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=a4f3ede7ec')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
