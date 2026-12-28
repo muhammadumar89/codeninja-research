@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=965d93ad59'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=f2c065eadd'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -199,7 +199,8 @@ const builtOn=id=>st.posts.filter(p=>p.q===id);
 // Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
 const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
-const problemCell=p=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small>Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
+const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
+const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}${p.imp?' \u00b7 Impact '+Math.round(p.imp):''}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
 const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
 const grownCell=p=>{const n=builtOn(p.id).length;return`<div class="tr gr"><a href="#i-${E(p.id)}"><b>${E(p.d.t)}</b><small>${n?n+(n===1?' idea grew from this':' ideas grew from this'):'Nothing has grown from this yet'}</small></a><button class="bk sm" data-a="buildon" data-id="${E(p.id)}">Build on</button></div>`};
 function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids.length&&!p.d)return'';
@@ -207,7 +208,7 @@ function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids
   return`<section class="lin"><h3>Lineage</h3>${from?row(from,'Grew from'):''}${kids.map(k=>row(k,'Grew into')).join('')}${!kids.length?`<p class="mut">Nothing has grown from this yet. <button class="blue" data-a="buildon" data-id="${E(p.id)}">Build on it</button></p>`:''}</section>`}
 function side(){const[v]=route(),m=me();
   const sug=['codeatoms',...live()].filter(h=>!st.fol.includes(h)).slice(0,3);
-  $('#side').innerHTML=`<div>${v==='explore'?'':`<div class="sr"><label>${ic('search')}<input id="sq" type="search" placeholder="Search" aria-label="Search"></label></div>`}<section class="box"><h2>Technologies of Freedom</h2><p>Open ideas for sovereign AI in the physical world. Each one comes with its reference architecture.</p><button class="bk${m?'':' bb'}" data-a="${m?'compose':'join'}">${m?'Share your idea':'Join'}</button></section><section class="box"><h2>Problems seeking builders</h2>${seeking().slice(0,4).map(problemCell).join('')}<a class="more" href="#explore">Show more</a></section><section class="box"><h2>Build on this</h2>${grown().slice(0,3).map(grownCell).join('')}</section><div class="foot"><a href="#platform">Platform</a><a href="https://codeatoms.ai/praxis/" target="_blank" rel="noopener">Praxis</a><a href="https://codeatoms.ai/infinity-founders/" target="_blank" rel="noopener">Infinity Founders</a><a href="https://codeatoms.ai/sovereign-ai-reference-architectures/" target="_blank" rel="noopener">Research</a><span>© 2026 Code Atoms</span></div></div>`}
+  $('#side').innerHTML=`<div>${v==='explore'?'':`<div class="sr"><label>${ic('search')}<input id="sq" type="search" placeholder="Search" aria-label="Search"></label></div>`}<section class="box"><h2>Technologies of Freedom</h2><p>Open ideas for sovereign AI in the physical world. Each one comes with its reference architecture.</p><button class="bk${m?'':' bb'}" data-a="${m?'compose':'join'}">${m?'Share your idea':'Join'}</button></section><section class="box"><h2>${BOXT}</h2>${seeking().slice(0,4).map(problemCell).join('')}<a class="more" href="#explore">Show more</a></section><section class="box"><h2>Build on this</h2>${grown().slice(0,3).map(grownCell).join('')}</section><div class="foot"><a href="#platform">Platform</a><a href="https://codeatoms.ai/praxis/" target="_blank" rel="noopener">Praxis</a><a href="https://codeatoms.ai/infinity-founders/" target="_blank" rel="noopener">Infinity Founders</a><a href="https://codeatoms.ai/sovereign-ai-reference-architectures/" target="_blank" rel="noopener">Research</a><span>© 2026 Code Atoms</span></div></div>`}
 function draw(keep){const[v,arg]=route(),y=scrollY;document.body.dataset.d=st.d;
   nav();side();$('#main').innerHTML=V[v](arg);
   let j=$('#joinbar');if(!me()&&!j){j=document.createElement('div');j.id='joinbar';j.className='join';j.innerHTML='<div><div class="g"><b>Open-source your sovereign ideas</b><span>People on Technologies of Freedom see new ideas first.</span></div>'+(LIVE?'':'<button data-a="praxisin" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6)">Sign in with Praxis</button>')+'<button data-a="join">'+(LIVE?(SIGNIN?'Sign in':'Opens soon'):'Join')+'</button></div>';document.body.appendChild(j)}else if(me()&&j)j.remove();
@@ -326,9 +327,9 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=965d93ad59')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=965d93ad59').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('impact.json?v=965d93ad59').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=f2c065eadd')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=f2c065eadd').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('impact.json?v=f2c065eadd').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
