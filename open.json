@@ -17,7 +17,7 @@
  {
   "id": "gpt-oss-utility-inside-the-fence",
   "by": "americanstack",
-  "t": "A US water utility cannot send its control data to someone else's cloud. A model of American origin under Apache 2.0, on servers the utility owns, lets it question its own plant and keep every answer inside its fence.",
+  "t": "A US water utility cannot send its control data to someone else's cloud. An open model of American origin, on servers the utility owns, lets it question its own plant and keep every answer inside its fence.",
   "on": [
    {
     "n": "gpt-oss-120b",
@@ -47,7 +47,7 @@
  {
   "id": "allam-two-language-shift-record",
   "by": "saudistack",
-  "t": "Shift reports in the Kingdom are written in Arabic and in English, often mixed in one line. A model made in Saudi Arabia that reads both, under Apache 2.0, could keep one clean record of every shift under Saudi law.",
+  "t": "Shift reports in the Kingdom are written in Arabic and in English, often mixed in one line. An open model made in Saudi Arabia that reads both could keep one clean record of every shift under Saudi law.",
   "on": [
    {
     "n": "ALLaM 7B Instruct",
@@ -137,7 +137,7 @@
  {
   "id": "ling-shift-handover",
   "by": "ports",
-  "t": "A shift handover at a port is photos, forms and chat messages. A large model that reads pictures and text, under an MIT licence and on the port's own servers, could write the handover with every line tied to the photo it came from.",
+  "t": "A shift handover at a port is photos, forms and chat messages. A large open model that reads pictures and text, on the port's own servers, could write the handover with every line tied to the photo it came from.",
   "on": [
    {
     "n": "Ling-3.3-flash",
@@ -152,7 +152,7 @@
  {
   "id": "glm-54-licence-check",
   "by": "openweights",
-  "t": "Open weights are not all open in the same way. GLM-5.4 can now be downloaded, but under its own licence, not Apache or MIT. Before a design names a model, someone must read its licence against the customer's rules. That check should be an open tool.",
+  "t": "Open weights are not all open in the same way. GLM-5.4 can now be downloaded, but under terms of its own. Before a design names a model, someone must read its terms against the customer's rules. That check should be an open tool.",
   "on": [
    {
     "n": "GLM-5.4",
@@ -182,12 +182,12 @@
  {
   "id": "openamr-workshop-robot",
   "by": "warehousing",
-  "t": "A small warehouse cannot buy a robot fleet. A mobile robot with open chassis drawings, open firmware and ROS 2 navigation lets a local workshop build one, repair it, and teach it a route by showing it.",
+  "t": "A small warehouse cannot buy a robot fleet. A mobile robot designed in the open, with open firmware and ROS 2 navigation, points to a day when a local workshop builds one, repairs it, and teaches it a route by showing it.",
   "on": [
    {
     "n": "OpenAMRobot hardware",
     "by": "OpenAMRobot",
-    "lic": "MIT",
+    "lic": "CERN-OHL-P-2.0",
     "u": "https://github.com/openAMRobot/openamr-platform-hw"
    },
    {
@@ -209,12 +209,12 @@
  {
   "id": "rebot-arm-training-cell",
   "by": "openhardware",
-  "t": "Technicians learn robots on machines their school cannot afford. An arm with six axes and published design files could be built into a training cell: one arm, one camera, one open model. The licence is non-commercial, so teaching comes first.",
+  "t": "Technicians learn robots on machines their school cannot afford. An arm with six axes and published design files could be built into a training cell any college can copy: one arm, one camera, one open model.",
   "on": [
    {
     "n": "reBot Arm B601",
     "by": "Seeed Studio",
-    "lic": "CC BY-NC-SA 4.0",
+    "lic": "CERN-OHL-W-2.0 hardware, Apache 2.0 software",
     "u": "https://github.com/Seeed-Projects/reBot-DevArm"
    }
   ],

@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=e16e34590b'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=41a96d8d98'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -324,8 +324,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=e16e34590b')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=e16e34590b').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=41a96d8d98')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=41a96d8d98').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
