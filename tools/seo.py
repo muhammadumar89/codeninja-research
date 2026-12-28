@@ -331,7 +331,7 @@ def main():
     ds = designs()
     dslugs = {d["slug"] for d in ds}
     mds, stats = [], []
-    pages = [p for p in ROOT.glob("*/index.html") if p.parent.name not in SKIP] + sorted(ROOT.glob("sectors/*/index.html")) + sorted(ROOT.glob("blog/*/index.html")) + sorted(ROOT.glob("developer/**/index.html")) + sorted(ROOT.glob("co-build/*/index.html")) + sorted(ROOT.glob("memos/*/index.html"))
+    pages = [p for p in ROOT.glob("*/index.html") if p.parent.name not in SKIP] + [ROOT / "index.html"] + sorted(ROOT.glob("sectors/*/index.html")) + sorted(ROOT.glob("blog/*/index.html")) + sorted(ROOT.glob("developer/**/index.html")) + sorted(ROOT.glob("co-build/*/index.html")) + sorted(ROOT.glob("memos/*/index.html"))
     copies = [p for p in ROOT.glob("*/paper/*.html") if p.parent.parent.name not in SKIP]
     for p in sorted(pages):
         h = strip_block(p.read_text(encoding="utf-8"), H0, H1)
@@ -354,7 +354,7 @@ def main():
             assert short and 25 <= len(short) <= 160, (slug, short)
             desc = short
             h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + E(desc) + m.group(2), h, count=1)
-        kind = "design" if slug in dslugs else ("method" if slug.endswith("-method") else ("home" if slug == "platform" else ("sector" if slug.startswith("sectors/") else ("memo" if slug.startswith("memos") else ("post" if slug.startswith("blog/") else ("dev" if slug.startswith("developer") else ("cobuild" if slug.startswith("co-build") else ("padi" if slug == "padi" else ("target" if slug in ("sovereign-ai-reference-architectures", "industrial-ontology-examples", "agentic-memory-architecture", "industrial-ai-reference-architecture", "physical-ai-system-design", "self-improving-ai-system", "industrial-data-ontology", "sovereign-ai-architecture") or slug in INTENT else "page")))))))))
+        kind = "design" if slug in dslugs else ("method" if slug.endswith("-method") else ("home" if not slug else ("sector" if slug.startswith("sectors/") else ("memo" if slug.startswith("memos") else ("post" if slug.startswith("blog/") else ("dev" if slug.startswith("developer") else ("cobuild" if slug.startswith("co-build") else ("padi" if slug == "padi" else ("target" if slug in ("sovereign-ai-reference-architectures", "industrial-ontology-examples", "agentic-memory-architecture", "industrial-ai-reference-architecture", "physical-ai-system-design", "self-improving-ai-system", "industrial-data-ontology", "sovereign-ai-architecture") or slug in INTENT else "page")))))))))
         if kind in ("design", "method"):
             h = deinline(h, folder, absolute=False)
             h = size_imgs(h, folder)

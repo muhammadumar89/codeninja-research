@@ -60,7 +60,7 @@ def main():
            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/x-ndjson",
                              "contentUrl": f"https://raw.githubusercontent.com/muhammadumar89/codeninja-research/main/dataset/{t}.jsonl"}
                             for t in ("designs", "objects", "models", "costs", "fulltext")]}
-    put(ROOT / "platform" / "index.html", cat)  # the builder's homepage; the root is the wall
+    put(ROOT / "index.html", cat)
     print(f"dataset markup: {n} designs + catalog")
 
 
