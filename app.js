@@ -23,7 +23,13 @@ async function api(method,path,body){
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok){toast(typeof j.detail==='string'?j.detail:'That did not work. Try again.');await sync();return null}
   return j}
-function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;
+/* The queue (Umar, 28 Dec 2026): a post with a time still to come waits. It is drawn only once its time has come, and
+   "new posts" counts real posts since this visitor's last visit, never a made up number. */
+let RAW=null,SHOWN=0,NEWN=0;const KEYV='tof.visit';
+const dueN=()=>RAW?RAW.posts.filter(p=>Date.parse(p.at)<=Date.now()).length:0;
+function build(s0){RAW=s0;const now=Date.now(),s=Object.assign({},s0,{posts:s0.posts.filter(p=>Date.parse(p.at)<=now)});SHOWN=s.posts.length;
+  if(!build.once){build.once=1;let v=0;try{v=+localStorage.getItem(KEYV)||0}catch(e){}NEWN=v?s.posts.filter(p=>!p.re&&Date.parse(p.at)>v).length:0;try{localStorage.setItem(KEYV,now)}catch(e){}}
+  SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts})}
@@ -31,7 +37,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=a4f3ede7ec'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=c355686d6e'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -149,10 +155,13 @@ const countries=()=>{const c={};SEED.forEach(p=>c[p.d.country]=(c[p.d.country]||
 const trendCell=(x,i)=>`<button class="tr" data-a="q" data-k="${x.k}" data-v="${E(x.v)}"><small>${i!=null?(i+1)+' · ':''}${x.m}</small><b>${E(x.t)}</b><small>${x.n} ${x.n===1?'idea':'ideas'}</small></button>`;
 function mixed(){const t=trends(),o=OBJ.slice(0,3).map(x=>({k:'obj',v:x[0],m:'Shared object · Trending',t:'#'+tag(x[0]),n:x[1]})),c=countries();return[t[0],o[0],t[1],c[0],o[1],t[2],c[1],o[2],t[3],t[4]].filter(Boolean)}
 
+const waiting=()=>dueN()-SHOWN;
+const newbar=()=>{const w=waiting();return w>0?`<button class="newp" data-a="fresh">Show ${w} new ${w>1?'posts':'post'}</button>`:NEWN>0?`<div class="newp seen">${NEWN} new ${NEWN>1?'posts':'post'} since your last visit</div>`:''};
+setInterval(()=>{if(waiting()>0&&route()[0]==='home'&&!document.querySelector('.newp[data-a]')&&!document.querySelector('iframe.vid'))draw(1)},30000);
 /* views */
 const V={
 home(){const l=tab.home==='for'?forYou():following();
-  return`<div class="top"><div class="mtop"><button data-a="drawer" aria-label="Menu">${me()?av(me(),'s32'):ic('user')}</button><a class="logo brand" href="#home" aria-label="Technologies of Freedom Wall">${LOGO}<b>Technologies of Freedom Wall</b></a></div>${tabsH('home',[['for','For you'],['fol','Following']])}</div>${composer()}${feed(l,tab.home==='fol'?empty('Welcome to Technologies of Freedom','Follow a few channels and people. Their ideas show up here.','<a class="bk" href="#explore">Find channels</a>'):empty('Nothing here yet','Ideas you hide stay hidden. Reset from More.'))}`},
+  return`<div class="top"><div class="mtop"><button data-a="drawer" aria-label="Menu">${me()?av(me(),'s32'):ic('user')}</button><a class="logo brand" href="#home" aria-label="Technologies of Freedom Wall">${LOGO}<b>Technologies of Freedom Wall</b></a></div>${tabsH('home',[['for','For you'],['fol','Following']])}</div>${composer()}${newbar()}${feed(l,tab.home==='fol'?empty('Welcome to Technologies of Freedom','Follow a few channels and people. Their ideas show up here.','<a class="bk" href="#explore">Find channels</a>'):empty('Nothing here yet','Ideas you hide stay hidden. Reset from More.'))}`},
 i(id){const p=post(id);if(!p)return bar('Idea')+empty('This idea is not here','It may have been removed.');const a=shownBy(p),d=p.d,par=p.re&&post(p.re);
   const lk=nLk(p.id),rp=nRp(p.id),bm=st.bm.includes(p.id)?1:0;
   let h=bar(p.re?'Reply':'Idea');
@@ -286,6 +295,7 @@ play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.clas
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
   d.innerHTML=`<button data-a="unzoom" aria-label="Close">${ic('close')}</button>${arc||!p.clip?`<img src="${arc?fig(p):pic(p)}" alt="${arc?'Reference architecture':''}">`:`<video src="clip/${p.fig}.mp4" poster="${pic(p)}" controls autoplay muted loop playsinline></video>`}${two?`<button class="sw" data-a="${arc?'zoom':'zoomarch'}" data-id="${E(p.id)}">${arc?(p.clip?'Simulation':'Picture'):'Architecture'}</button>`:''}`;document.body.appendChild(d);$('button',d).focus()},
 zoomarch(el,ev){A.zoom(el,ev,1)},
+fresh(){NEWN=0;build(RAW);scrollTo(0,0);draw()},
 unzoom(el,ev){if(ev&&ev.target.closest('video,img'))return;const l=$('.lb');if(l)l.remove()},
 open(){if(innerWidth>=500&&me()){draft={t:'',arch:null,img:null,re:null,q:null};compose()}},
 compose(el){if(!need())return;draft={t:'',arch:null,img:null,re:null,q:null};compose();if(el.dataset.v==='praxis')A.praxis();if(el.dataset.v==='img')$('#file').click()},
@@ -354,11 +364,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=a4f3ede7ec')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=a4f3ede7ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=c355686d6e')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
