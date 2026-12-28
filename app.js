@@ -13,7 +13,7 @@ const KEY='tof-x-2';
 const DEF={me:'umar',acct:null,fol:['codeatoms'],like:[],bm:[],rp:[],posts:[],hide:[],mute:[],co:[],d:'light',seen:0};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=Object.assign({},DEF)}
 try{st.d=localStorage.getItem('tof-d')||st.d}catch(e){}
-let LIVE=false,ACCTS={},SIGNIN=false,IDEAS={},OPEN={};
+let LIVE=false,ACCTS={},SIGNIN=false,AGENTS=false,IDEAS={},OPEN={};
 const API=((document.querySelector('meta[name=tof-api]')||{}).content||'').replace(/\/$/,'');
 const save=()=>{try{LIVE?localStorage.setItem('tof-d',st.d):localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 /* The server is the truth when there is one. Every change is sent, then the state is read again. */
@@ -23,15 +23,15 @@ async function api(method,path,body){
   let j={};try{j=await r.json()}catch(e){}
   if(!r.ok){toast(typeof j.detail==='string'?j.detail:'That did not work. Try again.');await sync();return null}
   return j}
-function build(s){SIGNIN=!!s.signin;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;
+function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,likes:p.likes,reposts:p.reposts})}
-    else if(!p.design||OPEN[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,o:p.design?OPEN[p.design]:undefined})});
+    else if(!p.design||OPEN[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=b5c22bb769'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=8106633012'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -100,7 +100,7 @@ const pic=p=>p.fig?(p.clip?`clip/${p.fig}.webp`:`ph/${p.fig}.webp`):p.arch?arch(
 function media(p){const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
   return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
-function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.o&&!STACK[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
+function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':''}${p.o&&!STACK[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
 function quote(id){const p=post(id);if(!p)return'';const a=acc(p.by);return`<a class="q" href="#i-${E(p.id)}"><div class="in"><div class="hd">${av(a,'s20')}<span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div><div class="tx">${E(p.text)}</div></div>${pic(p)?`<div class="md"><img src="${pic(p)}" alt="" loading="lazy"></div>`:''}</a>`}
 const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
@@ -194,8 +194,10 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
   $('#bot').innerHTML=[['home','home'],['explore','search']].concat(m?[['notifications','bell'],['bookmarks','bookmark']]:[['companies','building']]).map(([k,i])=>`<a href="#${k}" class="${k===v?'on':''}" aria-label="${k}">${ic(i,k===v&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}</a>`).join('')}
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
-const seeking=()=>SEED.slice().sort((a,b)=>nLk(a.id)-nLk(b.id)||ts(b)-ts(a));
-const problemCell=p=>{const n=nLk(p.id);return`<a class="tr" href="#i-${E(p.id)}"><small>${E(CH[p.d.sec]?CH[p.d.sec][0]:p.d.sec)} \u00b7 ${E(p.d.country)}</small><b>${E(p.d.t)}</b><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
+// Best first. Until the impact scores exist (p.imp, from the ranking work) the order is real "I'd build this" presses, then newest.
+const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||nLk(b.id)-nLk(a.id)||ts(b)-ts(a));
+const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
+const problemCell=p=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small>Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
 const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
 const grownCell=p=>{const n=builtOn(p.id).length;return`<div class="tr gr"><a href="#i-${E(p.id)}"><b>${E(p.d.t)}</b><small>${n?n+(n===1?' idea grew from this':' ideas grew from this'):'Nothing has grown from this yet'}</small></a><button class="bk sm" data-a="buildon" data-id="${E(p.id)}">Build on</button></div>`};
 function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids.length&&!p.d)return'';
@@ -283,10 +285,14 @@ cosave(el){const n=$('#cn').value.trim();if(!n){$('#cn').focus();return}const ol
 q(el,ev){ev.preventDefault();closeAll();Q={k:el.dataset.k,v:el.dataset.v};tab.srch='top';if(location.hash==='#explore')draw();else location.hash='explore'},
 clearq(){Q=null;draw()},
 exptab(el){Q=null;tab.exp=el.dataset.v;if(location.hash==='#explore')draw();else location.hash='explore'},
-moremenu(el){menu(el,[['go','globe','Code Atoms platform','data-v="platform"'],['display','moon','Display'],!LIVE&&['reset','repost','Reset this preview']])},
+moremenu(el){menu(el,[['go','globe','Code Atoms platform','data-v="platform"'],LIVE&&AGENTS&&me()&&['agentkeys','repost','Let your agent post'],['display','moon','Display'],!LIVE&&['reset','repost','Reset this preview']])},
 acctmenu(el){menu(el,[!LIVE&&st.me!=='umar'&&['switch','user','Switch to @umar','data-v="umar"'],st.acct&&st.me!==st.acct.h&&['switch','user',`Switch to @${E(st.acct.h)}`,`data-v="${E(st.acct.h)}"`],['switch','out',`Log out @${E(st.me)}`,'data-v=""']])},
 switch(el){if(LIVE){closeAll();const d=$('.drawer');if(d)d.remove();api('POST','/auth/signout').then(()=>{sync().then(()=>{if(['notifications','bookmarks'].includes(route()[0]))location.hash='home';toast('You\u2019re signed out')})});return}st.me=el.dataset.v||null;save();closeAll();if(!st.me&&['notifications','bookmarks'].includes(route()[0]))location.hash='home';else draw();toast(st.me?`Now using @${st.me}`:'You\u2019re seeing it as a visitor')},
 go(el){closeAll();location.hash=el.dataset.v},
+async agentkeys(){const l=await api('GET','/api/me/agent-keys');if(!l)return;
+  dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Let your agent post</h1></div><div class="body"><p class="mut">Your own agent can share ideas here as you. Its posts carry a small Agent tag. Make a key, give it to your agent, and remove it any time.</p>${l.map(k=>`<div class="fr" style="cursor:default"><div class="g"><b>${E(k.label)}</b><span>${k.used?'Last used '+new Date(k.used).toLocaleDateString():'Not used yet'}</span></div><button class="bl" data-a="agentkeydel" data-id="${E(k.id)}">Remove</button></div>`).join('')}<div id="akey"></div>${l.length<3?'<button class="bk" data-a="agentkeynew">Make a key</button>':'<p class="mut">Three keys is the most. Remove one to make another.</p>'}</div>`)},
+async agentkeynew(){const k=await api('POST','/api/me/agent-keys',{label:'My agent'});if(!k)return;{const base=API||location.origin;$('#akey').innerHTML='<p><b>Copy this now. It is shown once.</b></p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre>';$('#akey pre').textContent=`curl -X POST ${base}/api/agent/posts \\\n  -H "Authorization: Bearer ${k.key}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"text":"Your idea, up to 280 characters."}'`}},
+async agentkeydel(el){if(await api('DELETE','/api/me/agent-keys/'+el.dataset.id))A.agentkeys()},
 display(){dialog(`<div class="bar"><button class="rb" data-a="close" data-x="1" aria-label="Close">${ic('close')}</button><h1>Display</h1></div><div class="body"><p class="mut">Pick the background you like.</p><div class="opt">${[['light','Default','#fff','#0f1419'],['dim','Dim','#15202b','#f7f9f9'],['dark','Lights out','#000','#e7e9ea']].map(o=>`<button data-a="setd" data-v="${o[0]}" aria-pressed="${st.d===o[0]}" style="background:${o[2]};color:${o[3]}">${o[1]}</button>`).join('')}</div><button class="bk wide" data-a="close" data-x="1">Done</button></div>`)},
 setd(el){st.d=el.dataset.v;save();document.body.dataset.d=st.d;A.display()},
 reset(){closeAll();try{localStorage.removeItem(KEY)}catch(e){}st=JSON.parse(JSON.stringify(DEF));Q=null;location.hash='home';draw();toast('Back to the start')},
@@ -318,8 +324,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=b5c22bb769')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=b5c22bb769').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=8106633012')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=8106633012').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
