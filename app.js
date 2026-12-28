@@ -37,7 +37,7 @@ function build(s0){RAW=s0;const now=Date.now(),s=Object.assign({},s0,{posts:s0.p
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=c355686d6e'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=f623c3f2ec'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -84,7 +84,7 @@ function forYou(){ /* the wall opens with the highest impact ideas from people a
   const first=seeking().filter(p=>p.imp&&visible(p)).slice(0,3),fid=new Set(first.map(p=>p.id));
   const all=posts().filter(p=>!p.re&&visible(p)&&!fid.has(p.id)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
   /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
-  const he=all.filter(p=>p.o&&p.o.hero),op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
+  const he=all.filter(p=>p.o&&p.o.hero).sort((a,b)=>(shownBy(b).img?1:0)-(shownBy(a).img?1:0)) /* heroes with a real picture first (Umar, 28 Dec 2026) */,op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
   while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
   while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
   o.unshift(...first);
@@ -364,11 +364,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=c355686d6e')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('videos.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
-  (await fetch('impact.json?v=c355686d6e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=f623c3f2ec')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=f623c3f2ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=f623c3f2ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=f623c3f2ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=f623c3f2ec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}

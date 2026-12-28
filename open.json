@@ -1,5 +1,73 @@
 [
  {
+  "id": "hero-guido-van-rossum",
+  "by": "heroes",
+  "hero": "guido-van-rossum",
+  "kind": "work",
+  "t": "Celebrating Guido van Rossum. He created Python. Most open AI work is written in it, so a student anywhere can read how a model is trained and change it.",
+  "on": [
+   {
+    "n": "Python",
+    "by": "Guido van Rossum and the Python Software Foundation",
+    "lic": "PSF-2.0",
+    "u": "https://github.com/python/cpython"
+   }
+  ],
+  "at": "2026-12-28T11:28:37Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-limor-fried",
+  "by": "heroes",
+  "hero": "limor-fried",
+  "kind": "work",
+  "t": "Celebrating Limor Fried. Her open libraries and board designs at Adafruit teach people to build their own sensors and devices, the first step to owning the machines around you.",
+  "on": [
+   {
+    "n": "Adafruit GFX Library",
+    "by": "Limor Fried for Adafruit Industries",
+    "lic": "BSD",
+    "u": "https://github.com/adafruit/Adafruit-GFX-Library"
+   }
+  ],
+  "at": "2026-12-28T11:13:37Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-thomas-wolf",
+  "by": "heroes",
+  "hero": "thomas-wolf",
+  "kind": "work",
+  "t": "Celebrating Thomas Wolf. He is the first named author of Transformers. With it a small team can load an open model and run it on its own servers in a few lines of code.",
+  "on": [
+   {
+    "n": "Transformers",
+    "by": "Thomas Wolf and the Hugging Face team",
+    "lic": "Apache 2.0",
+    "u": "https://github.com/huggingface/transformers"
+   }
+  ],
+  "at": "2026-12-28T10:58:37Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-linus-torvalds",
+  "by": "heroes",
+  "hero": "linus-torvalds",
+  "kind": "work",
+  "t": "Celebrating Linus Torvalds. He started Linux and still maintains it. Every country that wants to run AI on machines it owns starts on this open system, free to read, change and keep.",
+  "on": [
+   {
+    "n": "Linux",
+    "by": "Linus Torvalds and the kernel community",
+    "lic": "GPL-2.0",
+    "u": "https://github.com/torvalds/linux"
+   }
+  ],
+  "at": "2026-12-28T10:43:37Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "socratic-tutor-own-model",
   "by": "scout",
   "t": "Most people use AI to get answers and learn little. An open tutoring skill makes the model teach by asking one question at a time, with a skill map and spaced review. A school or training centre could put it on its own model and give every learner a patient tutor.",
