@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a)
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=b608d39d1d'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=0c250e791e'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -141,11 +141,11 @@ i(id){const p=post(id);if(!p)return bar('Idea')+empty('This idea is not here','I
   if(me())h+=`<div class="comp" style="padding-top:8px">${av(me())}<div class="c"><textarea id="rt" rows="1" placeholder="Post your reply" aria-label="Your reply" maxlength="280"></textarea><div class="tools"><span class="sp"></span><button class="bk" data-a="sendreply" data-id="${E(p.id)}">Reply</button></div></div></div>`;
   return h+kids(p.id).map(k=>cell({p:k})).join('')},
 u(h){const a=acc(h);if(!a)return bar('Profile')+empty('This account doesn\u2019t exist','Try searching for another.');
-  const own=posts().filter(p=>p.by===h||(a.co&&!a.mine&&acc(p.by)&&acc(p.by).aff&&p.by!=='umar'));
+  const own=posts().filter(p=>p.by===h||(a.co&&!a.mine&&!STACK[h]&&acc(p.by)&&acc(p.by).aff&&p.by!=='umar'));
   const ideas=own.filter(p=>!p.re),isMe=h===st.me;
   const first=ideas.length?new Date(Math.min(...ideas.map(ts))):new Date(LIVE&&ACCTS[h]?ACCTS[h].joined:Date.now());
   const sv=ACCTS[h]||{};const fing=LIVE?sv.following||0:isMe?st.fol.length:0,fers=LIVE?sv.followers||0:st.fol.includes(h)?1:0;
-  const tabsL=a.co?[['ideas','Ideas'],['aff','Affiliates'],['arch','Architectures']]:[['ideas','Ideas'],['rep','Replies'],['arch','Architectures']].concat(isMe?[['likes','Would build']]:[]);
+  const tabsL=a.co&&!STACK[h]?[['ideas','Ideas'],['aff','Affiliates'],['arch','Architectures']]:[['ideas','Ideas'],['rep','Replies'],['arch','Architectures']].concat(isMe?[['likes','Would build']]:[]);
   if(!tabsL.some(t=>t[0]===tab.prof))tab.prof='ideas';
   let body;
   if(tab.prof==='ideas'){const rp=isMe?st.rp.map(r=>({p:post(r.id),t:r.ts,rp:h})).filter(x=>x.p):[];
@@ -314,8 +314,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=b608d39d1d')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=b608d39d1d').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=0c250e791e')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=0c250e791e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
