@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a)
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=cddbe1afc7'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=9b26a12c1c'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -40,7 +40,7 @@ const COL=['#1d9bf0','#7856ff','#f91880','#ff7a00','#00ba7c','#536471'];
 const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.']};
 const STACK={americanstack:['American Stack','Helping American Sovereign AI win, in America and around the world.','americanstack.ai'],uaestack:['UAE Stack','Helping Emirati Sovereign AI win, in the Emirates and around the world.','uaestack.com'],frenchstack:['French Stack','Helping French Sovereign AI win, in France and across Europe.','frenchstack.ai'],pakistanstack:['Pakistan Stack','Transforming the state owned enterprises and government institutions of Pakistan.','pakistanstack.com'],saudistack:['Saudi Stack','Helping Saudi Sovereign AI win, in the Kingdom and around the world.','saudistack.ai']};
 function acc(h){
-  if(STACK[h])return{h,n:STACK[h][0],bio:STACK[h][1]+' A Code Atoms platform.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:STACK[h][2],sq:1,aff:1,co:1};
+  if(STACK[h])return{h,n:STACK[h][0],bio:STACK[h][1]+' A Code Atoms platform.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:STACK[h][2],sq:1,co:1};
   if(TOPIC[h])return{h,n:TOPIC[h][0],bio:TOPIC[h][1]+' A channel run by Code Atoms.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
   if(h==='umar')return{h,n:'Muhammad Umar',bio:'Building Praxis, a deep domain expert and physical AI system architect that works with founders to build forward deployed engineering companies.',img:'img/p/muhammad-umar-bilal.webp',cover:'img/ch/hero.webp',link:'codeatoms.ai',aff:1};
   if(h==='codeatoms')return{h,n:'Code Atoms',bio:'Sovereign AI for the physical world. Home of Praxis, Hyper Ontology, Pragma and Engram.',img:COLOGO,cover:'img/ch/atoms.webp',link:'codeatoms.ai',sq:1,co:1};
@@ -318,8 +318,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=cddbe1afc7')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=cddbe1afc7').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=9b26a12c1c')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=9b26a12c1c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
