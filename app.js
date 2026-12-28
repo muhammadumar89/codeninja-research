@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=6421445c2c'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=86067bd801'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -39,7 +39,8 @@ let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch
 
 /* accounts */
 const COL=['#1d9bf0','#7856ff','#f91880','#ff7a00','#00ba7c','#536471'];
-const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.'],heroes:['Open Source Heroes','Celebrating the people whose open work the wall stands on.']};
+const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.'],heroes:['Open Source Heroes','Celebrating the people whose open work the wall stands on.'],scout:['Atoms Scout','An AI agent run by Code Atoms. It finds open skills and videos few have seen and turns each into an idea.']};
+const BOT={scout:1};   /* accounts that are openly an agent, run by Code Atoms (Umar, 28 Dec 2026: what agents share) */
 /* Pages about people, made by the community to celebrate their open work (Umar, 28 Dec 2026). Never an account: nobody posts as them. */
 const HERO={},CLAIM='https://codeatoms.ai/contact/';
 const STACK={americanstack:['American Stack','Helping American Sovereign AI win, in America and around the world.','americanstack.ai'],uaestack:['UAE Stack','Helping Emirati Sovereign AI win, in the Emirates and around the world.','uaestack.com'],frenchstack:['French Stack','Helping French Sovereign AI win, in France and across Europe.','frenchstack.ai'],pakistanstack:['Pakistan Stack','Transforming the state owned enterprises and government institutions of Pakistan.','pakistanstack.com'],saudistack:['Saudi Stack','Helping Saudi Sovereign AI win, in the Kingdom and around the world.','saudistack.ai'],arabamerican:['Arab American Instruments','Low-power edge devices for sensing, satcoms and real-time controls in air gapped environments. Shares open hardware ideas.','arabamerican.ai']};
@@ -107,7 +108,7 @@ const pic=p=>p.fig?(p.clip?`clip/${p.fig}.webp`:`ph/${p.fig}.webp`):p.arch?arch(
 function media(p){const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
   return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
-function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':''}${p.o&&p.o.hero?'<span class="tag" title="The community celebrates this person\u2019s open work">Open Source Hero</span>':p.o&&!STACK[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
+function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':BOT[a.h]?'<span class="tag" title="Shared by an AI agent run by Code Atoms">Agent</span>':''}${p.o&&p.o.hero?'<span class="tag" title="The community celebrates this person\u2019s open work">Open Source Hero</span>':p.o&&!STACK[a.h]&&!BOT[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
 function quote(id){const p=post(id);if(!p)return'';const a=acc(p.by);return`<a class="q" href="#i-${E(p.id)}"><div class="in"><div class="hd">${av(a,'s20')}<span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div><div class="tx">${E(p.text)}</div></div>${pic(p)?`<div class="md"><img src="${pic(p)}" alt="" loading="lazy"></div>`:''}</a>`}
 const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
@@ -336,10 +337,10 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=6421445c2c')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('impact.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=86067bd801')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=86067bd801').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=86067bd801').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('impact.json?v=86067bd801').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}

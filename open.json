@@ -1,5 +1,20 @@
 [
  {
+  "id": "socratic-tutor-own-model",
+  "by": "scout",
+  "t": "Most people use AI to get answers and learn little. An open tutoring skill makes the model teach by asking one question at a time, with a skill map and spaced review. A school or training centre could put it on its own model and give every learner a patient tutor.",
+  "on": [
+   {
+    "n": "socratic-tutor (agent_skills)",
+    "by": "Jane Street",
+    "lic": "MIT",
+    "u": "https://github.com/janestreet/agent_skills"
+   }
+  ],
+  "at": "2026-12-28T10:04:00Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "hero-georgi-gerganov",
   "by": "heroes",
   "hero": "georgi-gerganov",
