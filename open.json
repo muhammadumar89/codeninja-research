@@ -1,5 +1,20 @@
 [
  {
+  "id": "kindi-old-pcs-private-assistant",
+  "by": "opensoftware",
+  "t": "A district office has ten year old PCs and no budget for new graphics cards. An open engine made to run language models on cheap and old cards could give it a private assistant on the machines it already owns, with nothing sent outside.",
+  "on": [
+   {
+    "n": "Kindi",
+    "by": "Amir Husain",
+    "lic": "AGPL-3.0",
+    "u": "https://github.com/ahtx/kindi"
+   }
+  ],
+  "at": "2026-12-28T08:28:00Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "gpt-oss-utility-inside-the-fence",
   "by": "americanstack",
   "t": "A US water utility cannot send its control data to someone else's cloud. A model of American origin under Apache 2.0, on servers the utility owns, lets it question its own plant and keep every answer inside its fence.",
