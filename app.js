@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a)
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=8805ffc8d8'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=39903d2fc9'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -106,7 +106,11 @@ const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
   return`<div class="acts"><button class="ac" data-a="reply" data-id="${id}" aria-label="Reply"><i>${ic('reply')}</i>${num(nRe(p.id))}</button><button class="ac rp${rp?' on':''}" data-a="rmenu" data-id="${id}" aria-label="Repost or build on"><i>${ic('repost')}</i>${num(nRp(p.id))}</button><button class="ac lk2${lk?' on':''}" data-a="like" data-id="${id}" aria-label="I\u2019d build this" title="I\u2019d build this" aria-pressed="${lk}"><i>${ic('build',lk)}</i>${num(nLk(p.id))}</button><button class="ac" data-a="viewsinfo" aria-label="Views"><i>${ic('views')}</i><span></span></button><span class="acr"><button class="ac bm${bm?' on':''}" data-a="bm" data-id="${id}" aria-label="Bookmark" aria-pressed="${bm}"><i>${ic('bookmark',bm)}</i></button><button class="ac" data-a="share" data-id="${id}" aria-label="Share"><i>${ic('share')}</i></button></span></div>`}
 function cell(x){const p=x.p,a=acc(p.by);if(!a)return'';const par=p.re&&post(p.re);
-  return`<article class="cell"><div class="p" data-go="i-${E(p.id)}">${x.rp?`<div class="ctx"><i>${ic('repost')}</i>${x.rp===st.me?'You':E(acc(x.rp).n)} reposted</div>`:''}<div class="row"><a href="#u-${E(a.h)}">${av(a)}</a><div class="col">${head(p,a)}${par?`<div class="re">Replying to <a class="blue" href="#u-${E(par.by)}">@${E(par.by)}</a></div>`:''}<div class="tx">${E(p.text)}${lnk(p)}</div>${media(p)}${p.q?quote(p.q):''}${acts(p)}</div></div></div></article>`}
+  return`<article class="cell"><div class="p" data-go="i-${E(p.id)}">${x.rp?`<div class="ctx"><i>${ic('repost')}</i>${x.rp===st.me?'You':E(acc(x.rp).n)} reposted</div>`:''}${p.o?from(p.o):''}<div class="row"><a href="#u-${E(a.h)}">${av(a)}</a><div class="col">${head(p,a)}${par?`<div class="re">Replying to <a class="blue" href="#u-${E(par.by)}">@${E(par.by)}</a></div>`:''}<div class="tx">${E(p.text)}${lnk(p)}</div>${media(p)}${p.q?quote(p.q):''}${acts(p)}</div></div></div></article>`}
+const SITE={'huggingface.co':'Hugging Face','github.com':'GitHub','gitlab.com':'GitLab','codeberg.org':'Codeberg','arxiv.org':'arXiv','hackaday.io':'Hackaday','x.com':'X'};
+const host=u=>{try{return SITE[new URL(u).hostname]||''}catch(e){return''}};
+// Other people's work goes out under their own name, with a link to where they shared it. They have no account here.
+const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};return`<div class="ctx from">${o.src?'Shared by':'Open work by'} <a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>${host(s.u)?' on '+host(s.u):''}</div>`};
 const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}`;
 const lnk=p=>p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
 const feed=(l,empty)=>l.length?l.map(cell).join(''):empty;
@@ -314,8 +318,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=8805ffc8d8')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=8805ffc8d8').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=39903d2fc9')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=39903d2fc9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
