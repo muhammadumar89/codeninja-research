@@ -1,5 +1,20 @@
 [
  {
+  "id": "clusterduck-valley-pump-mesh",
+  "by": "arabamerican",
+  "t": "A farm valley has no phone signal, so nobody knows a pump has stopped until the field is dry. Small radio nodes built on an open mesh protocol could pass each pump's state from node to node to one screen in the village, with no network company.",
+  "on": [
+   {
+    "n": "ClusterDuck Protocol",
+    "by": "OWL Integrations (Linux Foundation project)",
+    "lic": "Apache 2.0",
+    "u": "https://github.com/ClusterDuck-Protocol/ClusterDuck-Protocol"
+   }
+  ],
+  "at": "2026-12-28T09:17:00Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "voxtral-town-hall-counter",
   "by": "frenchstack",
   "t": "At a French town hall counter, people explain their case out loud and the clerk types it. A small open speech model made in France, on the town's own machine, could write the request as it is spoken, and no voice leaves the building.",

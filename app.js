@@ -26,19 +26,21 @@ async function api(method,path,body){
 function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEach(a=>ACCTS[a.h]=a);const m=s.me;
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
-    if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,likes:p.likes,reposts:p.reposts})}
-    else if(!p.design||OPEN[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined})});
+    if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts})}
+    else if(!p.design||OPEN[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined,...impact(p.design,p.text)})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=eb1706b991'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=e3617bcd4b'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
+const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
+const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
 /* accounts */
 const COL=['#1d9bf0','#7856ff','#f91880','#ff7a00','#00ba7c','#536471'];
 const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.']};
-const STACK={americanstack:['American Stack','Helping American Sovereign AI win, in America and around the world.','americanstack.ai'],uaestack:['UAE Stack','Helping Emirati Sovereign AI win, in the Emirates and around the world.','uaestack.com'],frenchstack:['French Stack','Helping French Sovereign AI win, in France and across Europe.','frenchstack.ai'],pakistanstack:['Pakistan Stack','Transforming the state owned enterprises and government institutions of Pakistan.','pakistanstack.com'],saudistack:['Saudi Stack','Helping Saudi Sovereign AI win, in the Kingdom and around the world.','saudistack.ai']};
+const STACK={americanstack:['American Stack','Helping American Sovereign AI win, in America and around the world.','americanstack.ai'],uaestack:['UAE Stack','Helping Emirati Sovereign AI win, in the Emirates and around the world.','uaestack.com'],frenchstack:['French Stack','Helping French Sovereign AI win, in France and across Europe.','frenchstack.ai'],pakistanstack:['Pakistan Stack','Transforming the state owned enterprises and government institutions of Pakistan.','pakistanstack.com'],saudistack:['Saudi Stack','Helping Saudi Sovereign AI win, in the Kingdom and around the world.','saudistack.ai'],arabamerican:['Arab American Instruments','Low-power edge devices for sensing, satcoms and real-time controls in air gapped environments. Shares open hardware ideas.','arabamerican.ai']};
 function acc(h){
   if(STACK[h])return{h,n:STACK[h][0],bio:STACK[h][1]+' A Code Atoms platform.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:STACK[h][2],sq:1,co:1};
   if(TOPIC[h])return{h,n:TOPIC[h][0],bio:TOPIC[h][1]+' A channel run by Code Atoms.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
@@ -324,10 +326,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=eb1706b991')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=eb1706b991').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=e3617bcd4b')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=e3617bcd4b').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('impact.json?v=e3617bcd4b').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
-  else{SEED=D.filter(x=>x.clip).map(x=>({id:x.id,by:x.by,text:x.t+' '+x.s,date:x.date,fig:x.fig,clip:x.clip,d:x}));objects();if(st.me&&!acc(st.me))st.me='umar'}
+  else{SEED=D.filter(x=>x.clip).map(x=>({id:x.id,by:x.by,text:x.t+' '+x.s,date:x.date,fig:x.fig,clip:x.clip,d:x,...impact(x.id,x.t+' '+x.s)}));objects();if(st.me&&!acc(st.me))st.me='umar'}
   draw()}catch(e){$('#main').innerHTML=empty('The ideas did not load','Reload the page to try again.')}})();
