@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=e3222811d5'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=5e74b9ac2e'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -208,7 +208,8 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
 // Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
-const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
+/* Every idea is judged, but only ideas from people and the community compete in the box: no company page, no agent (Umar, 28 Dec 2026). */
+const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT[p.by]&&!p.ag&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
 const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
@@ -338,10 +339,10 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=e3222811d5')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=e3222811d5').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=e3222811d5').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('impact.json?v=e3222811d5').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=5e74b9ac2e')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('impact.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
