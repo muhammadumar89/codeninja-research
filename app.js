@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/>',bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',building:'<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',more:'<circle cx="12" cy="12" r="9"/><circle class="d" cx="8" cy="12" r="1.1"/><circle class="d" cx="12" cy="12" r="1.1"/><circle class="d" cx="16" cy="12" r="1.1"/>',reply:'<path d="M4 12a8 8 0 1 1 4.2 7L4 20l1-3.8A8 8 0 0 1 4 12z"/>',repost:'<path d="m4.5 8 3-3 3 3M7.5 5v10a2 2 0 0 0 2 2h4M19.5 16l-3 3-3-3M16.5 19V9a2 2 0 0 0-2-2h-4"/>',heart:'<path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/>',build:'<path d="m14 6 4 4M12.5 7.5 16.5 3.5l4 4-4 4zM13.5 9.5 4 19l1.5 1.5L15 11"/>',views:'<path d="M5 20V11M10 20V4M15 20v-7M20 20V8"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-8 8"/>',design:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><path d="M9 6.5h3v11H9M12 12h3"/>',back:'<path d="M20 12H5M11 6l-6 6 6 6"/>',dots:'<circle class="d" cx="5" cy="12" r="1.5"/><circle class="d" cx="12" cy="12" r="1.5"/><circle class="d" cx="19" cy="12" r="1.5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',pin:'<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>',sad:'<circle cx="12" cy="12" r="9"/><path d="M9 15.500c1.500-1.500 4.500-1.500 6 0"/><circle class="d" cx="9" cy="10" r="1"/><circle class="d" cx="15" cy="10" r="1"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l4 5M21 9.500l-4 5"/>',chev:'<path d="m9 6 6 6-6 6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',out:'<path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 8l-4 4 4 4M6 12h9"/>'};
+const P={play:'<path d="M8 5v14l11-7z"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/>',bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',building:'<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',more:'<circle cx="12" cy="12" r="9"/><circle class="d" cx="8" cy="12" r="1.1"/><circle class="d" cx="12" cy="12" r="1.1"/><circle class="d" cx="16" cy="12" r="1.1"/>',reply:'<path d="M4 12a8 8 0 1 1 4.2 7L4 20l1-3.8A8 8 0 0 1 4 12z"/>',repost:'<path d="m4.5 8 3-3 3 3M7.5 5v10a2 2 0 0 0 2 2h4M19.5 16l-3 3-3-3M16.5 19V9a2 2 0 0 0-2-2h-4"/>',heart:'<path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/>',build:'<path d="m14 6 4 4M12.5 7.5 16.5 3.5l4 4-4 4zM13.5 9.5 4 19l1.5 1.5L15 11"/>',views:'<path d="M5 20V11M10 20V4M15 20v-7M20 20V8"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-8 8"/>',design:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><path d="M9 6.5h3v11H9M12 12h3"/>',back:'<path d="M20 12H5M11 6l-6 6 6 6"/>',dots:'<circle class="d" cx="5" cy="12" r="1.5"/><circle class="d" cx="12" cy="12" r="1.5"/><circle class="d" cx="19" cy="12" r="1.5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',pin:'<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>',sad:'<circle cx="12" cy="12" r="9"/><path d="M9 15.500c1.500-1.500 4.500-1.500 6 0"/><circle class="d" cx="9" cy="10" r="1"/><circle class="d" cx="15" cy="10" r="1"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l4 5M21 9.500l-4 5"/>',chev:'<path d="m9 6 6 6-6 6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',out:'<path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 8l-4 4 4 4M6 12h9"/>'};
 const ic=(n,f)=>`<svg class="ic${f?' fl':''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const MARK=`<path fill-rule="evenodd" clip-rule="evenodd" d="M7.95375 17.2038L24.2351 22.5743L27.8041 33.0773L0 22.1664V12.0712L27.8721 0.922363L24.2351 11.6633L7.95375 17.2038ZM51.3942 17.2037L35.1128 11.6972L31.6118 0.990234L59.348 12.0711V22.1663L31.6798 33.0092L35.1128 22.5402L51.3942 17.2037Z"/>`;
 const LOGO=`<svg viewBox="-2 -1 63.400 36" aria-hidden="true" fill="currentColor">${MARK}</svg>`;
@@ -13,7 +13,7 @@ const KEY='tof-x-2';
 const DEF={me:'umar',acct:null,fol:['codeatoms'],like:[],bm:[],rp:[],posts:[],hide:[],mute:[],co:[],d:'light',seen:0};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=Object.assign({},DEF)}
 try{st.d=localStorage.getItem('tof-d')||st.d}catch(e){}
-let LIVE=false,ACCTS={},SIGNIN=false,AGENTS=false,IDEAS={},OPEN={};
+let LIVE=false,ACCTS={},SIGNIN=false,AGENTS=false,IDEAS={},OPEN={},VID={};
 const API=((document.querySelector('meta[name=tof-api]')||{}).content||'').replace(/\/$/,'');
 const save=()=>{try{LIVE?localStorage.setItem('tof-d',st.d):localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 /* The server is the truth when there is one. Every change is sent, then the state is read again. */
@@ -27,11 +27,11 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   st=Object.assign({},DEF,{d:st.d,me:m?m.h:null,admin:!!(m&&m.admin),fol:m?m.fol:[],like:m?m.like:[],bm:m?m.bm:[],hide:m?m.hide:[],mute:m?m.mute:[],rp:m?m.rp.map(r=>({id:r.id,ts:Date.parse(r.at)})):[],posts:[],co:[],acct:null});
   SEED=[];s.posts.forEach(p=>{const x=p.design&&IDEAS[p.design];
     if(x){if(x.clip)SEED.push({id:p.id,by:p.by,text:p.text,date:p.at.slice(0,10),fig:x.fig,clip:x.clip,d:x,...impact(p.design,p.text),likes:p.likes,reposts:p.reposts})}
-    else if(!p.design||OPEN[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined,...impact(p.design,p.text)})});
+    else if(!p.design||OPEN[p.design]||VID[p.design])st.posts.push({id:p.id,by:p.by,text:p.text,ts:Date.parse(p.at),re:p.re||undefined,q:p.q||undefined,likes:p.likes,reposts:p.reposts,ag:p.agent||undefined,o:p.design?OPEN[p.design]:undefined,v:p.design?VID[p.design]:undefined,...impact(p.design,p.text)})});
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=5e74b9ac2e'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=aad854b7d9'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -76,9 +76,11 @@ const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
 function forYou(){ /* newest first, then no author twice in a row. The real ranking comes later. */
   const all=posts().filter(p=>!p.re&&visible(p)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
   /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
-  const he=all.filter(p=>p.o&&p.o.hero),op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d);
+  const he=all.filter(p=>p.o&&p.o.hero),op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d&&!p.v),vi=all.filter(p=>p.v);
   while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
   while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
+  /* a person's own videos: the newest on top, the older ones one in six */
+  for(let i=0;vi.length&&i<=o.length;i+=6){while(i<o.length&&i&&[o[i-1],o[i]].some(p=>p.by===vi[0].by))i++;o.splice(i,0,vi.shift())}
   /* after every three posts, one that celebrates an open source hero (Umar, 28 Dec 2026) */
   for(let i=3;he.length&&i<=o.length;i+=4)o.splice(i,0,he.shift());
   return o.map(p=>({p}))}
@@ -104,8 +106,12 @@ function arch(s){const W=1000,H=553,n=s.src.length,bh=Math.min(70,(H-150)/n-12);
   o+=`<path d="M694 ${H/2+10} H752" stroke="#b0771b" stroke-width="2"/><rect x="760" y="${H/2-55}" width="200" height="130" rx="10" fill="#faf1e1" stroke="#e6cfa0" stroke-width="1.5"/><text x="778" y="${H/2-18}" font-size="17" font-weight="700" fill="#111">${E(s.who)}</text><text x="778" y="${H/2+10}" font-size="13" fill="#6b5a2e">sees the advice and</text><text x="778" y="${H/2+30}" font-size="13" fill="#6b5a2e">its evidence, then decides</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o)}
 const fig=p=>p.fig?`f/${p.fig}.webp`:p.arch?arch(p.arch):'';
-const pic=p=>p.fig?(p.clip?`clip/${p.fig}.webp`:`ph/${p.fig}.webp`):p.arch?arch(p.arch):p.img||'';
-function media(p){const s=pic(p);if(!s)return'';const id=E(p.id);
+const vpic=v=>v.img||`https://i.ytimg.com/vi/${v.yt}/${v.tall?'oar2':'maxresdefault'}.jpg`;
+const pic=p=>p.v?vpic(p.v):p.fig?(p.clip?`clip/${p.fig}.webp`:`ph/${p.fig}.webp`):p.arch?arch(p.arch):p.img||'';
+/* A video plays from YouTube inside the post, or opens on X when that is the only place it lives. Nothing loads from YouTube's player before the click. */
+function vid(p){const v=p.v,s=`<img src="${E(vpic(v))}" alt="" loading="lazy"><span class="pl">${ic('play',1)}</span><span class="dur">${v.yt?'':'Plays on X \u00b7 '}${E(v.len)}</span>`,n=E(v.title||first(p.text));
+  return v.yt?`<button class="md vid${v.tall?' tall':''}" data-a="play" data-id="${E(p.id)}" aria-label="Play the video: ${n}">${s}</button>`:`<a class="md vid" href="${E(v.x)}" target="_blank" rel="noopener" aria-label="Watch on X: ${n}">${s}</a>`}
+function media(p){if(p.v)return vid(p);const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
   return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
 function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}${a.hero?'':`<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a>`}<span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':BOT[a.h]?'<span class="tag" title="Shared by an AI agent run by Code Atoms">Agent</span>':''}${p.o&&!a.hero&&!STACK[a.h]&&!BOT[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
@@ -122,7 +128,8 @@ const host=u=>{try{return SITE[new URL(u).hostname]||''}catch(e){return''}};
 // Other people's work goes out under their own name, with a link to where they shared it. They have no account here.
 const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};return`\n<small class="via">${o.hero?'<span class="cel">Shared by the community</span> \u00b7 ':''}${o.src?'As shared by':'Open work by'} <a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>${host(s.u)?' on '+host(s.u):''}</small>`};
 const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${from(o)}`;
-const lnk=p=>p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
+const vlnk=v=>(v.title?`\n<small class="via">Video: ${E(v.title)}</small>`:'')+(v.link?`\n\n<a href="${E(v.link)}" target="_blank" rel="noopener">${E(v.link.replace(/^https:\/\/|\/$/g,''))}</a>`:'');
+const lnk=p=>p.v?vlnk(p.v):p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
 const feed=(l,empty)=>l.length?l.map(cell).join(''):empty;
 const empty=(h,t,b)=>`<div class="empty"><h2>${h}</h2><p>${t}</p>${b||''}</div>`;
 function tabsH(k,items){return`<div class="tabs" role="tablist">${items.map(([v,l])=>`<button role="tab" aria-selected="${tab[k]===v}" data-a="tab" data-k="${k}" data-v="${v}"><span>${l}</span></button>`).join('')}</div>`}
@@ -209,7 +216,7 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
 const builtOn=id=>st.posts.filter(p=>p.q===id);
 // Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
 /* Every idea is judged, but only ideas from people and the community compete in the box: no company page, no agent (Umar, 28 Dec 2026). */
-const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT[p.by]&&!p.ag&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
+const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&!acc(p.by).co&&!BOT[p.by]&&!p.ag&&!p.v&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
 const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
@@ -221,8 +228,12 @@ function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids
 function side(){const[v]=route(),m=me();
   const sug=['codeatoms',...live()].filter(h=>!st.fol.includes(h)).slice(0,3);
   $('#side').innerHTML=`<div>${v==='explore'?'':`<div class="sr"><label>${ic('search')}<input id="sq" type="search" placeholder="Search" aria-label="Search"></label></div>`}<section class="box"><h2>Technologies of Freedom</h2><p>Open ideas for sovereign AI in the physical world. Each one comes with its reference architecture.</p><button class="bk${m?'':' bb'}" data-a="${m?'compose':'join'}">${m?'Share your idea':'Join'}</button></section><section class="box"><h2>${BOXT}</h2>${seeking().slice(0,4).map(problemCell).join('')}<a class="more" href="#explore">Show more</a></section><section class="box"><h2>Build on this</h2>${grown().slice(0,3).map(grownCell).join('')}</section><div class="foot"><a href="#platform">Platform</a><a href="https://codeatoms.ai/praxis/" target="_blank" rel="noopener">Praxis</a><a href="https://codeatoms.ai/infinity-founders/" target="_blank" rel="noopener">Infinity Founders</a><a href="https://codeatoms.ai/sovereign-ai-reference-architectures/" target="_blank" rel="noopener">Research</a><span>© 2026 Code Atoms</span></div></div>`}
+/* A press on a button redraws the page. While a video plays, only the buttons change, or the player would start over. */
+function playing(html){if(!$('#main iframe.vid'))return false;const t=document.createElement('div');t.innerHTML=html;
+  const a=[...document.querySelectorAll('#main .acts')],b=[...t.querySelectorAll('.acts')],id=x=>x.querySelector('[data-id]').dataset.id;
+  if(a.length!==b.length||a.some((x,i)=>id(x)!==id(b[i])))return false;a.forEach((x,i)=>x.replaceWith(b[i]));return true}
 function draw(keep){const[v,arg]=route(),y=scrollY;document.body.dataset.d=st.d;
-  nav();side();$('#main').innerHTML=V[v](arg);
+  nav();side();if(!(keep&&playing(V[v](arg))))$('#main').innerHTML=V[v](arg);
   let j=$('#joinbar');if(!me()&&!j){j=document.createElement('div');j.id='joinbar';j.className='join';j.innerHTML='<div><div class="g"><b>Open-source your sovereign ideas</b><span>People on Technologies of Freedom see new ideas first.</span></div>'+(LIVE?'':'<button data-a="praxisin" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6)">Sign in with Praxis</button>')+'<button data-a="join">'+(LIVE?(SIGNIN?'Sign in':'Opens soon'):'Join')+'</button></div>';document.body.appendChild(j)}else if(me()&&j)j.remove();
   let f=$('.fab');if(!f){f=document.createElement('button');f.className='fab';f.setAttribute('aria-label','Post');f.innerHTML=ic('pen');document.body.appendChild(f)}f.dataset.a=me()?'compose':'join';
   scrollTo(0,keep?y:0);watch()}
@@ -268,6 +279,7 @@ undo(){if(!LAST)return;const l=st[LAST.k],i=l.indexOf(LAST.v);if(i>=0)l.splice(i
 del(el){const id=el.dataset.id;send('DELETE',`/api/posts/${id}`);st.posts=st.posts.filter(p=>p.id!==id&&p.re!==id);['like','bm'].forEach(k=>st[k]=st[k].filter(x=>x!==id));st.rp=st.rp.filter(r=>r.id!==id);save();closeAll();if(route()[1]===id)location.hash='home';else draw(1);toast('Your post was deleted')},
 report(el){send('POST',`/api/posts/${el.dataset.id}/report`);closeAll();toast('Thanks. We\u2019ll take a look.')},
 paper(el){const p=post(el.dataset.id);closeAll();window.open(`https://codeatoms.ai/${p.d.id}/`,'_blank','noopener')},
+play(el){const v=post(el.dataset.id).v,f=document.createElement('iframe');f.className=el.className;f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1`;f.title=v.title||'Video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';el.replaceWith(f);f.focus()},
 zoom(el,ev,arc){const p=post(el.dataset.id);A.unzoom();const d=document.createElement('div');d.className='lb';d.dataset.a='unzoom';const two=p.d&&1;
   d.innerHTML=`<button data-a="unzoom" aria-label="Close">${ic('close')}</button>${arc||!p.clip?`<img src="${arc?fig(p):pic(p)}" alt="${arc?'Reference architecture':''}">`:`<video src="clip/${p.fig}.mp4" poster="${pic(p)}" controls autoplay muted loop playsinline></video>`}${two?`<button class="sw" data-a="${arc?'zoom':'zoomarch'}" data-id="${E(p.id)}">${arc?(p.clip?'Simulation':'Picture'):'Architecture'}</button>`:''}`;document.body.appendChild(d);$('button',d).focus()},
 zoomarch(el,ev){A.zoom(el,ev,1)},
@@ -339,10 +351,11 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=5e74b9ac2e')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('heroes.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
-  (await fetch('impact.json?v=5e74b9ac2e').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=aad854b7d9')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('videos.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>VID['video:'+x.id]=x);
+  (await fetch('impact.json?v=aad854b7d9').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
