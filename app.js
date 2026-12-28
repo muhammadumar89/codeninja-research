@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=8106633012'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=e16e34590b'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch:'top'},Q=null,draft={t:'',arch:null,img:null,re:null,q:null},LAST=null;
 
@@ -194,8 +194,8 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
   $('#bot').innerHTML=[['home','home'],['explore','search']].concat(m?[['notifications','bell'],['bookmarks','bookmark']]:[['companies','building']]).map(([k,i])=>`<a href="#${k}" class="${k===v?'on':''}" aria-label="${k}">${ic(i,k===v&&i!=='search')}${k==='notifications'&&n&&v!=='notifications'?`<span class="dot">${n}</span>`:''}</a>`).join('')}
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
-// Best first. Until the impact scores exist (p.imp, from the ranking work) the order is real "I'd build this" presses, then newest.
-const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||nLk(b.id)-nLk(a.id)||ts(b)-ts(a));
+// Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
+const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const problemCell=p=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small>Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
 const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
@@ -324,8 +324,8 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=8106633012')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=8106633012').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  D=await (await fetch('ideas.json?v=e16e34590b')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=e16e34590b').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
