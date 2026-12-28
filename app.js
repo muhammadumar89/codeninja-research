@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=fa77a2fdec'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=70b15b351a'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -200,7 +200,7 @@ const builtOn=id=>st.posts.filter(p=>p.q===id);
 const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
-const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}${p.imp?' \u00b7 Impact '+Math.round(p.imp):''}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
+const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
 const grown=()=>SEED.slice().sort((a,b)=>builtOn(b.id).length-builtOn(a.id).length||ts(b)-ts(a));
 const grownCell=p=>{const n=builtOn(p.id).length;return`<div class="tr gr"><a href="#i-${E(p.id)}"><b>${E(p.d.t)}</b><small>${n?n+(n===1?' idea grew from this':' ideas grew from this'):'Nothing has grown from this yet'}</small></a><button class="bk sm" data-a="buildon" data-id="${E(p.id)}">Build on</button></div>`};
 function lineage(p){const from=p.q&&post(p.q),kids=builtOn(p.id);if(!from&&!kids.length&&!p.d)return'';
@@ -327,9 +327,9 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=fa77a2fdec')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=fa77a2fdec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('impact.json?v=fa77a2fdec').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=70b15b351a')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=70b15b351a').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('impact.json?v=70b15b351a').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}
