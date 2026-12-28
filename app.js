@@ -31,7 +31,7 @@ function build(s){SIGNIN=!!s.signin;AGENTS=!!s.agents;ACCTS={};s.accounts.forEac
   objects()}
 /* 'static' is the read only site: the same page, drawn from a saved copy of the state, with nobody signed in. */
 const STATIC=API==='static';
-async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=70b15b351a'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
+async function sync(quiet){try{const r=await (STATIC?fetch('state.json?v=6421445c2c'):fetch(API+'/api/state',{credentials:'include'}));if(!r.ok)throw 0;build(await r.json());if(!quiet)draw(1);return true}catch(e){return false}}
 const send=(method,path,body)=>{if(LIVE)api(method,path,body).then(j=>{if(j)sync()})};
 const IMP={};   // post id -> its impact on the world, judged without knowing who posted it
 const impact=(id,text)=>{const r=IMP[id];return r&&r.text===String(text).slice(0,280)?{imp:r.imp,why:r.why}:{}};   // a reworded post has no score until it is judged again
@@ -39,9 +39,12 @@ let D=[],SEED=[],OBJ=[],tab={home:'for',prof:'ideas',exp:'trend',noti:'all',srch
 
 /* accounts */
 const COL=['#1d9bf0','#7856ff','#f91880','#ff7a00','#00ba7c','#536471'];
-const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.']};
+const TOPIC={openweights:['Open Weights','New open weight models, and what could be built on them.'],opensoftware:['Open Software','Open source tools, agents and stacks you can own.'],openhardware:['Open Hardware','Open boards, robots and machines anyone can build.'],heroes:['Open Source Heroes','Celebrating the people whose open work the wall stands on.']};
+/* Pages about people, made by the community to celebrate their open work (Umar, 28 Dec 2026). Never an account: nobody posts as them. */
+const HERO={},CLAIM='https://codeatoms.ai/contact/';
 const STACK={americanstack:['American Stack','Helping American Sovereign AI win, in America and around the world.','americanstack.ai'],uaestack:['UAE Stack','Helping Emirati Sovereign AI win, in the Emirates and around the world.','uaestack.com'],frenchstack:['French Stack','Helping French Sovereign AI win, in France and across Europe.','frenchstack.ai'],pakistanstack:['Pakistan Stack','Transforming the state owned enterprises and government institutions of Pakistan.','pakistanstack.com'],saudistack:['Saudi Stack','Helping Saudi Sovereign AI win, in the Kingdom and around the world.','saudistack.ai'],arabamerican:['Arab American Instruments','Low-power edge devices for sensing, satcoms and real-time controls in air gapped environments. Shares open hardware ideas.','arabamerican.ai']};
 function acc(h){
+  if(HERO[h])return{h,n:HERO[h].n,bio:HERO[h].about,hero:1,links:HERO[h].links};
   if(STACK[h])return{h,n:STACK[h][0],bio:STACK[h][1]+' A Code Atoms platform.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:STACK[h][2],sq:1,co:1};
   if(TOPIC[h])return{h,n:TOPIC[h][0],bio:TOPIC[h][1]+' A channel run by Code Atoms.',img:`img/ch/${h}-s.webp`,cover:`img/ch/${h}.webp`,link:'codeatoms.ai',sq:1,aff:1,ch:1};
   if(h==='umar')return{h,n:'Muhammad Umar',bio:'Building Praxis, a deep domain expert and physical AI system architect that works with founders to build forward deployed engineering companies.',img:'img/p/muhammad-umar-bilal.webp',cover:'img/ch/hero.webp',link:'codeatoms.ai',aff:1};
@@ -72,9 +75,11 @@ const visible=p=>!st.hide.includes(p.id)&&!st.mute.includes(p.by);
 function forYou(){ /* newest first, then no author twice in a row. The real ranking comes later. */
   const all=posts().filter(p=>!p.re&&visible(p)).sort((a,b)=>(b.ts?1:0)-(a.ts?1:0)||(b.clip?1:0)-(a.clip?1:0)||ts(b)-ts(a)),o=[];
   /* ideas built on open work are many and have no picture: one design with its scene, then two of them, and so on */
-  const op=all.filter(p=>p.o),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d);
+  const he=all.filter(p=>p.o&&p.o.hero),op=all.filter(p=>p.o&&!p.o.hero),de=all.filter(p=>p.d),l=all.filter(p=>!p.o&&!p.d);
   while(op.length||de.length){if(de.length)l.push(de.shift());l.push(...op.splice(0,2))}
   while(l.length){let i=l.findIndex(p=>!o.length||p.by!==o[o.length-1].by);if(i<0)i=0;o.push(l.splice(i,1)[0])}
+  /* after every three posts, one that celebrates an open source hero (Umar, 28 Dec 2026) */
+  for(let i=3;he.length&&i<=o.length;i+=4)o.splice(i,0,he.shift());
   return o.map(p=>({p}))}
 function following(){const f=new Set(st.fol.concat(st.me||[]));
   const a=posts().filter(p=>!p.re&&f.has(p.by)&&visible(p)).map(p=>({p,t:ts(p)}));
@@ -102,7 +107,7 @@ const pic=p=>p.fig?(p.clip?`clip/${p.fig}.webp`:`ph/${p.fig}.webp`):p.arch?arch(
 function media(p){const s=pic(p);if(!s)return'';const id=E(p.id);
   if(!p.d)return`<button class="md${p.img?' up':''}" data-a="zoom" data-id="${id}" aria-label="Open the picture"><img src="${s}" alt="${p.arch?'Reference architecture':'Picture'}" loading="lazy"></button>`;
   return`<div class="md" data-a="zoom" data-id="${id}" role="button" tabindex="0" aria-label="Open">${p.clip?`<video src="clip/${p.fig}.mp4" poster="${s}" muted loop playsinline preload="none" aria-label="Simulation of ${E(p.d.t)}"></video><span class="dur">0:12</span>`:`<img src="${s}" alt="${E(p.d.t)}" loading="lazy">`}</div>`}
-function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':''}${p.o&&!STACK[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
+function head(p,a){return`<div class="hd"><a class="nm" href="#u-${E(a.h)}">${E(a.n)}</a>${affb(a)}<a class="h" href="#u-${E(a.h)}">@${E(a.h)}</a><span class="t">· ${when(p)}</span>${p.ag?'<span class="tag" title="Shared by this person\u2019s own agent">Agent</span>':''}${p.o&&p.o.hero?'<span class="tag" title="The community celebrates this person\u2019s open work">Open Source Hero</span>':p.o&&!STACK[a.h]?'<span class="tag" title="Shared by a Code Atoms community channel">Community</span>':''}<button class="mo" data-a="pmenu" data-id="${E(p.id)}" aria-label="More">${ic('dots')}</button></div>`}
 function quote(id){const p=post(id);if(!p)return'';const a=acc(p.by);return`<a class="q" href="#i-${E(p.id)}"><div class="in"><div class="hd">${av(a,'s20')}<span class="nm">${E(a.n)}</span>${affb(a)}<span class="h">@${E(a.h)}</span><span class="t">· ${when(p)}</span></div><div class="tx">${E(p.text)}</div></div>${pic(p)?`<div class="md"><img src="${pic(p)}" alt="" loading="lazy"></div>`:''}</a>`}
 const num=n=>n?`<span>${n}</span>`:'<span></span>';
 function acts(p){const id=E(p.id),lk=st.like.includes(p.id),bm=st.bm.includes(p.id),rp=st.rp.some(r=>r.id===p.id);
@@ -114,7 +119,8 @@ const host=u=>{try{return SITE[new URL(u).hostname]||''}catch(e){return''}};
 // Other people's work goes out under their own name, with a link to where they shared it. They have no account here.
 const from=o=>{const s=o.src||{n:o.on[0].by,u:o.on[0].u};return`\n<small class="via">${o.src?'As shared by':'Open work by'} <a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.n)}</a>${host(s.u)?' on '+host(s.u):''}</small>`};
 const olnk=o=>`\n\nBuilt on open work:\n${o.on.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a> by ${E(x.by)}${x.lic?' \u00b7 '+E(x.lic):''}`).join('\n')}${o.who&&o.who.length?'\nPeople behind it: '+o.who.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}</a>`).join(', '):''}${from(o)}`;
-const lnk=p=>p.o?olnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
+const hlnk=o=>o.hero&&HERO[o.hero]?`\n\nMore on <a class="blue" href="#u-${E(o.hero)}">${E(HERO[o.hero].n)}\u2019s page</a>`:'';
+const lnk=p=>p.o?olnk(p.o)+hlnk(p.o):p.d?`\n\nThe end-to-end architecture is open. Own it and build on top of it:\n<a href="https://codeatoms.ai/${E(p.d.id)}/" target="_blank" rel="noopener">codeatoms.ai/${E(p.d.id)}</a>`:'';
 const feed=(l,empty)=>l.length?l.map(cell).join(''):empty;
 const empty=(h,t,b)=>`<div class="empty"><h2>${h}</h2><p>${t}</p>${b||''}</div>`;
 function tabsH(k,items){return`<div class="tabs" role="tablist">${items.map(([v,l])=>`<button role="tab" aria-selected="${tab[k]===v}" data-a="tab" data-k="${k}" data-v="${v}"><span>${l}</span></button>`).join('')}</div>`}
@@ -147,6 +153,7 @@ i(id){const p=post(id);if(!p)return bar('Idea')+empty('This idea is not here','I
   if(me())h+=`<div class="comp" style="padding-top:8px">${av(me())}<div class="c"><textarea id="rt" rows="1" placeholder="Post your reply" aria-label="Your reply" maxlength="280"></textarea><div class="tools"><span class="sp"></span><button class="bk" data-a="sendreply" data-id="${E(p.id)}">Reply</button></div></div></div>`;
   return h+kids(p.id).map(k=>cell({p:k})).join('')},
 u(h){const a=acc(h);if(!a)return bar('Profile')+empty('This account doesn\u2019t exist','Try searching for another.');
+  if(a.hero)return heroPage(a);
   const own=posts().filter(p=>p.by===h||(a.co&&!a.mine&&!STACK[h]&&acc(p.by)&&acc(p.by).aff&&p.by!=='umar'));
   const ideas=own.filter(p=>!p.re),isMe=h===st.me;
   const first=ideas.length?new Date(Math.min(...ideas.map(ts))):new Date(LIVE&&ACCTS[h]?ACCTS[h].joined:Date.now());
@@ -182,6 +189,8 @@ companies(){const mine=st.co.map(c=>c.h);
   return bar('Companies')+`<div class="sec">Build your company in the open</div><p style="padding:0 16px 12px" class="mut">A company page gets a square picture, and its people carry its badge next to their name.</p><div style="padding:0 16px 16px">${LIVE?'<span class="mut">Company pages open soon. Your company name already shows on your profile.</span>':'<button class="bk" data-a="co">Create a company page</button>'}</div><div class="cell"></div>${mine.length?`<div class="sec">Your pages</div>${mine.map(h=>person(h,1)).join('')}<div class="cell"></div>`:''}<div class="sec">Companies</div>${['codeatoms',...Object.keys(STACK)].map(h=>person(h,1)).join('')}`},
 platform(){return bar('Platform','codeatoms.ai')+`<img class="cover" src="img/ch/hero.webp" alt=""><div class="sec">Sovereign AI for the physical world</div><p style="padding:0 16px 12px" class="mut">The platform behind the ideas. Every page keeps its address.</p>${[['Code Atoms','The platform\u2019s own homepage','platform'],['Praxis','Design a system','praxis'],['Hyper Ontology','Bring the design to life','hyper-ontology'],['Hyper Pragma','Run governed agents on it','hyper-pragma'],['Hyper Engram','Give it memory','hyper-engram'],['Infinity Founders','Start your own company','infinity-founders'],['Research','All 52 reference architectures','sovereign-ai-reference-architectures']].map(x=>`<a class="li cell" href="https://codeatoms.ai/${x[2]}/" target="_blank" rel="noopener"><span class="g"><b>${x[0]}</b><span>${x[1]}</span></span>${ic('chev')}</a>`).join('')}`}
 };
+function heroPage(a){const own=posts().filter(p=>p.o&&(p.o.hero===a.h||p.o.on.some(x=>x.by===a.n))).sort((x,y)=>ts(y)-ts(x)),first=a.n.split(' ')[0];
+  return bar(a.n,'Open Source Hero')+'<div class="cover"></div>'+`<div class="pf"><div class="r1">${av(a,'big')}<a class="bl" href="${CLAIM}" target="_blank" rel="noopener">Claim or remove this page</a></div><h2>${E(a.n)}</h2><div class="mut"><span class="tag" style="margin:0">Open Source Hero</span></div><div class="bio">${E(a.bio)}</div><p class="hero-note">The community made this page to celebrate ${E(first)}\u2019s open work. ${E(first)} did not make it and does not post here. Is this you? <a class="blue" href="${CLAIM}" target="_blank" rel="noopener">Claim it or ask us to remove it</a>.</p><div class="meta">${a.links.map(l=>`<span>${ic('link')}<a class="blue lk" href="${E(l.u)}" target="_blank" rel="noopener">${E(l.n)}</a></span>`).join('')}</div></div><div class="sec">Celebrated work</div>${feed(own.map(p=>({p})),empty('Nothing here yet','Ideas built on this person\u2019s open work show up here.'))}`}
 const bar=(t,s)=>`<div class="top"><div class="bar"><button class="rb" data-a="back" aria-label="Back">${ic('back')}</button><h1>${E(t)}${s?`<small>${E(s)}</small>`:''}</h1></div></div>`;
 const live=()=>Object.keys(CH).concat(Object.keys(TOPIC),Object.keys(STACK)).filter(k=>posts().some(p=>p.by===k));
 const notes=()=>me()?SEED.filter(p=>st.fol.includes(p.by)&&p.by!==st.me).sort((a,b)=>ts(b)-ts(a)).slice(0,30):[];
@@ -197,7 +206,7 @@ function nav(){const[v,arg]=route(),m=me(),n=unread();
 /* Only what is true: a count is people who pressed "I'd build this", and a lineage is a post that was really built on another. */
 const builtOn=id=>st.posts.filter(p=>p.q===id);
 // Ordered by impact on the world (p.imp, from the ranking work), never by likes or by who follows whom (Umar, 28 Dec 2026). Newest first until scores exist.
-const seeking=()=>posts().filter(p=>!p.re&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
+const seeking=()=>posts().filter(p=>!p.re&&!(p.o&&p.o.hero)&&(p.d||p.o||!acc(p.by).ch)).sort((a,b)=>(b.imp||0)-(a.imp||0)||ts(b)-ts(a));
 const first=t=>{const m=String(t).match(/^.{20,110}?[.?!](?=\s|$)/);return m?m[0]:String(t).slice(0,110)};
 const BOXT='Highest impact ideas';   /* the wall's answer to trends: ideas in order of impact on the world, never likes (Umar, 28 Dec 2026) */
 const problemCell=(p,i)=>{const n=nLk(p.id),a=acc(p.by);return`<a class="tr" href="#i-${E(p.id)}"><small class="rk">${i+1}</small><b>${E(p.d?p.d.t:first(p.text))}</b>${p.why?`<small>${E(p.why)}</small>`:''}<small class="by">Shared by ${E(a.n)} <span class="h">@${E(a.h)}</span>${p.o?' \u00b7 work by '+E((p.o.src||p.o.on[0]).n&&p.o.src?p.o.src.n:p.o.on[0].by):''}</small><small>${n?n+(n===1?' person would build this':' people would build this'):'Be the first to build this'}</small></a>`};
@@ -327,9 +336,10 @@ addEventListener('hashchange',()=>{closeAll();A.unzoom();const d=$('.drawer');if
 function objects(){const c={};SEED.forEach(p=>new Set(p.d.objs.map(o=>o.n.toLowerCase())).forEach(n=>c[n]=(c[n]||0)+1));
   OBJ=Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]);if(!st.seen&&SEED.length)st.seen=Math.max(...SEED.map(ts))-7*864e5}
 (async()=>{try{
-  D=await (await fetch('ideas.json?v=70b15b351a')).json();D.forEach(x=>IDEAS[x.id]=x);
-  (await fetch('open.json?v=70b15b351a').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
-  (await fetch('impact.json?v=70b15b351a').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
+  D=await (await fetch('ideas.json?v=6421445c2c')).json();D.forEach(x=>IDEAS[x.id]=x);
+  (await fetch('open.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>OPEN['open:'+x.id]=x);
+  (await fetch('heroes.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>HERO[x.h]=x);
+  (await fetch('impact.json?v=6421445c2c').then(r=>r.ok?r.json():[]).catch(()=>[])).forEach(x=>IMP[x.id]=x);   // impact/impact.py
   LIVE=STATIC||!!API||location.protocol.startsWith('http')&&await fetch('/api/health').then(r=>r.ok&&r.headers.get('content-type').includes('json')).catch(()=>false);
   if(LIVE){if(!await sync(1))throw 0;
     const f=new URLSearchParams(location.search).get('signin');if(f){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast({declined:'You chose not to sign in.',expired:'That sign in took too long. Please try again.',suspended:'This account is suspended.'}[f]||'Sign in did not work. Please try again.'),300)}}

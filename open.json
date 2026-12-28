@@ -1,5 +1,107 @@
 [
  {
+  "id": "hero-georgi-gerganov",
+  "by": "heroes",
+  "hero": "georgi-gerganov",
+  "kind": "work",
+  "t": "Celebrating Georgi Gerganov. His llama.cpp runs open language models on ordinary hardware with little setup. Much of what a town, a clinic or a plant can now run on its own machines started with this one project.",
+  "on": [
+   {
+    "n": "llama.cpp",
+    "by": "Georgi Gerganov and the ggml authors",
+    "lic": "MIT",
+    "u": "https://github.com/ggml-org/llama.cpp"
+   }
+  ],
+  "at": "2026-12-28T10:00:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-andrej-karpathy",
+  "by": "heroes",
+  "hero": "andrej-karpathy",
+  "kind": "work",
+  "t": "Celebrating Andrej Karpathy. His nanoGPT is a small, readable way to train a language model. A country that wants its own models needs people who understand how they are made, and this is where many of them start.",
+  "on": [
+   {
+    "n": "nanoGPT",
+    "by": "Andrej Karpathy",
+    "lic": "MIT",
+    "u": "https://github.com/karpathy/nanoGPT"
+   }
+  ],
+  "at": "2026-12-28T09:57:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-simon-willison",
+  "by": "heroes",
+  "hero": "simon-willison",
+  "kind": "work",
+  "t": "Celebrating Simon Willison. His llm tool lets anyone work with a language model from the command line, including models installed on their own machine. A plain tool of this kind is how an office starts to own its AI work.",
+  "on": [
+   {
+    "n": "llm",
+    "by": "Simon Willison",
+    "lic": "Apache 2.0",
+    "u": "https://github.com/simonw/llm"
+   }
+  ],
+  "at": "2026-12-28T09:54:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-ettore-di-giacinto",
+  "by": "heroes",
+  "hero": "ettore-di-giacinto",
+  "kind": "work",
+  "t": "Celebrating Ettore Di Giacinto. He created LocalAI, which runs open models for chat, images and speech on your own machines. The server, the models and the files stay with the team that owns them.",
+  "on": [
+   {
+    "n": "LocalAI",
+    "by": "Ettore Di Giacinto and the LocalAI team",
+    "lic": "MIT",
+    "u": "https://github.com/mudler/LocalAI"
+   }
+  ],
+  "at": "2026-12-28T09:51:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-andrei-betlen",
+  "by": "heroes",
+  "hero": "andrei-betlen",
+  "kind": "work",
+  "t": "Celebrating Andrei Betlen. His llama-cpp-python lets any Python program use an open language model running on the same machine. Many private assistants inside companies quietly stand on it.",
+  "on": [
+   {
+    "n": "llama-cpp-python",
+    "by": "Andrei Betlen",
+    "lic": "MIT",
+    "u": "https://github.com/abetlen/llama-cpp-python"
+   }
+  ],
+  "at": "2026-12-28T09:48:00Z",
+  "seen": "2026-12-28"
+ },
+ {
+  "id": "hero-phil-wang",
+  "by": "heroes",
+  "hero": "phil-wang",
+  "kind": "work",
+  "t": "Celebrating Phil Wang. He turns new research papers into open code anyone can run, such as vit-pytorch for the Vision Transformer. An inspection camera a plant owns can start from his code.",
+  "on": [
+   {
+    "n": "vit-pytorch",
+    "by": "Phil Wang",
+    "lic": "MIT",
+    "u": "https://github.com/lucidrains/vit-pytorch"
+   }
+  ],
+  "at": "2026-12-28T09:45:00Z",
+  "seen": "2026-12-28"
+ },
+ {
   "id": "clusterduck-valley-pump-mesh",
   "by": "arabamerican",
   "t": "A farm valley has no phone signal, so nobody knows a pump has stopped until the field is dry. Small radio nodes built on an open mesh protocol could pass each pump's state from node to node to one screen in the village, with no network company.",

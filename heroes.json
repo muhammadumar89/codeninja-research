@@ -1,0 +1,90 @@
+[
+ {
+  "h": "georgi-gerganov",
+  "n": "Georgi Gerganov",
+  "about": "Wrote llama.cpp, the engine that runs open language models on a wide range of ordinary hardware, from laptops to servers.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/ggerganov"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "andrej-karpathy",
+  "n": "Andrej Karpathy",
+  "about": "Wrote nanoGPT and micrograd, small open code that shows how language models and neural networks are trained.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/karpathy"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "simon-willison",
+  "n": "Simon Willison",
+  "about": "Wrote llm, an open command line tool and Python library for working with language models, including ones installed on your own machine.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/simonw"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "ettore-di-giacinto",
+  "n": "Ettore Di Giacinto",
+  "about": "Created LocalAI, which runs open models for chat, images and speech on your own machines.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/mudler"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "andrei-betlen",
+  "n": "Andrei Betlen",
+  "about": "Wrote llama-cpp-python, the Python bindings for llama.cpp.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/abetlen"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "phil-wang",
+  "n": "Phil Wang",
+  "about": "Writes open implementations of new research, such as vit-pytorch for the Vision Transformer.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/lucidrains"
+   }
+  ],
+  "seen": "2026-12-28"
+ },
+ {
+  "h": "amir-husain",
+  "n": "Amir Husain",
+  "about": "Wrote Kindi, an open inference engine for cheap and old graphics cards.",
+  "links": [
+   {
+    "n": "GitHub",
+    "u": "https://github.com/ahtx"
+   },
+   {
+    "n": "amirhusain.com",
+    "u": "https://amirhusain.com"
+   }
+  ],
+  "seen": "2026-12-28"
+ }
+]
