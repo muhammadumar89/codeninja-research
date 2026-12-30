@@ -331,7 +331,7 @@ def main():
     ds = designs()
     dslugs = {d["slug"] for d in ds}
     mds, stats = [], []
-    pages = [p for p in ROOT.glob("*/index.html") if p.parent.name not in SKIP] + [ROOT / "index.html"] + sorted(ROOT.glob("sectors/*/index.html")) + sorted(ROOT.glob("blog/*/index.html")) + sorted(ROOT.glob("developer/**/index.html")) + sorted(ROOT.glob("co-build/*/index.html")) + sorted(ROOT.glob("memos/*/index.html"))
+    pages = [p for p in ROOT.glob("*/index.html") if p.parent.name not in SKIP] + [ROOT / "index.html"] + sorted(ROOT.glob("sectors/*/index.html")) + sorted(ROOT.glob("blog/*/index.html")) + sorted(ROOT.glob("developer/**/index.html")) + sorted(ROOT.glob("co-build/*/index.html")) + sorted(ROOT.glob("memos/*/index.html")) + sorted(ROOT.glob("praxis/*/index.html"))
     copies = [p for p in ROOT.glob("*/paper/*.html") if p.parent.parent.name not in SKIP]
     for p in sorted(pages):
         h = strip_block(p.read_text(encoding="utf-8"), H0, H1)

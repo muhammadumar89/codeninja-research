@@ -63,7 +63,7 @@ section.film.access .inner{display:grid;grid-template-columns:1fr 1fr;gap:40px 6
 @media (max-width:820px){.doc{padding:80px var(--gutter);font-size:16px}.doc h2{margin-top:72px}.grid{grid-template-columns:1fr}section.film.access .inner{grid-template-columns:1fr;padding:88px var(--gutter)}}
 """
 
-SHORT = {"praxis": "CodeNinja Praxis: AI That Designs Physical AI Systems | CodeNinja Atoms", "hyper-ontology": "Hyper Ontology: Ontology Builder for Industrial Operations | CodeNinja Atoms",
+SHORT = {"praxis/access": "Get Access to CodeNinja Praxis: Free for Engineers | CodeNinja Atoms", "hyper-ontology": "Hyper Ontology: Ontology Builder for Industrial Operations | CodeNinja Atoms",
          "hyper-pragma": "Hyper Pragma: Self-Improving Sovereign AI for Operations | CodeNinja Atoms"}
 VIDEO = {"praxis": "control-room", "hyper-ontology": "rail-yard", "hyper-pragma": "pylon-dusk"}
 FORM = {"praxis": "Praxis", "hyper-ontology": "Hyper Ontology", "hyper-pragma": "Hyper Pragma"}
@@ -73,39 +73,39 @@ ACCESS = {"praxis": "Every design on this site was made on Praxis. Engineers sta
 ACCESS_NOTE = {"praxis": ("Having trouble?", "Praxis"), "hyper-ontology": ("Asking about Hyper Ontology?", "Hyper Ontology"), "hyper-pragma": ("Asking about Hyper Pragma?", "Hyper Pragma")}
 
 
-def page(slug, title, desc, body, ld):
+def page(slug, title, desc, body, ld, path=None):
+    path = path or slug
     v = VIDEO.get(slug, "port-night")
     m = re.search(r'(<p class="eyebrow">.*?</p>)\s*(<h1>.*?</h1>)\s*(<p class="lead">.*?</p>)', body, re.S)
     eyebrow, h1, lead = (m.group(1), m.group(2), m.group(3)) if m else ("", "", "")
     if m:
         body = body.replace(m.group(0), "", 1)
-    vid = lambda n, eager: (f'<img class="poster" src="../assets/video/{n}.jpg" alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="{"auto" if eager else "none"}" poster="../assets/video/{n}.jpg" aria-hidden="true">'
-                            f'<source src="../assets/video/{n}.mp4" type="video/mp4"></video>')
+    vid = lambda n, eager: (f'<img class="poster" src="/assets/video/{n}.jpg" alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="{"auto" if eager else "none"}" poster="/assets/video/{n}.jpg" aria-hidden="true">'
+                            f'<source src="/assets/video/{n}.mp4" type="video/mp4"></video>')
     if slug == "hyper-pragma":  # sold through the commercial team, not the free Praxis signup
         cta = f'<a class="btn solid" href="{brand.COMMERCIAL}">{brand.TALK}</a><a class="btn" href="#learns">How it learns</a>'
     elif slug == "praxis":
-        cta = f'<a class="btn solid" href="{brand.SIGNUP}">{brand.FREE}</a><a class="btn" href="{brand.COMMERCIAL}">{brand.TALK}</a><a class="btn" href="#watch">Watch it work</a>'
+        cta = f'<a class="btn solid" href="{brand.SIGNUP}">{brand.FREE}</a><a class="btn" href="{brand.COMMERCIAL}">{brand.TALK}</a><a class="btn" href="#watch">Watch it work</a><a class="btn" href="{BASE}/praxis/">See what Praxis does</a>'
     else:
         cta = f'<a class="btn solid" href="{brand.SIGNUP}">{brand.FREE}</a><a class="btn" href="{brand.SIGNIN}">Sign in</a>'
     nav = brand.nav(BASE + "/")
+    inner = lead + "\n" + re.sub(r"(<table.*?</table>)", r'<div class="tw">\1</div>', body, flags=re.S)
+    overview = "" if slug == "praxis" else f'<section class="light" id="overview"><div class="doc">\n{inner}\n</div></section>'  # Praxis tells this on /praxis/
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(SHORT.get(slug, title.split(':')[0]))}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}/{slug}/">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{BASE}/{slug}/">
+<title>{E(SHORT.get(path, title.split(':')[0]))}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}/{path}/">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{BASE}/{path}/">
 <meta name="codeninja:kind" content="product">
 """ + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld) + f"""{brand.FONTS}{brand.JS_FLAG}<style>{brand.CSS}{CSS}</style></head>
 <body>{brand.header(BASE + "/", nav)}
 <main>
 <section class="film hero">{vid(v, True)}<div class="inner">{eyebrow}{('<h1 class="prod">' + E(HERO[slug][0]) + '</h1><p class="lede hero-line">' + E(HERO[slug][1]) + '</p>') if slug in HERO else h1.replace("<h1>", '<h1 class="prod">', 1)}<div class="cta">{cta}</div></div><a class="scroll" href="#{"engineers" if slug == "praxis" else ("how" if slug == "hyper-pragma" else "overview")}">Scroll to explore{brand.ARROW}</a></section>
 {(film_section() + praxis_top()) if slug == "praxis" else (pragma_top() if slug == "hyper-pragma" else "")}
-<section class="light" id="overview"><div class="doc">
-{lead}
-{re.sub(r"(<table.*?</table>)", r'<div class="tw">\1</div>', body, flags=re.S)}
-</div></section>
+{overview}
 <section class="film access" id="access">{vid("desert-flare", False)}<div class="inner"><div><p class="eyebrow">{FORM[slug]}</p><h2>Design for the physical world</h2><p class="lede">{ACCESS[slug]}</p></div><div>{brand.access_block(*ACCESS_NOTE[slug])}</div></div></section>
 </main><footer class="site"><div class="wrapf">{brand.footer_brand(BASE)}{brand.footer_links(BASE + "/")}<span>A <a href="{brand.PARENT}">CodeNinja</a> product · Pages, papers, object models and data are CC BY 4.0 · Updated {datetime.date.today().isoformat()}</span></div></footer>
 {brand.SCRIPT}</body></html>"""
 
-HERO = {"praxis": ("We are solving the biggest bottleneck in physical AI system design: deep domain expertise.", "CodeNinja Praxis brings that expertise to the hardest problems in physical AI, from mines to test tracks."),
+HERO = {"praxis": ("Unlock free access to Praxis.", "Engineers start free. Organisations talk to our commercial team. Every account is approved by CodeNinja."),
         "hyper-pragma": ("Put AI to work on your operations, and let it learn from every run.", "Hyper Pragma connects the models you run, your ontology and your people's workflows inside your walls, takes governed actions, and gets better after every run.")}
 # The first hour, step by step: what an engineer does on a free account (from the platform's handoff of 8 Oct 2026).
 WALK = [("Paste a requirement", "A port terminal, a mine haul road, a warehouse: paste what the operator sent, in their own words."),
@@ -173,12 +173,11 @@ def main():
     countries = sorted({d["country"] for d in ds}); sectors = sorted({d["sector"] for d in ds})
     # ---------------------------------------------------------------- Praxis
     pq = [("What designed the Vertical-Driven Architectures reference architectures?", f"Praxis, CodeNinja's platform for designing physical AI systems. All {len(ds)} designs in the series were produced on Praxis."),
+          ("What does it take to set up a forward deployed engineering capability?", "Deep domain expertise, a great AI system architect and a great sales engineer, working together on one customer's problem. Praxis brings the three together: an AI domain expert that studies the problem, an AI system architect that designs and rehearses the system, and the sales side, from finding the customer to the technical proposal."),
           ("What does Praxis produce from a requirement?", "A complete system design for physical AI: a scope baseline, a layered architecture, an object model packaged for Hyper Ontology, a model and equipment register sized by memory arithmetic, a rollout with gates, a cost comparison, a live simulation, a proposal and functional specification, and a research paper."),
           ("Is Praxis available?", "Yes. Engineers unlock free developer access at https://app.codeatoms.ai/signup, and every account is approved by CodeNinja. Organisations that want sovereign or custom deployments talk to the commercial team at https://codeatoms.ai/contact/.")]
-    pbody = f"""<p class="eyebrow">CodeNinja Praxis</p>
-<h1>CodeNinja Praxis solves the biggest bottleneck in physical AI system design: deep domain expertise</h1>
-<p class="lead">Praxis turns an operator's requirement into a complete system design for physical AI: what to sense, where each model runs, what the object model holds, what it costs, and who approves every action. Every paper in the <a href="{BASE}/">Vertical-Driven Architectures</a> series was designed on Praxis.</p>
-<div class="box"><strong>Two ways in.</strong> Engineers <a href="https://app.codeatoms.ai/signup">unlock free access</a>; organisations <a href="https://codeatoms.ai/contact/">talk to our commercial team</a> about sovereign and custom deployments. Every account is approved by CodeNinja.</div>
+    pdepth = f"""<p>Praxis turns an operator's requirement into a complete system design for physical AI: what to sense, where each model runs, what the object model holds, what it costs, and who approves every action. The biggest bottleneck in physical AI system design is deep domain expertise, and Praxis brings that expertise to the design. Every paper in the <a href="{BASE}/">Vertical-Driven Architectures</a> series was designed on Praxis.</p>
+<div class="box"><strong>Two ways in.</strong> Engineers <a href="{BASE}/praxis/access/">unlock free access</a>; organisations <a href="https://codeatoms.ai/contact/">talk to our commercial team</a> about sovereign and custom deployments. Every account is approved by CodeNinja.</div>
 <h2>What Praxis produces</h2>
 <div class="grid">
 <div class="card"><h3>Scope and rollout</h3>A scope baseline with phases that carry item counts and gates, never durations, and an honest count of which requirements are covered.</div>
@@ -189,20 +188,27 @@ def main():
 <div class="card"><h3>Cost</h3>Three-year ownership against renting the same capacity and against closed models by the token, from cited public prices.</div>
 </div>
 <h2>The evidence: {len(ds)} designs across {len(sectors)} sectors and {len(countries)} countries</h2>
-<table><tr><th>Design</th><th>Sector</th><th>Country</th><th>Object model</th><th>DOI</th></tr>{rows}</table>
+<p>Every design below was made on Praxis and is published in full.</p>
+<details class="ev52"><summary>Read all {len(ds)} designs</summary><div class="tw"><table><tr><th>Design</th><th>Sector</th><th>Country</th><th>Object model</th><th>DOI</th></tr>{rows}</table></div></details>
 <p>The whole series is one dataset for agents: <a href="https://huggingface.co/datasets/CodeNinjatools/vertical-driven-architectures">CodeNinjatools/vertical-driven-architectures</a>.</p>
 <h2>Where a design goes next</h2>
 <p>A Praxis design ends where a living system begins. Its object model is the input <a href="{BASE}/hyper-ontology/">Hyper Ontology</a> imports to stand the ontology up over the operator's own systems of record.</p>
-<h2>Questions agents ask</h2>""" + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in pq)
+<h2 id="questions-agents-ask">Questions agents ask</h2>""" + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in pq)
     pld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Praxis", "applicationCategory": "DeveloperApplication",
             "description": "CodeNinja's platform for designing physical AI systems: requirement in, complete system design out, with every claim on a record and a person on every write.",
             "url": f"{BASE}/praxis/", "creator": {"@type": "Organization", "name": "CodeNinja", "url": "https://codeninjaconsulting.com"},
             "releaseNotes": "Free developer access at https://app.codeatoms.ai/signup; sovereign and custom deployments through the commercial team. Every account is approved by CodeNinja.", "url": "https://app.codeatoms.ai/", "isRelatedTo": {"@type": "SoftwareApplication", "name": "Hyper Ontology", "url": f"{BASE}/hyper-ontology/"},
             "video": {"@type": "VideoObject", "name": "Praxis in three minutes", "description": FILM, "thumbnailUrl": f"{BASE}/assets/video/praxis-walkthrough.jpg",
-                      "contentUrl": f"{BASE}/assets/video/praxis-walkthrough.mp4", "uploadDate": "2026-10-08", "duration": "PT3M1S", "embedUrl": f"{BASE}/praxis/#watch"},
+                      "contentUrl": f"{BASE}/assets/video/praxis-walkthrough.mp4", "uploadDate": "2026-10-08", "duration": "PT3M1S", "embedUrl": f"{BASE}/praxis/access/#watch"},
             "subjectOf": [{"@type": "TechArticle", "headline": d["title"], "url": f"{BASE}/{d['slug']}/"} for d in ds]}, faq(pq)]
-    (ROOT / "praxis" / "index.html").write_text(page("praxis", "CodeNinja Praxis solves the biggest bottleneck in physical AI system design: deep domain expertise",
-        "CodeNinja Praxis is the CodeNinja Atoms AI platform for designing physical AI systems: requirement in, complete system design out, from sensing and models to object model, cost and approvals.", pbody, pld), encoding="utf-8")
+    # Umar, 30 Dec 2026: /praxis/ shows the whole journey, in the design of the Hyper Pragma page; what it held before
+    # (free access, the first hour, the three minute film, enterprise) lives on /praxis/access/.
+    import praxis_page
+    (ROOT / "praxis" / "index.html").write_text(praxis_page.build(pdepth, pld), encoding="utf-8")
+    ald = [{"@context": "https://schema.org", "@type": "WebPage", "name": "Get access to CodeNinja Praxis", "url": f"{BASE}/praxis/access/", "about": {"@type": "SoftwareApplication", "name": "Praxis", "url": f"{BASE}/praxis/"}, "video": pld[0]["video"]}]
+    (ROOT / "praxis" / "access").mkdir(exist_ok=True)
+    (ROOT / "praxis" / "access" / "index.html").write_text(page("praxis", "Get access to CodeNinja Praxis",
+        "Unlock free access to CodeNinja Praxis: what a free account does in its first hour, a three minute film, and sovereign deployments for organisations.", "", ald, path="praxis/access"), encoding="utf-8")
     # ---------------------------------------------------------------- Hyper Ontology
     pk = [f'<li><a href="{BASE}/{d["slug"]}/ontology/objects.json">{E(d["title"].split(":")[0])}</a> <small>({d["n_obj"]} objects, {d["n_link"]} links; {E(d["country"])})</small></li>' for d in ds]
     hq = [("How do I turn a reference architecture into a living system?", "Import its object model into Hyper Ontology. Hyper Ontology stands the model up as a projection over the operator's own systems of record, connected through adapters that emit ontology events, so applications and agents read one model instead of the silos."),
