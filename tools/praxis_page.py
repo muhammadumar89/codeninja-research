@@ -31,7 +31,7 @@ CSS = """
 .pw.dk .bar i{background:#2b323d}.pw.dk .bt.pr{background:#5200ff;border-color:#5200ff}
 .pw .rise{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}.pw.live .rise{opacity:1;transform:none}
 .pw .lbx{font:500 9.5px var(--pf-m);letter-spacing:.08em;text-transform:uppercase;color:var(--p-mu);margin:0 0 6px}
-.pw .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pw .wk{display:flex;align-items:center;gap:7px;font:500 10px var(--pf-m);letter-spacing:.08em;color:var(--p-ac);text-transform:uppercase}.pw .wk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--p-ac);animation:phb 1.3s ease-in-out infinite}
+.pw .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pw .two.wide{grid-template-columns:1.35fr 1fr}.pw .two.hd{grid-template-columns:1fr auto;align-items:end;margin-bottom:10px}.pw .wk{display:flex;align-items:center;gap:7px;font:500 10px var(--pf-m);letter-spacing:.08em;color:var(--p-ac);text-transform:uppercase}.pw .wk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--p-ac);animation:phb 1.3s ease-in-out infinite}
 .pw .big{font:300 27px/1.12 var(--sans);letter-spacing:-.025em;margin:8px 0 14px;color:var(--p-ink)}
 .pw .ev{border:1px solid var(--p-ln);border-left:2px solid var(--p-ac);border-radius:0 8px 8px 0;background:var(--p-sf);padding:9px 12px;margin-bottom:7px;font-size:12px}.pw .ev small{display:block;color:var(--p-mu);font-size:10.8px;margin-top:2px}
 .pw .rowl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7.5px 0;border-bottom:1px solid var(--p-ln);font-size:11.8px}.pw .rowl:last-child{border-bottom:0}.pw .rowl small{color:var(--p-mu);font-size:10.5px;white-space:nowrap}
@@ -67,7 +67,7 @@ CSS = """
 .pg .fside .step{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#5200ff;margin:0 0 12px}.pg .ents a{color:var(--ink)}
 .pg .close .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pg .close .sm{margin:22px auto 0;font:400 15px/1.55 var(--sans);color:var(--muted-l);max-width:52ch}
 .pg .depth .doc details.ev52{border:1px solid var(--rule-l);padding:0 18px;margin:16px 0}.pg .depth .doc details.ev52 summary{cursor:pointer;padding:16px 0;font:500 16px var(--sans);color:var(--ink)}.pg .depth .doc>.box+h2{margin-top:48px}.pg .depth .doc .tw{overflow-x:auto}.pg .depth .doc .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}.pg .depth .doc .card{border-top:1px solid var(--rule-l);padding-top:12px;font:400 16px/1.6 var(--sans);color:rgba(30,31,43,.86)}.pg .depth .doc .card h3{margin:0 0 6px}@media (max-width:640px){.pg .depth .doc .grid{grid-template-columns:1fr}}
-@media (max-width:820px){.pw .app.solo .mn{padding:16px 14px}.pw .setup,.pw .two,.pw .g2,.pw .pro{grid-template-columns:1fr}.pw .arch{grid-template-columns:1fr;gap:10px}.pw .arch svg{display:none}.pw .sayit{flex-direction:column;align-items:flex-start}.pw .ln{font-size:13px}.pw .chap span{flex:1}.pw .site .nv span{display:none}.pw .pgs{height:380px}}
+@media (max-width:820px){.pw .app.solo .mn{padding:16px 14px}.pw .setup,.pw .two,.pw .two.wide,.pw .two.hd,.pw .g2,.pw .pro{grid-template-columns:1fr}.pw .arch{grid-template-columns:1fr;gap:10px}.pw .arch svg{display:none}.pw .sayit{flex-direction:column;align-items:flex-start}.pw .ln{font-size:13px}.pw .chap span{flex:1}.pw .site .nv span{display:none}.pw .pgs{height:380px}}
 @media (prefers-reduced-motion:reduce){.pw .rise{opacity:1;transform:none;transition:none}.pw .arch path,.pw .wk::before{animation:none}}
 """
 
@@ -142,7 +142,7 @@ KIT = [("Company presentation", "PDF"), ("Sales brief", "PDF"), ("Company profil
 
 
 def sales_view() -> str:
-    return crm('<h4>Tern Harbor Public Works</h4><p class="sub">Everything you need before the first meeting.</p><div class="two" style="grid-template-columns:1.35fr 1fr"><div>'
+    return crm('<h4>Tern Harbor Public Works</h4><p class="sub">Everything you need before the first meeting.</p><div class="two wide"><div>'
                f'<div class="box msg rise" {rise(1)}><p class="lbx">First message</p><div class="fld">{E(FIRST)}</div></div>'
                f'<div class="box prp rise" style="margin-top:10px;--d:420ms"><p class="lbx">From the design</p><div class="rowl"><span>Technical proposal</span><small>14 pages</small></div><div class="rowl"><span>Functional specification</span><small>42 pages</small></div></div>'
                f'</div><div class="box kit rise" {rise(2)}><p class="lbx">Sales kit, in your brand</p>' + "".join(f'<div class="rowl"><span>{E(a)}</span><small>{E(b)}</small></div>' for a, b in KIT)
@@ -205,7 +205,7 @@ def knows_view() -> str:
 
 
 def intake_view() -> str:
-    return win('<div class="two" style="grid-template-columns:1fr auto;align-items:end;margin-bottom:10px"><div><p class="lbx">New design</p><h4>Tern Harbor Overflow Watch</h4></div><span class="bt pr">Design it</span></div>'
+    return win('<div class="two hd"><div><p class="lbx">New design</p><h4>Tern Harbor Overflow Watch</h4></div><span class="bt pr">Design it</span></div>'
                '<div class="box rq"><p class="lbx">Requirement, in the customer\'s words</p><div class="req"><p>We run the sewer system of a small city on the Oregon coast. Twenty eight lift stations push the sewage uphill to one treatment plant. Many feed each other in a chain, so when one falls behind, the next one fills.</p>'
                '<p>Our problem is a night like this. It has rained for two days. At two in the morning one station cannot keep up. The well fills, the sewage comes out of a manhole and runs into a stream, and then into the sea.</p><p>The person on call hears about it from a high level alarm, when it is already too late.</p></div></div>'
                '<div class="box qu"><p class="lbx">Question 4 of 7</p><p class="qq">When a storm takes out the power and the network, how much of the picture must keep working where the data is?</p><p class="wh">Why it matters: it decides where the warnings are made, and how much each station must be able to do alone.</p>'
@@ -316,6 +316,8 @@ def check_callouts() -> None:
     """Every callout points at a part of its own screen; a renamed class would leave the focus frame on nothing."""
     for name, view, ps in [(t, v, p) for t, v, p in TABS] + [(h, v, p) for _, h, p, v in FEATS]:
         classes = {c for m in re.findall(r'class="([^"]*)"', view()) for c in m.split()}
+        if re.search(r'class="two\b[^"]*" style="[^"]*grid-template-columns', view()):
+            raise SystemExit(f"praxis_page: {name!r} sets its columns inline, so they would not stack on a phone; use a class")
         for _, sel in ps:
             missing = [c for c in re.findall(r"\.([\w-]+)", sel) if c not in classes]
             if missing:
