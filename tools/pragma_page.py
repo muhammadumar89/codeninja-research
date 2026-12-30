@@ -514,7 +514,7 @@ var ph=document.querySelector('.phero');if(ph){var scr=ph.querySelector('.scr'),
   function send(){go.classList.add('on');at(function(){go.classList.remove('on');ui.classList.add('chat');var t=500,n=0;
    sts.forEach(function(e){var d=+(e.getAttribute('data-d')||650);t+=d;at(function(){e.classList.add('on');if(e.classList.contains('tc'))setc('acts',++n);var c=e.getAttribute('data-set');if(c){c.split(';').forEach(function(x){var kv=x.split('=');setc(kv[0],kv[1])})}if(e.classList.contains('fin'))jd.classList.add('on')},t)});
    at(run,t+6500)},650)}}
- if(still){h2.textContent=H;ph.classList.remove('pre');ui.classList.add('chat');sts.forEach(function(e){e.classList.add('on')});jd.classList.add('on')}
+ if(still){h2.textContent=H;ph.classList.remove('pre');ui.classList.add('chat');var tc=0;sts.forEach(function(e){e.classList.add('on');if(e.classList.contains('tc'))setc('acts',++tc);(e.getAttribute('data-set')||'').split(';').forEach(function(x){var kv=x.split('=');if(kv[1])setc(kv[0],kv[1])})});jd.classList.add('on')}
  else{h2.textContent='';requestAnimationFrame(function(){requestAnimationFrame(function(){ph.classList.remove('pre')})});
   setTimeout(function(){var i=0;(function n(){h2.textContent=H.slice(0,i);if(i<H.length){i+=2;setTimeout(n,26)}else{h2.textContent=H;run()}})()},900);
   /* as the page scrolls, the laptop turns a little toward the reader */
@@ -583,6 +583,33 @@ def depth_layout(depth_html: str) -> str:
             f'<nav aria-label="On this page">{nav}</nav><a class="btn dk" href="{brand.COMMERCIAL}">{brand.TALK}</a></aside><div class="doc">{d}</div></div></section>')
 
 
+def keyboard() -> str:
+    """The laptop's keys, shared with the Praxis page."""
+    kb_rows = [("f", [2] + [1] * 13), ("", [1] * 13 + [2]), ("", [1.5] + [1] * 12 + [1.5]), ("", [1.8] + [1] * 11 + [2.2]), ("", [2.35] + [1] * 10 + [2.65]), ("", [1, 1, 1, 1.25, 5.5, 1.25, 1, "ar"])]
+    def keys(ws):
+        out = ""
+        for w in ws:
+            if w == "ar":
+                out += '<div class="k" style="flex:1"></div><div class="ar" style="flex:1"><div class="k"></div><div class="k"></div></div><div class="k" style="flex:1"></div>'
+            else:
+                out += f'<div class="k" style="flex:{w}"><b></b></div>'
+        return out
+    return "".join(f'<div class="r {c}">{keys(ws)}</div>' for c, ws in kb_rows)
+
+
+def shell(title: str, desc: str, slug: str, ld: list, css: str, body: str, scripts: str, head_extra: str = "") -> str:
+    """The page around the body: head, header, footer and scripts, shared with the Praxis page."""
+    nav = brand.nav(BASE + "/")
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}/{slug}/">'
+            f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{BASE}/{slug}/">'
+            '<meta name="codeninja:kind" content="product">' + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+            + f'{brand.FONTS}<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">'
+            f'{brand.JS_FLAG}<style>{brand.CSS}{PAGE_CSS}{PCSS}{css}</style>{head_extra}</head><body>{brand.header(BASE + "/", nav)}{body}'
+            f'<footer class="site"><div class="wrapf">{brand.footer_brand(BASE + "/")}{brand.footer_links(BASE + "/")}<span>CodeNinja Atoms is part of <a href="{brand.PARENT}">CodeNinja</a></span></div></footer>'
+            f'{scripts}{brand.SCRIPT}</body></html>')
+
+
 def build(depth_html: str, faq_ld: dict, head_extra: str = "") -> str:
     demo = json.loads((ROOT / "hyper-pragma" / "demo.json").read_text())
     fleet, mem, rules = demo["fleet"], demo["memory"], demo["rules"]
@@ -628,16 +655,7 @@ def build(depth_html: str, faq_ld: dict, head_extra: str = "") -> str:
     calls = [x for x in demo["run"]["steps"] if x["k"] == "call"]
     best = max([e for e in mem.get("episodes", []) if e.get("lessons_read")] or mem.get("episodes", [{}]), key=lambda e: (e.get("score", 0), e.get("tool_calls", 0)))
     nles = len(mem.get("lessons", []))
-    kb_rows = [("f", [2] + [1] * 13), ("", [1] * 13 + [2]), ("", [1.5] + [1] * 12 + [1.5]), ("", [1.8] + [1] * 11 + [2.2]), ("", [2.35] + [1] * 10 + [2.65]), ("", [1, 1, 1, 1.25, 5.5, 1.25, 1, "ar"])]
-    def keys(ws):
-        out = ""
-        for w in ws:
-            if w == "ar":
-                out += '<div class="k" style="flex:1"></div><div class="ar" style="flex:1"><div class="k"></div><div class="k"></div></div><div class="k" style="flex:1"></div>'
-            else:
-                out += f'<div class="k" style="flex:{w}"><b></b></div>'
-        return out
-    kb = "".join(f'<div class="r {c}">{keys(ws)}</div>' for c, ws in kb_rows)
+    kb = keyboard()
     steps = [f'<div class="st us" data-d="300">{E(ask)}</div>', f'<div class="st mem" data-d="700" data-set="les={nles}">Read {nles} lessons from Engram · pragma_context</div>']
     said = {4: "I have the alerts. Now the open work orders, to check for duplicates.", 8: "Every earlier fault is already cited. Two cameras have new faults with no work order."}
     for j, c in enumerate(calls[:9]):
@@ -694,12 +712,5 @@ def build(depth_html: str, faq_ld: dict, head_extra: str = "") -> str:
            "isRelatedTo": {"@type": "SoftwareApplication", "name": "Hyper Ontology", "url": f"{BASE}/hyper-ontology/"}}, faq_ld]
     title = "Hyper Pragma: Self-Improving Sovereign AI for Operations | CodeNinja Atoms"
     desc = "Hyper Pragma is the AI layer on your ontology: agents that take governed actions inside your workflows, inside your walls, and learn from every run with Self-Improving Memory."
-    nav = brand.nav(BASE + "/")
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{BASE}/hyper-pragma/">'
-            f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{BASE}/hyper-pragma/">'
-            '<meta name="codeninja:kind" content="product">' + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-            + f'{brand.FONTS}<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">'
-            f'{brand.JS_FLAG}<style>{brand.CSS}{PAGE_CSS}{PCSS}</style>{head_extra}</head><body>{brand.header(BASE + "/", nav)}{body}'
-            f'<footer class="site"><div class="wrapf">{brand.footer_brand(BASE + "/")}{brand.footer_links(BASE + "/")}<span>CodeNinja Atoms is part of <a href="{brand.PARENT}">CodeNinja</a></span></div></footer>'
-            f'<script>window.PRAGMA_DEMO={json.dumps({"run": demo["run"], "memory": {"task": mem.get("task"), "judge_model": mem.get("judge_model"), "lessons": [{"text": l["text"]} for l in mem.get("lessons", [])], "episodes": [{k: e.get(k) for k in ("score", "verdict", "tool_calls", "lessons_read")} for e in mem.get("episodes", [])]}}, ensure_ascii=False)};</script>{JS}{brand.SCRIPT}</body></html>')
+    data = {"run": demo["run"], "memory": {"task": mem.get("task"), "judge_model": mem.get("judge_model"), "lessons": [{"text": l["text"]} for l in mem.get("lessons", [])], "episodes": [{k: e.get(k) for k in ("score", "verdict", "tool_calls", "lessons_read")} for e in mem.get("episodes", [])]}}
+    return shell(title, desc, "hyper-pragma", ld, "", body, f'<script>window.PRAGMA_DEMO={json.dumps(data, ensure_ascii=False)};</script>{JS}', head_extra)
