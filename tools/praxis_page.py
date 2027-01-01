@@ -11,6 +11,10 @@ product itself, in use, never a redrawing. Rules: no real customer or person, no
 chosen, never a competitor, never "world's first". What a visitor needs to get in lives on /praxis/access/
 (product_pages.py). Styles, motion and components come from pragma_page.py, so both pages move alike.
 
+The journey has two parts (Umar, 1 Jan 2027, on Umar Khan's advice after walking it as a founder): the founder's part
+(FOUNDER: company, launch, founder CRM) is shown on /infinity-founders/, built here by founder_part() and placed by
+infinity_page.py; /praxis/ starts at the hard problem (FILMS). Each page links to the other, and old links land.
+
     python tools/product_pages.py      (calls build() for /praxis/)
 """
 from __future__ import annotations
@@ -23,6 +27,8 @@ import pragma_page as pp
 
 BASE, E = pp.BASE, pp.E
 ACCESS_URL = f"{BASE}/praxis/access/"
+FOUNDERS_URL = f"{BASE}/infinity-founders/"
+FOUNDER_IDS = ("company", "launch", "crm", "opening")  # chapters that now live on /infinity-founders/
 MOVED = ("watch", "engineers", "enterprise", "padi-line")  # sections of the old page that now live on /praxis/access/
 
 CSS = """
@@ -51,23 +57,41 @@ CSS = """
 @media (prefers-reduced-motion:reduce){.pg .film .cam{transition:none}}
 """
 
+def swap(s: str, old: str, new: str) -> str:
+    """Replace a piece of the Pragma page that must be there: if that page changes its words, this build stops instead of showing them here."""
+    if old not in s:
+        raise SystemExit(f"praxis_page: not found in pragma_page: {old[:60]}")
+    return s.replace(old, new)
+
+
+# The Pragma page's script, which also hands its pick() to the chapters' script below.
+PICK_JS = swap(pp.JS, "var groups=[].slice.call(document.querySelectorAll('.fgroup'));", "window.__pick=pick;var groups=[].slice.call(document.querySelectorAll('.fgroup'));")
+
 # What this page adds to pragma_page.JS: every step plays its own part of the chapter's recording, once, when the reader
 # arrives at it; the focus frame waits until the recording shows what the step is about. Where the page does not pin
 # (phones, short windows) the recording plays through by itself and the steps light up along with it.
 JS = r"""<script>(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var MOVED=%s;if(MOVED.indexOf(location.hash.slice(1))>=0)location.replace('%s'+location.hash);
-/* the pinned sections grow the page after it opens, so a link to a part of it lands again once they have */
-else if(location.hash.length>1){var moved=0;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=1},{passive:true,once:true})});
- [300,1100,2200].forEach(function(ms){setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e&&!moved)e.scrollIntoView({behavior:'instant'})},ms)})}
+var MOVED=%s,at=location.hash.slice(1);if(MOVED[at])location.replace(MOVED[at]+location.hash);
 var ph=document.querySelector('.phero'),lap=ph.querySelector('.lap'),rl=ph.querySelector('.reel');requestAnimationFrame(function(){requestAnimationFrame(function(){ph.classList.remove('pre')})});
 if(!still){var go=rl.play();if(go&&go.catch)go.catch(function(){});new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var q=rl.play();if(q&&q.catch)q.catch(function(){})}else rl.pause()})}).observe(rl);
  addEventListener('scroll',function(){var p=Math.min(1,Math.max(0,scrollY/innerHeight));lap.style.transform='rotateX('+(-26+9*p)+'deg) rotateY('+(-21+9*p)+'deg) translateY('+(p*-4)+'%%)'},{passive:true})}
-document.querySelectorAll('.film').forEach(function(w){var g=w.closest('.fgroup'),sec=w.closest('.fsec'),v=w.querySelector('video'),cam=w.querySelector('.cam'),box=w.querySelector('.scrn'),li=[].slice.call(g.querySelectorAll('.abc li')),fx=[].slice.call(w.querySelectorAll('.fx')),
+})();</script>""" % json.dumps({**{k: ACCESS_URL for k in MOVED}, **{c: FOUNDERS_URL for c in FOUNDER_IDS}})
+
+# A link to a chapter, from the other page or an old one, has to land on it.
+LAND_JS = r"""<script>(function(){
+/* the pinned sections grow the page after it opens, so a link to a part of it lands again once they have */
+if(location.hash.length>1){var moved=0;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=1},{passive:true,once:true})});
+ [300,1100,2200].forEach(function(ms){setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e&&!moved)e.scrollIntoView({behavior:'instant'})},ms)})}
+})();</script>"""
+
+# The chapters' own script, also used on /infinity-founders/, whose film bands are .film too: only the recordings in .pg are ours.
+FILM_JS = r"""<script>(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.pg .film').forEach(function(w){var g=w.closest('.fgroup'),sec=w.closest('.fsec'),v=w.querySelector('video'),cam=w.querySelector('.cam'),box=w.querySelector('.scrn'),li=[].slice.call(g.querySelectorAll('.abc li')),fx=[].slice.call(w.querySelectorAll('.fx')),
  S=li.map(function(l){return l.dataset.s.split(' ').map(Number)}),cur=-1,vis=0,over=0,wait=0,small=matchMedia('(max-width:700px)');
  function load(){if(v._l)return;v._l=1;v.preload='auto';v.src=v.dataset.src;v.load()}
  /* a host that cannot send part of a file cannot jump inside it: then the whole clip is fetched first */
  v.addEventListener('loadedmetadata',function(){if(v._b||(v.seekable.length&&v.seekable.end(0)>v.duration-1))return;v._b=1;fetch(v.dataset.src).then(function(r){return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);cur=-1})});
- new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting)load()},{rootMargin:'120%% 0px'}).observe(w);
+ new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting)load()},{rootMargin:'120% 0px'}).observe(w);
  new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;if(!vis)v.pause()},{threshold:.35}).observe(w);
  function play(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
  function look(n,t){var s=S[n],sh=still||over||t>=s[2];fx.forEach(function(f,j){f.classList.toggle('sh',j===n&&!!sh)});
@@ -89,11 +113,11 @@ document.querySelectorAll('.film').forEach(function(w){var g=w.closest('.fgroup'
   if(n!==cur){over=0;var a=S[n][0];if(!(cur>=0&&n===cur+1&&Math.abs(t-a)<.3))v.currentTime=a;cur=n;t=a}
   if(!v.seeking){if(v.ended||t>=S[n][1]-.06){if(!over){over=1;v.pause()}}else if(!over)play()}
   look(n,t)},60)});
-})();</script>""" % (json.dumps(MOVED), ACCESS_URL)
+})();</script>"""
 
 # The chapters. Each has one recording, assets/praxis/film/<clip>.mp4 (made with frames of the running product), and its steps:
 # (what to look at, from second, to second, second the focus frame lands, (left, top, width, height) of that frame in percent of the picture).
-FILMS = [
+FOUNDER = [
     ("Company", "Say what you are building.", "company", "PRAXIS · YOUR COMPANY", "", [
         ("Tell Praxis what you are building, the way you'd tell a friend.", 0, 8.96, 7.6, (3.5, 38, 38, 50)),
         ("It makes your company from your words. The website writes itself beside you.", 8.96, 16.1, 14.6, (45, 15, 53, 76)),
@@ -111,6 +135,8 @@ FILMS = [
         ("It names the people to reach.", 5.6, 5.7, 0, (2.5, 48, 54, 15)),
         ("It also says when the opening is not real, so you can walk away.", 5.6, 5.7, 0, (56, 48, 43.5, 15)),
         ("The first message is written. You decide if it goes out.", 5.6, 5.7, 0, (2.5, 63.5, 97, 15))]),
+]
+FILMS = [
     ("System design", "Give Praxis the hard problem.", "intake", "PRAXIS · NEW DESIGN", "", [
         ("Paste what the customer sent you, in their own words.", 0, 11, 8, (4, 22, 66, 26)),
         ("Choose the country and its national stack of open models.", 11, 14.6, 13.2, (4, 58, 66, 16)),
@@ -152,17 +178,10 @@ TRIO = [("AI domain expert", "Reads the requirement the way someone from the ind
         ("AI system architect", "Turns it into one system: the ontology, the models, the hardware, and what happens on a bad night.", "architect"),
         ("AI sales engineer", "Finds the customer, writes the first message, and puts the technical proposal in your hands.", "proposal")]
 
-ENT = [("For founders", 'Start a forward deployed engineering company for the physical world, on your own. See <a href="https://codeatoms.ai/infinity-founders/">Infinity Founders</a>.'),
+ENT = [("For founders", f'Start a forward deployed engineering company for the physical world, on your own. See <a href="{FOUNDERS_URL}#company">how the company, its launch and its CRM come about</a>.'),
        ("For engineers", f'Put a hard requirement in and get a system design out. A free account is enough to begin: <a href="{ACCESS_URL}">see how access works</a>.'),
        ("For enterprises", f'Design your own sovereign systems with your own team, on your own servers. <a href="{brand.COMMERCIAL}">Talk to us</a>.')]
-SOURCE = "Every screen below is the product itself, replayed from one real run of 27 December 2026 and shortened. Tidewell Pump Watch and Tern Harbor are made up for this demonstration."
-
-
-def swap(s: str, old: str, new: str) -> str:
-    """Replace a piece of the Pragma page that must be there: if that page changes its words, this build stops instead of showing them here."""
-    if old not in s:
-        raise SystemExit(f"praxis_page: not found in pragma_page: {old[:60]}")
-    return s.replace(old, new)
+SOURCE = "Every screen below is the product itself, replayed from one real run of 27 December 2026 and shortened. {} made up for this demonstration."
 
 
 def hero() -> str:
@@ -179,11 +198,13 @@ def hero() -> str:
 def check_films() -> None:
     """Every step has its recording, its times run forward and its frame stays inside the picture; otherwise a visitor would watch nothing."""
     root = pathlib.Path(__file__).resolve().parent.parent / "assets/praxis/film"
-    for clip in [f[2] for f in FILMS] + ["reel"]:
+    if tuple(f[2] for f in FOUNDER) != FOUNDER_IDS:
+        raise SystemExit("praxis_page: FOUNDER_IDS must name the founder chapters, or old links to them land nowhere")
+    for clip in [f[2] for f in FOUNDER + FILMS] + ["reel"]:
         for ext in ("mp4", "webp"):
             if not (root / f"{clip}.{ext}").is_file():
                 raise SystemExit(f"praxis_page: the recording assets/praxis/film/{clip}.{ext} is missing")
-    for _, head, clip, _, _, steps in FILMS:
+    for _, head, clip, _, _, steps in FOUNDER + FILMS:
         last = 0
         for text, a, b, at, r in steps:
             if not (a < b and a >= last - .2) or (r and not (r[0] >= 0 and r[1] >= 0 and r[0] + r[2] <= 100 and r[1] + r[3] <= 100)):
@@ -191,18 +212,36 @@ def check_films() -> None:
             last = a
 
 
+def chapters(films: list) -> str:
+    """The numbered chapters, each with its recording and the steps that play it."""
+    n = len(films)
+    num = lambda i: '<div class="num">' + "<i></i>".join(f"<b>[{j + 1:02d}]</b>" if j == i else f"<span>{j + 1:02d}</span>" for j in range(max(0, min(i - 1, n - 4)), max(0, min(i - 1, n - 4)) + 4)) + "</div>"
+    li = lambda j, t, a, b, at, r: f'<li data-hl=".f{j}" data-s="{" ".join(str(x) for x in (a, b, at, *(r or ())))}"><b>{"ABCD"[j]}</b><p>{E(t)}</p></li>'
+    return "".join(f'<section class="blk fsec" id="{c}" data-rv><div class="fpin"><div class="fstick"><div class="fgrid fgroup" data-hold="1700"><div class="fside"><div class="fhead">{num(i)}<p class="step">{E(k)}</p><h3 data-type>{E(h)}</h3></div>'
+                       f'<ol class="abc fp">{"".join(li(j, *st) for j, st in enumerate(steps))}</ol></div><div class="fstage">{film(c, label, note, steps)}</div></div></div></div></section>'
+                       for i, (k, h, c, label, note, steps) in enumerate(films))
+
+
+def founder_part() -> tuple[str, str, str]:
+    """The founder's part of the journey for /infinity-founders/: its styles, its sections and its scripts."""
+    check_films()
+    css = swap(pp.PAGE_CSS, "body{background:#f4f4f2}main.pg{background:#f4f4f2;color:var(--ink)}", ".pg{background:#f4f4f2;color:var(--ink)}") + pp.PCSS + CSS
+    intro = ('<section class="blk" id="journey" data-rv><div class="wrap2"><div class="bh"><div><p class="eyebrow">See it happen</p><h2 data-type>From one sentence to your first opening.</h2></div>'
+             "<p>Follow one founder, Nora. She says what she is building, and Praxis, the CodeNinja Atoms platform, sets up the company, launches it and finds the first problem worth solving.</p></div>"
+             f'<p class="src">{E(SOURCE.format("Tidewell Pump Watch is"))}</p></div></section>')
+    onward = ('<section class="blk" id="next" data-rv><div class="wrap2"><div class="bh"><div><p class="eyebrow">What comes next</p><h2 data-type>Then give Praxis the hard problem.</h2></div>'
+              f'<p>The design, the rehearsal of the worst night and the technical proposal are on the Praxis page. <a href="{BASE}/praxis/#intake">See how the system gets designed →</a></p></div></div></section>')
+    return css, f'<div class="pg">{intro}{chapters(FOUNDER)}{onward}</div>', PICK_JS + LAND_JS + FILM_JS
+
+
 def body(depth_html: str) -> str:
     check_films()
     trio = "".join(f'<a href="#{c}"><h4>{E(t)}</h4><p>{E(d)}</p><span>Watch it work ↓</span></a>' for t, d, c in TRIO)
     beyond = ('<section class="blk" id="team" data-rv><div class="wrap2"><div class="bh"><div><p class="eyebrow">The team</p><h2 data-type>Three experts, one complex problem.</h2></div>'
-              "<p>Now follow one founder, Nora, from her first sentence to the proposal on the customer's table.</p></div>"
-              f'<div class="trio">{trio}</div><p class="src">{E(SOURCE)}</p></div></section>')
-    n = len(FILMS)
-    num = lambda i: '<div class="num">' + "<i></i>".join(f"<b>[{j + 1:02d}]</b>" if j == i else f"<span>{j + 1:02d}</span>" for j in range(max(0, min(i - 1, n - 4)), max(0, min(i - 1, n - 4)) + 4)) + "</div>"
-    li = lambda j, t, a, b, at, r: f'<li data-hl=".f{j}" data-s="{" ".join(str(x) for x in (a, b, at, *(r or ())))}"><b>{"ABCD"[j]}</b><p>{E(t)}</p></li>'
-    numbered = "".join(f'<section class="blk fsec" id="{c}" data-rv><div class="fpin"><div class="fstick"><div class="fgrid fgroup" data-hold="1700"><div class="fside"><div class="fhead">{num(i)}<p class="step">{E(k)}</p><h3 data-type>{E(h)}</h3></div>'
-                       f'<ol class="abc fp">{"".join(li(j, *st) for j, st in enumerate(steps))}</ol></div><div class="fstage">{film(c, label, note, steps)}</div></div></div></div></section>'
-                       for i, (k, h, c, label, note, steps) in enumerate(FILMS))
+              "<p>Now follow one hard problem, from the customer's own words to the proposal on their table.</p></div>"
+              f'<div class="trio">{trio}</div><p class="src">{E(SOURCE.format("Tidewell Pump Watch and Tern Harbor are"))} '
+              f'Starting a company of your own? <a href="{FOUNDERS_URL}#company">See the founder\'s part first →</a></p></div></section>')
+    numbered = chapters(FILMS)
     tiles = "".join(f'<div class="wc"><span class="op">{E(t)}</span><span class="chip"></span></div>' for t in pp.WALL)
     wall = ('<section class="pwall strip"><video class="wv" autoplay muted loop playsinline preload="metadata" poster="/assets/video/pragma-wall.jpg"><source src="/assets/video/pragma-wall.mp4" type="video/mp4"></video>'
             f'<div class="wg" aria-hidden="true">{tiles}</div><div class="wsh"></div><div class="wcopy"><h2>Built for the physical world.</h2><div class="wside"><p>Mines, ports, plants, grids, pipelines and rail yards. The problem changes. The way you take it on does not.</p></div></div></section>')
@@ -220,7 +259,6 @@ def body(depth_html: str) -> str:
 def build(depth_html: str, ld: list) -> str:
     title = "CodeNinja Praxis: Set Up Your Forward Deployed Engineering Capability | CodeNinja Atoms"
     desc = "Praxis brings deep domain expertise, an AI system architect and a sales engineer together: set up the company, design the system, write the proposal."
-    js = swap(pp.JS, "[['on','Run started'],['on g','Graded by the judge'],['on l','Lesson kept'],['on','Next run, with its lessons']]", "[['on','Requirement read'],['on','System designed'],['on l','Worst night rehearsed'],['on g','Proposal ready']]")
+    js = swap(PICK_JS, "[['on','Run started'],['on g','Graded by the judge'],['on l','Lesson kept'],['on','Next run, with its lessons']]", "[['on','Requirement read'],['on','System designed'],['on l','Worst night rehearsed'],['on g','Proposal ready']]")
     js = swap(js, "if(ph){var scr=ph.querySelector('.scr'),ui=ph.querySelector('.ui')", "if(ph&&ph.querySelector('.ui')){var scr=ph.querySelector('.scr'),ui=ph.querySelector('.ui')")
-    js = swap(js, "var groups=[].slice.call(document.querySelectorAll('.fgroup'));", "window.__pick=pick;var groups=[].slice.call(document.querySelectorAll('.fgroup'));")
-    return pp.shell(title, desc, "praxis", ld, CSS, body(depth_html), js + JS)
+    return pp.shell(title, desc, "praxis", ld, CSS, body(depth_html), js + JS + LAND_JS + FILM_JS)
