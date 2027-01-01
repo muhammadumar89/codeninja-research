@@ -20,7 +20,7 @@ reads "Praxis waitlist, <sector>" and the message opens "Praxis waitlist"), and 
 """
 import html, json, datetime
 from pathlib import Path
-import brand, featured
+import brand, featured, praxis_page
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://codeatoms.ai"
@@ -76,6 +76,11 @@ INDUSTRIES = ["Energy", "Oil and gas", "Mining", "Manufacturing", "Semiconductor
               "Infrastructure and construction", "Healthcare operations", "Defense and government", "Other"]
 
 
+# Launch video, first thing after the hero (Umar, 26 Dec 2026). It was once only in the built page, where the next build would have dropped it.
+WATCH = r"""<section class="watch" id="watch"><div class="wrap"><div><p class="eyebrow">From our cofounder</p><h2>Win where <em>Palantir</em> wins.</h2><p class="b">You need a domain expert, an AI system architect and a sales engineer. Most founders don't have all three. In three minutes, Umar shows how one platform fills those roles.</p><p class="sig"><b>Muhammad Umar</b>Cofounder, CodeNinja</p></div><div class="vid"><a href="https://www.youtube.com/watch?v=y1Rp2G7kYsg" data-yt="y1Rp2G7kYsg" aria-label="Play the video: build your own sovereign AI company, 3 minutes 22 seconds"><img src="https://codeatoms.ai/assets/video/infinity-launch.jpg" alt="Muhammad Umar, cofounder of CodeNinja, speaking to camera" width="1600" height="900" decoding="async"><span class="go" aria-hidden="true"><svg viewBox="0 0 13 15"><path d="M0 0l13 7.5L0 15z" fill="#fff"/></svg></span><span class="d" aria-hidden="true">3:22</span></a></div></div></section><script>(function(){var a=document.querySelector('.vid a[data-yt]');if(!a)return;
+a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title='Build your own sovereign AI company';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f);f.focus()})})();</script>"""
+
+
 def padi_numbers():
     """The headline blind result from the PADI export, so the proof strip never drifts from /padi/."""
     try:
@@ -98,7 +103,17 @@ CSS = """
 section.film.hero .hero-line{font-family:var(--sans);font-weight:300;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;color:var(--on-dark);margin:22px auto 0;max-width:none}
 section.film.hero .support{max-width:58ch;margin:18px auto 0;color:rgba(242,242,240,.82);font-size:clamp(15px,1.35vw,18px);line-height:1.55}
 section.film.hero .cta{justify-content:center}
-/* Praxis waitlist band, right after the hero (22 Dec 2026) */
+/* launch video, first thing after the hero (26 Dec 2026) */
+.ifp .watch{background:var(--paper);color:var(--ink);scroll-margin-top:80px}.ifp .watch .wrap{padding:104px var(--gutter);display:grid;grid-template-columns:5fr 7fr;gap:40px 64px;align-items:center}
+.ifp .watch .eyebrow{color:var(--muted-l)}.ifp .watch h2 em{padding-right:.07em}.ifp .watch h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.3vw,64px);line-height:1.04;margin:.4em 0 .5em;max-width:none}
+.ifp .watch p.b{font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--muted-l);margin:0 0 28px;max-width:32em}.ifp .watch .sig{margin:0;font-size:15px;line-height:1.45;color:var(--muted-l)}.ifp .watch .sig b{font-weight:500;display:block;color:var(--ink)}
+.ifp .vid{position:relative;aspect-ratio:16/9;background:#07080B;overflow:hidden}.ifp .vid a,.ifp .vid img,.ifp .vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.ifp .vid img{object-fit:cover}
+.ifp .vid a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.ifp .vid .go{position:absolute;left:28px;bottom:28px;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--red);transition:transform .3s}.ifp .vid a:hover .go{transform:scale(1.07)}.ifp .vid .go svg{width:24px;height:28px;margin-left:6px}
+.ifp .vid .d{position:absolute;right:20px;bottom:20px;background:#15161c;color:#fff;font:400 13px/1 var(--mono);padding:8px 10px}
+@media (max-width:820px){.ifp .watch .wrap{grid-template-columns:1fr;gap:32px;padding:56px var(--gutter) 64px}.ifp .watch .vid{order:-1}.ifp .vid .go{width:60px;height:60px;left:16px;bottom:16px}.ifp .vid .go svg{width:18px;height:21px;margin-left:4px}.ifp .vid .d{right:12px;bottom:12px;font-size:12px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.ifp .vid .go{transition:none}}
+/* Praxis waitlist band (22 Dec 2026) */
 .ifp .wl{background:var(--night);color:var(--on-dark);border-top:1px solid var(--rule-d)}
 .ifp .wl .wrap{padding:112px var(--gutter);display:grid;grid-template-columns:5fr 7fr;gap:48px 72px;align-items:start}
 .ifp .wl .eyebrow{color:var(--muted-d)}.ifp .wl h2{margin:.35em 0 .5em;font-weight:300}
@@ -238,6 +253,7 @@ def shell(path, title, desc, body, ld, og_image, extra_css=""):
 
 
 def main_page():
+    founder_css, founder_html, founder_js = praxis_page.founder_part()  # the founder's part of the Praxis demonstration (Umar, 1 Jan 2027)
     p, f = padi_numbers()
     apply_btn = f'<a class="btn solid" href="{APPLY}">{TALK}</a>'
     sells = "".join(f'<div class="draw"><span class="n">0{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(SELLS))
@@ -254,7 +270,9 @@ def main_page():
     looking = "".join(f'<li>{E(x)}</li>' for x in LOOKING)
     faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(FAQ))
     body = f"""<main class="ifp">
-{film("infinity-field", f'<p class="mono">Infinity Founders</p><h1 class="lite">Build your forward deployed engineering company for physical AI.</h1><p class="hero-line">You lead. We build. We deliver.</p><p class="support">CodeNinja Atoms backs founders with the platforms, hardware, engineers and capital to bring sovereign, air gapped AI into every organization in the world.</p><div class="cta">{apply_btn}<a class="btn" href="#how">How it works</a></div>', cls="hero bright", eager=True, tail=f'<a class="scroll" href="#launched">Scroll to explore{brand.ARROW}</a>')}
+{film("infinity-field", f'<p class="mono">Infinity Founders</p><h1 class="lite">Build your forward deployed engineering company for physical AI.</h1><p class="hero-line">You lead. We build. We deliver.</p><p class="support">CodeNinja Atoms backs founders with the platforms, hardware, engineers and capital to bring sovereign, air gapped AI into every organization in the world.</p><div class="cta">{apply_btn}<a class="btn" href="#how">How it works</a></div>', cls="hero bright", eager=True, tail=f'<a class="scroll" href="#watch">Scroll to explore{brand.ARROW}</a>')}
+
+{WATCH}
 
 {waitlist_band()}
 
@@ -274,6 +292,8 @@ def main_page():
 <div class="proof"><p>On the Physical AI Design Index, Praxis passed {p} percent of checks against {f} percent for frontier AI alone in a blind evaluation on unseen tasks. <a href="{BASE}/padi/">Explore the benchmark</a></p>
 <div class="bars" role="img" aria-label="Checks passed in the blind evaluation: Praxis {p} percent, frontier AI alone {f} percent"><div class="bar"><span>Praxis</span><i style="--w:{p}%"></i><b>{p}%</b></div><div class="bar f"><span>Frontier AI alone</span><i style="--w:{f}%"></i><b>{f}%</b></div></div></div></div></section>
 
+{founder_html}
+
 <section class="how" id="how"><div class="wrap">{head("How it works", "You lead. We build. We deliver.")}
 <ol class="steps">{steps}</ol><div class="cta">{apply_btn}</div></div></section>
 
@@ -289,7 +309,7 @@ def main_page():
 
 {film("infinity-field", f'<p class="mono">Infinity Founders</p><h2>The world needs hundreds of these companies. Build one of them.</h2><div class="cta">{apply_btn}<a class="btn" href="{WAITLIST}">{JOIN}</a></div>', cls="close", sid="apply")}
 </main>
-{featured.RISE_JS}{REVEAL}"""
+{featured.RISE_JS}{REVEAL}{founder_js}"""
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": TITLE, "url": f"{BASE}/infinity-founders/", "description": DESC,
            "isPartOf": {"@id": f"{BASE}/#website"}, "publisher": {"@id": f"{BASE}/#org"},
            "potentialAction": {"@type": "CommunicateAction", "name": TALK, "target": APPLY}},
@@ -297,7 +317,7 @@ def main_page():
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "CodeNinja Atoms", "item": f"{BASE}/"},
               {"@type": "ListItem", "position": 2, "name": "Infinity Founders", "item": f"{BASE}/infinity-founders/"}]}]
-    return shell("/infinity-founders/", TITLE, DESC, body.replace(f"{BASE}/assets/", "../assets/"), ld, "infinity-field")
+    return shell("/infinity-founders/", TITLE, DESC, body.replace(f"{BASE}/assets/", "../assets/"), ld, "infinity-field", founder_css)
 
 
 WL_LEDE = ("Praxis is where you design the physical AI systems your company will deploy for its customers. "
