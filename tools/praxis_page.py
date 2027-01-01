@@ -28,7 +28,7 @@ import pragma_page as pp
 BASE, E = pp.BASE, pp.E
 ACCESS_URL = f"{BASE}/praxis/access/"
 FOUNDERS_URL = f"{BASE}/infinity-founders/"
-FOUNDER_IDS = ("company", "launch", "crm", "opening")  # chapters that now live on /infinity-founders/
+FOUNDER_IDS = ("company", "launch", "crm", "opening", "moves", "memory")  # chapters that now live on /infinity-founders/
 MOVED = ("watch", "engineers", "enterprise", "padi-line")  # sections of the old page that now live on /praxis/access/
 
 CSS = """
@@ -53,7 +53,7 @@ CSS = """
 .pg .fsec:not(.pinned) .fgrid{display:flex;flex-direction:column;align-items:stretch;max-width:900px}.pg .fsec:not(.pinned) .fside{display:contents}
 .pg .fsec:not(.pinned) .fhead{order:1}.pg .fsec:not(.pinned) .fstage{order:2}.pg .fsec:not(.pinned) .abc{order:3}.pg .fsec:not(.pinned) .fside h3{margin-bottom:0}
 .pg .fsec .abc li{cursor:pointer}.pg .fsec .fside .abc li.dim,.pg [data-rv].fsec.rv2 .fp li.dim{opacity:.5}
-@media (max-width:700px){.pg .fsec{padding:80px 0}.pg .film .scrn{aspect-ratio:1/1}.pg .film .cam{inset:auto 0;top:0;aspect-ratio:16/10;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)}.pg .film .hl{display:none}}
+@media (max-width:700px){.pg .fsec{padding:80px 0}.pg .film .scrn{aspect-ratio:1/1}.pg #moves .scrn,.pg #memory .scrn{background:#fff}.pg .film .cam{inset:auto 0;top:0;aspect-ratio:16/10;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)}.pg .film .hl{display:none}}
 @media (prefers-reduced-motion:reduce){.pg .film .cam{transition:none}}
 """
 
@@ -135,6 +135,14 @@ FOUNDER = [
         ("It names the people to reach.", 5.6, 5.7, 0, (2.5, 48, 54, 15)),
         ("It also says when the opening is not real, so you can walk away.", 5.6, 5.7, 0, (56, 48, 43.5, 15)),
         ("The first message is written. You decide if it goes out.", 5.6, 5.7, 0, (2.5, 63.5, 97, 15))]),
+    ("Founder CRM", "Wake up to net new moves.", "moves", "TIDEWELL PUMP WATCH · CRM", "The CRM's own words, from public news. The places named are not customers. A name and a phone number are blurred.", [
+        ("Each morning your CRM proposes two or three moves worth your own time, that nobody is doing yet.", 0, 4.3, 2.3, (3.5, 18, 92.5, 19)),
+        ("Each one says why now, the first step, and what would show it worked.", 4.3, 7.2, 4.6, (3.5, 38.5, 92.5, 33)),
+        ("Tell it what became of the move. The next moves are built on your answer.", 7.2, 9.85, 8, (3.5, 78.5, 64, 14))]),
+    ("Founder CRM", "It learns your market as it works.", "memory", "TIDEWELL PUMP WATCH · CRM", "A selection of what this CRM wrote down in its first days. The places named are not customers.", [
+        ("After its runs it writes down what worked, in plain words, and starts there next time.", 0, 5.2, 2.3, (1.5, 19, 97, 17)),
+        ("It finds out which sources settle what the news leaves open.", 5.2, 7.5, 5.3, (1.5, 36, 97, 14)),
+        ("What it can't answer yet stays open, until a later run finds the answer.", 7.5, 11.4, 9.1, (1.5, 36.5, 97, 55))]),
 ]
 FILMS = [
     ("System design", "Give Praxis the hard problem.", "intake", "PRAXIS · NEW DESIGN", "", [
